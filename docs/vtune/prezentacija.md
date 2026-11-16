@@ -134,7 +134,12 @@ Folderi `%LOCALAPPDATA%\prs-vtune-proba` i `prs-vtune-izvjestaji` su probe skrip
 
 Za otvaranje ne treba administrator. Učitavanje traje 20–30 s, a Memory Access rezultati (do 4 GB) i duže. Zato ono što ćeš pokazati otvori **prije** prezentacije.
 
-PowerShell:
+**VTune projekat `PRS-ANN IVF-Flat`** (na laptopu na kojem je snimano) sadrži svih 12 rezultata:
+- Otvoriti VTune; projekat je lijevo u *Project Navigator*-u, a rezultat se otvara dvoklikom.
+- Projekat je u `Documents\VTune\Projects\PRS-ANN IVF-Flat`. Rezultati u njemu su veze (junction) na foldere u `%LOCALAPPDATA%\prs-vtune`, ne kopije.
+- **Ne brisati** rezultate iz projekta u VTune-u, jer bi to moglo obrisati i originale.
+
+Pojedinačan rezultat može se otvoriti i bez projekta, iz PowerShella:
 
 ```powershell
 & "C:\Program Files (x86)\Intel\oneAPI\vtune\latest\bin64\vtune-gui.exe" "$env:LOCALAPPDATA\prs-vtune\avx2x4-uarch-exploration"
