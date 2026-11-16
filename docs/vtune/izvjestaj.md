@@ -23,6 +23,9 @@ Vodič za izlaganje (redoslijed, šta pokazati, značenje brojki): [`prezentacij
 - **Režim napajanja.** Sve je mjereno uz Windows Energy Saver. U kontrolnom mjerenju u režimu Best performance sve varijante su 1,3–1,4× brže, ali poredak i zaključci ostaju isti:
   - AVX2 sa 4 akumulatora 2,52× na SIFT1M;
   - granica memorije jednog jezgra 18,7 GB/s, i dalje usko grlo (sekcija 8).
+- **Razmotavanje na 8 i 16 akumulatora** (sekcija 7):
+  - 8 je najbolje (u kešu 6,40× umjesto 5,23×), ali iz RAM-a donosi samo +4 %;
+  - 16 je sporije, jer jedan akumulator ne stane u registre i ide na stek.
 
 ## 1. Postavka
 
@@ -200,6 +203,49 @@ Platforma ima ~45 GB/s, ali jedno jezgro može imati samo ograničen broj istovr
 
 ![Propusnost skeniranja: RAM naspram keša](slike/11-propusnost.svg)
 
+### Eksperiment: razmotavanje na 8 i 16 akumulatora
+
+Pitanje: da li veće razmotavanje petlje (više nezavisnih akumulatora) ubrzava pretragu ili bolje koristi memoriju?
+
+Nove varijante:
+- `scalar8`, `scalar16`: skalarne, 8 i 16 elemenata po koraku;
+- `avx2x8`, `avx2x16`: AVX2 + FMA, 64 i 128 elemenata po koraku, tj. cijeli SIFT vektor u jednom koraku.
+
+Prolaze iste testove (bit-identično skalarnoj, d do 257). Sve varijante su mjerene u jednom pokretanju, u režimu Best performance; fajlovi su `rezultati/vremena-*-razmotavanje.txt`.
+
+| Varijanta | Akumulatora | SIFT1M: ns po udaljenosti | GB/s | ubrzanje | SIFT10K (keš): ns | GB/s | ubrzanje |
+|---|---|---|---|---|---|---|---|
+| `scalar` | 1 | 87,3 | 5,9 | 1,00× | 60,1 | 8,4 | 1,00× |
+| `scalar4` | 4 | 57,5 | 8,9 | 1,52× | 34,6 | 14,6 | 1,74× |
+| `scalar8` | 8 | **46,2** | **11,1** | **1,89×** | 36,8 | 13,7 | 1,63× |
+| `scalar16` | 16 | 50,5 | 10,1 | 1,73× | 49,0 | 10,3 | 1,23× |
+| `avx2` | 1 | 24,0 | 21,3 | 3,63× | 11,6 | 43,5 | 5,17× |
+| `avx2x4` | 4 | 23,9 | 21,4 | 3,65× | 11,5 | 44,0 | 5,23× |
+| `avx2x8` | 8 | **23,0** | **22,2** | **3,79×** | **9,4** | **53,9** | **6,40×** |
+| `avx2x16` | 16 | 25,4 | 20,1 | 3,44× | 14,5 | 34,8 | 4,14× |
+
+Asembler glavne petlje (`objdump`):
+
+| Varijanta | Instrukcija u petlji / elemenata po koraku | Po elementu | Akumulator na steku |
+|---|---|---|---|
+| `scalar4` | 20 / 4 | 5,0 | ne |
+| `scalar8` | 37 / 8 | 4,6 | ne |
+| `scalar16` | 70 / 16 | 4,4 | **da** (1) |
+| `avx2x4` | 16 / 32 | 0,50 | ne |
+| `avx2x8` | 30 / 64 | 0,47 | ne |
+| `avx2x16` | 55 / 128 | 0,43 | **da** (1) |
+
+![Razmotavanje: 1, 4, 8 i 16 akumulatora](slike/13-razmotavanje.svg)
+
+Šta se vidi:
+1. **Skalarna verzija:** 8 akumulatora pomaže iz RAM-a (1,52× → 1,89×), a u kešu ne (1,74× → 1,63×); razlika u kešu je unutar šuma kratkog mjerenja. Moguće objašnjenje za RAM je više nezavisnih učitavanja istovremeno u toku, ali to nije mjereno VTune-om.
+2. **AVX2 iz RAM-a:** sa 1, 4 i 8 akumulatora sve zapne na 21,3–22,2 GB/s; `avx2x8` je samo 4 % brža od `avx2x4`. Razmotavanje ne ruši granicu memorije jednog jezgra.
+3. **AVX2 iz keša:** tamo odlučuje računanje, pa 8 nezavisnih lanaca pomaže: `avx2x8` čita 53,9 GB/s i daje 6,40× (`avx2x4` 5,23×).
+4. **16 akumulatora je sporije u svim slučajevima.** x86 sa AVX2 ima 16 vektorskih registara (xmm/ymm). Sa 16 akumulatora nema mjesta i za učitane vrijednosti, pa kompajler jedan akumulator drži na steku. U svakom koraku ga čita i piše (`vfmadd213ps (%rsp)` i `vmovups %ymm0,(%rsp)`), pa taj lanac čeka memoriju.
+5. **Zaključak:** najbolje je 8 akumulatora, ali iz RAM-a dobitak je mali. Dalje ubrzanje na SIFT1M traži više jezgara (OpenMP) ili manje bajtova po vektoru.
+
+Uslovi: mjereno 16.11. popodne. Apsolutna vremena se razlikuju od noćnog mjerenja u istom režimu (`scalar` 11,4 s naspram 9,06 s, `avx2x4` 21,4 naspram 18,7 GB/s), pa se porede samo varijante iz ovog pokretanja. Razmotavanje nije snimano VTune-om.
+
 ## 8. Ograničenja mjerenja
 
 - **Ponovljeno snimanje.** Prvo snimanje sve četiri varijante rađeno je dok su drugi programi opterećivali računar. `scalar` i `avx2x4` su zato ponovo snimljeni na neopterećenom računaru, i tabele u sekciji 6 su iz tog snimanja. Vremena programa tokom tog snimanja (11,9–13,6 s i 5,2–5,4 s) blizu su samostalnih (11,7 i 4,9 s); razlika je trošak samog VTune-a. VTune izvještaji za `scalar4` i `avx2` ostali su iz opterećenog snimanja.
@@ -321,7 +367,7 @@ Snimci stvarnih pokretanja na ovom računaru (folder [`slike/`](slike/)). VTune 
 ./build/Release/prs_ann ivf-bench data/sift 256 32 1000 5 avx2x4      # vrijeme + provjera
 powershell -ExecutionPolicy Bypass -File scripts/vtune/collect.ps1 -Distances scalar,avx2x4   # kao administrator
 python scripts/vtune/tabela.py scalar avx2x4                          # tabele iz CSV-ova
-python scripts/vtune/grafikoni.py                                     # grafikoni 09–12 (SVG)
+python scripts/vtune/grafikoni.py                                     # grafikoni 09–13 (SVG)
 ```
 
 Detaljno uputstvo je u `implementacija/README.md`, sekcija 12.

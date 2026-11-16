@@ -319,10 +319,12 @@ namespace
         if (!avx)
             std::puts("  (procesor nema AVX2/FMA: AVX2 varijante se preskacu)");
         // AVX2 varijante postoje samo na x86 (na Apple M / ARM nisu u registru).
-        std::vector<const char*> names = { "scalar4", "auto", "omp" };
+        std::vector<const char*> names = { "scalar4", "scalar8", "scalar16", "auto", "omp" };
 #if defined(__x86_64__) || defined(__i386__)
         names.push_back("avx2");
         names.push_back("avx2x4");
+        names.push_back("avx2x8");
+        names.push_back("avx2x16");
 #endif
         for (const char* name : names)
         {
@@ -331,7 +333,9 @@ namespace
             if (v == nullptr || (v->needs_avx2_fma && !avx))
                 continue;
             bool exact = true, close = true;
-            for (const std::size_t d : { 1, 7, 8, 31, 32, 33, 128, 130 })
+            // 63..65, 127..129 i 255..257: ostatak petlje kod koraka od 64 i 128 (x8, x16).
+            // Zbir za d = 257 je još uvijek < 2^24 (257 * 255^2), pa ostaje tačan.
+            for (const std::size_t d : { 1, 7, 8, 31, 32, 33, 63, 64, 65, 127, 128, 129, 130, 255, 256, 257 })
             {
                 const ann::FloatMatrix ints = random_matrix(2, d, 100 + d);
                 exact = exact && v->fn(ints.row(0), ints.row(1), d) == ann::l2_scalar(ints.row(0), ints.row(1), d);
@@ -346,7 +350,7 @@ namespace
                 const float got = v->fn(a.data(), b.data(), d);
                 close = close && std::fabs(got - ref) <= 1e-5f * std::max(1.0f, std::fabs(ref));
             }
-            expect(exact, (std::string(name) + ": cijeli brojevi identicno skalarnoj (d = 1..130)").c_str());
+            expect(exact, (std::string(name) + ": cijeli brojevi identicno skalarnoj (d = 1..257)").c_str());
             expect(close, (std::string(name) + ": necijeli brojevi, relativna greska < 1e-5").c_str());
         }
     }

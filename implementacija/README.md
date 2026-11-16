@@ -446,6 +446,7 @@ Ovdje je samo kako je ponoviti.
   propusnost skeniranja (GB/s), Recall@10 i da li je rezultat identičan skalarnoj referenci.
 - `udaljenost`: `scalar` (referenca), `scalar4` (4 akumulatora), `auto` (auto-vektorizacija kompajlera),
   `omp` (`#pragma omp simd reduction`), `avx2` (AVX2 + FMA, 1 akumulator), `avx2x4` (AVX2 + FMA, 4 akumulatora).
+  Eksperiment razmotavanja: `scalar8`, `scalar16`, `avx2x8`, `avx2x16` (8 i 16 akumulatora).
   AVX2 varijante postoje samo na x86 i traže procesor sa AVX2 i FMA.
 - `provjera`: 1 (podrazumijevano) poredi rezultat sa skalarnom referencom ID po ID (izlazni kod 1 ako se razlikuje);
   0 preskače poređenje (koristi ga VTune skripta, da računanje reference ne uđe u profil).
@@ -478,7 +479,7 @@ cmd /c start /b /wait /affinity 4 build\Release\prs_ann.exe ivf-bench data/sift 
    ```bash
    python implementacija/scripts/vtune/tabela.py scalar avx2x4
    ```
-5. Grafikoni 09–12 za izvještaj (SVG u `docs/vtune/slike/`, bez dodatnih paketa):
+5. Grafikoni 09–13 za izvještaj (SVG u `docs/vtune/slike/`, bez dodatnih paketa):
    ```bash
    python implementacija/scripts/vtune/grafikoni.py
    ```

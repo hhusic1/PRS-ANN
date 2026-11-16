@@ -1,6 +1,6 @@
 # Tabele (generisano)
 
-Generisano skriptom `python implementacija/scripts/vtune/tabela.py scalar avx2x4`. Vremena su iz samostalnih mjerenja (bez VTune-a), uz Windows Energy Saver; tabele iz fajlova `*-best-performance.txt` su kontrolno mjerenje u režimu Best performance. VTune tabele za `scalar` i `avx2x4` su iz ponovljenog snimanja na neopterećenom računaru; izvještaji po funkcijama su sa `-inline-mode off`.
+Generisano skriptom `python implementacija/scripts/vtune/tabela.py scalar avx2x4`. Vremena su iz samostalnih mjerenja (bez VTune-a), uz Windows Energy Saver; tabele iz fajlova `*-best-performance.txt` su kontrolno mjerenje u režimu Best performance, a `*-razmotavanje.txt` eksperiment sa 8 i 16 akumulatora (Best performance, jedno pokretanje). VTune tabele za `scalar` i `avx2x4` su iz ponovljenog snimanja na neopterećenom računaru; izvještaji po funkcijama su sa `-inline-mode off`.
 
 ### Vrijeme pretrage (vremena-sift1m.txt)
 
@@ -45,6 +45,32 @@ Generisano skriptom `python implementacija/scripts/vtune/tabela.py scalar avx2x4
 | omp | 0,007 | 13845,7 | 14,0 | 36,1 | 1,0000 | 4,14× |
 | avx2 | 0,006 | 15612,1 | 12,4 | 40,7 | 1,0000 | 4,66× |
 | avx2x4 | 0,006 | 17550,3 | 11,1 | 45,7 | 1,0000 | 5,24× |
+
+### Vrijeme pretrage (vremena-sift1m-razmotavanje.txt)
+
+| Varijanta | medijan (s) | QPS | ns po udaljenosti | GB/s | Recall@10 | ubrzanje |
+|---|---|---|---|---|---|---|
+| scalar | 11,437 | 87,4 | 87,3 | 5,9 | 0,9975 | 1,00× |
+| scalar4 | 7,536 | 132,7 | 57,5 | 8,9 | 0,9975 | 1,52× |
+| scalar8 | 6,054 | 165,2 | 46,2 | 11,1 | 0,9975 | 1,89× |
+| scalar16 | 6,619 | 151,1 | 50,5 | 10,1 | 0,9975 | 1,73× |
+| avx2 | 3,147 | 317,8 | 24,0 | 21,3 | 0,9975 | 3,63× |
+| avx2x4 | 3,136 | 318,9 | 23,9 | 21,4 | 0,9975 | 3,65× |
+| avx2x8 | 3,017 | 331,4 | 23,0 | 22,2 | 0,9975 | 3,79× |
+| avx2x16 | 3,325 | 300,7 | 25,4 | 20,1 | 0,9975 | 3,44× |
+
+### Vrijeme pretrage (vremena-sift10k-u-kesu-razmotavanje.txt)
+
+| Varijanta | medijan (s) | QPS | ns po udaljenosti | GB/s | Recall@10 | ubrzanje |
+|---|---|---|---|---|---|---|
+| scalar | 0,031 | 3228,5 | 60,1 | 8,4 | 1,0000 | 1,00× |
+| scalar4 | 0,018 | 5605,7 | 34,6 | 14,6 | 1,0000 | 1,74× |
+| scalar8 | 0,019 | 5268,2 | 36,8 | 13,7 | 1,0000 | 1,63× |
+| scalar16 | 0,025 | 3960,9 | 49,0 | 10,3 | 1,0000 | 1,23× |
+| avx2 | 0,006 | 16698,1 | 11,6 | 43,5 | 1,0000 | 5,17× |
+| avx2x4 | 0,006 | 16888,3 | 11,5 | 44,0 | 1,0000 | 5,23× |
+| avx2x8 | 0,005 | 20664,1 | 9,4 | 53,9 | 1,0000 | 6,40× |
+| avx2x16 | 0,007 | 13350,7 | 14,5 | 34,8 | 1,0000 | 4,14× |
 
 ### Udio CPU vremena (hotspots)
 

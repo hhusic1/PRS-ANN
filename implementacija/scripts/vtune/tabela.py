@@ -20,6 +20,11 @@ REZULTATI = Path(__file__).resolve().parents[3] / "docs" / "vtune" / "rezultati"
 FUNKCIJA = {
     "scalar": "ann::l2_scalar",
     "scalar4": "ann::l2_scalar4",
+    "scalar8": "ann::l2_scalar8",
+    "scalar16": "ann::l2_scalar16",
+    "avx2x8": "ann::l2_avx2_fma8",
+    # avx2x16: kompajler ne ubaci predložak u l2_avx2_fma16, pa se u VTune-u vidi pod
+    # imenom predloška (l2_avx2_fma_k<16>); ime provjeriti u functions.csv prije upotrebe.
     "auto": "ann::l2_auto",
     "omp": "ann::l2_omp",
     "avx2": "ann::l2_avx2_fma1",
@@ -84,7 +89,7 @@ def tabela_vremena(fajl, varijante):
         return
     print(f"### Vrijeme pretrage ({fajl})\n")
     # sve varijante iz fajla, ustaljenim redom (i one bez VTune snimanja, npr. auto i omp)
-    poredak = ["scalar", "scalar4", "auto", "omp", "avx2", "avx2x4"]
+    poredak = ["scalar", "scalar4", "scalar8", "scalar16", "auto", "omp", "avx2", "avx2x4", "avx2x8", "avx2x16"]
     sve = [v for v in poredak if v in redovi] + [v for v in redovi if v not in poredak]
     osnova = float(redovi["scalar"][6]) if "scalar" in redovi else None
     tabela(["Varijanta", "medijan (s)", "QPS", "ns po udaljenosti", "GB/s", "Recall@10", "ubrzanje"],
@@ -99,6 +104,9 @@ def main(varijante):
     # kontrolno mjerenje u rezimu Best performance (ostalo je mjereno uz Energy Saver)
     tabela_vremena("vremena-sift1m-best-performance.txt", varijante)
     tabela_vremena("vremena-sift10k-u-kesu-best-performance.txt", varijante)
+    # eksperiment razmotavanja (8 i 16 akumulatora), Best performance
+    tabela_vremena("vremena-sift1m-razmotavanje.txt", varijante)
+    tabela_vremena("vremena-sift10k-u-kesu-razmotavanje.txt", varijante)
 
     print("### Udio CPU vremena (hotspots)\n")
     redovi = []

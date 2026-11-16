@@ -24,6 +24,12 @@ namespace ann
     float l2_avx2_fma1(const float* a, const float* b, std::size_t d); // AVX2 + FMA, 1 akumulator (samo x86)
     float l2_avx2_fma4(const float* a, const float* b, std::size_t d); // AVX2 + FMA, 4 akumulatora (samo x86)
 
+    // Eksperiment razmotavanja: 8 i 16 akumulatora (docs/vtune/izvjestaj.md).
+    float l2_scalar8(const float* a, const float* b, std::size_t d);    // skalarna, 8 akumulatora
+    float l2_scalar16(const float* a, const float* b, std::size_t d);   // skalarna, 16 akumulatora
+    float l2_avx2_fma8(const float* a, const float* b, std::size_t d);  // AVX2 + FMA, 8 akumulatora (samo x86)
+    float l2_avx2_fma16(const float* a, const float* b, std::size_t d); // AVX2 + FMA, 16 akumulatora (samo x86)
+
     // SIMD faza: ista petlja kao l2_scalar, ali sa dozvoljenom vektorizacijom.
     float l2_auto(const float* a, const float* b, std::size_t d);      // kompajler sam (bez -ffast-math)
     float l2_omp(const float* a, const float* b, std::size_t d);       // #pragma omp simd reduction

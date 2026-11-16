@@ -4,7 +4,8 @@ Upotreba (iz korijena repoa):
     python implementacija/scripts/vtune/grafikoni.py
 
 Pravi docs/vtune/slike/09-ubrzanje.svg, 10-top-down.svg, 11-propusnost.svg i
-12-rezim-napajanja.svg (Energy Saver naspram Best performance).
+12-rezim-napajanja.svg (Energy Saver naspram Best performance) i 13-razmotavanje.svg
+(1, 4, 8 i 16 akumulatora).
 Bez dodatnih paketa: SVG se pise direktno, a GitHub ga prikazuje u Markdownu.
 """
 
@@ -152,28 +153,29 @@ def grafikon_top_down(uarch):
     return svg(S, visina, t)
 
 
-def grafikon_propusnost(ram, kes):
+def grafikon_propusnost(ram, kes, varijante=PORADAK, ymax=40.0,
+                        naslov_t="Propusnost skeniranja vektora (GB/s, veće je bolje)",
+                        podnaslov="Energy Saver: iz RAM-a brze varijante zapnu na ~12–13,6 GB/s, iz keša ista funkcija čita do 35 GB/s",
+                        rezim="Energy Saver"):
     S, lijevo, desno, vrh = 780, 60, 24, 104
     visina_osi, w, razmak = 240, 26, 2
-    ymax = 40.0
     dno = vrh + visina_osi
     sy = lambda v: dno - visina_osi * v / ymax
-    sirina_grupe = (S - lijevo - desno) / len(PORADAK)
-    t = naslov("Propusnost skeniranja vektora (GB/s, veće je bolje)",
-               "Energy Saver: iz RAM-a brze varijante zapnu na ~12–13,6 GB/s, iz keša ista funkcija čita do 35 GB/s")
+    sirina_grupe = (S - lijevo - desno) / len(varijante)
+    t = naslov(naslov_t, podnaslov)
     t += legenda(24, 84, [(BOJE[0], "SIFT1M, podaci iz RAM-a"), (BOJE[1], "SIFT10K, podaci u kešu")])
     for v in range(0, int(ymax) + 1, 10):
         y = sy(v)
         t.append(f'<line x1="{lijevo}" y1="{y:.1f}" x2="{S - desno}" y2="{y:.1f}" stroke="{MREZA}" stroke-width="1"/>')
         t.append(tekst(lijevo - 8, y + 4, str(v), 12, TEKST2, "end"))
-    # referentna linija ide prva (iza traka i natpisa)
-    granica = ram["avx2x4"][1]
+    # referentna linija ide prva (iza traka i natpisa): najveća propusnost iz RAM-a
+    granica = max(ram[v][1] for v in varijante)
     yg = sy(granica)
     t.append(f'<line x1="{lijevo}" y1="{yg:.1f}" x2="{S - desno}" y2="{yg:.1f}" stroke="{TEKST}" '
              f'stroke-width="1.5" stroke-dasharray="5 4"/>')
-    t.append(tekst(lijevo + 6, yg - 24, f"najviše iz RAM-a na jednom jezgru (Energy Saver): {zarez(granica)} GB/s",
+    t.append(tekst(lijevo + 6, yg - 24, f"najviše iz RAM-a na jednom jezgru ({rezim}): {zarez(granica)} GB/s",
                    12, TEKST, tezina="600", oreol=True))
-    for i, var in enumerate(PORADAK):
+    for i, var in enumerate(varijante):
         cx = lijevo + sirina_grupe * (i + 0.5)
         for j, (podaci, boja) in enumerate(((ram, BOJE[0]), (kes, BOJE[1]))):
             x = cx - w - razmak / 2 + j * (w + razmak)
@@ -224,6 +226,12 @@ def main():
         "10-top-down.svg": grafikon_top_down(uarch),
         "11-propusnost.svg": grafikon_propusnost(ram, kes),
         "12-rezim-napajanja.svg": grafikon_rezimi(ram, vremena("vremena-sift1m-best-performance.txt")),
+        "13-razmotavanje.svg": grafikon_propusnost(
+            vremena("vremena-sift1m-razmotavanje.txt"), vremena("vremena-sift10k-u-kesu-razmotavanje.txt"),
+            varijante=["scalar", "scalar4", "scalar8", "scalar16", "avx2", "avx2x4", "avx2x8", "avx2x16"], ymax=60.0,
+            naslov_t="Razmotavanje: 1, 4, 8 i 16 akumulatora (GB/s, veće je bolje)",
+            podnaslov="Best performance, jedno pokretanje; 8 akumulatora najbolje, 16 sporije (jedan akumulator na steku)",
+            rezim="Best performance"),
     }
     for ime, sadrzaj in fajlovi.items():
         (SLIKE / ime).write_text(sadrzaj, encoding="utf-8")

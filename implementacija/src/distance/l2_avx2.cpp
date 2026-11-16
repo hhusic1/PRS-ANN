@@ -72,6 +72,37 @@ namespace ann
             acc = fma_step(a + i, b + i, acc);
         return scalar_tail(a, b, i, d, horizontal_sum(acc));
     }
+
+    namespace
+    {
+        // Eksperiment razmotavanja: K vektorskih akumulatora, 8 * K elemenata po
+        // koraku (K = 8: 64, K = 16: 128, tj. cijeli SIFT vektor u jednom koraku).
+        // AVX2 ima 16 ymm registara: sa 16 akumulatora nema mjesta za učitane
+        // vrijednosti i razlike, pa kompajler dio akumulatora drži na steku.
+        template <std::size_t K>
+        float l2_avx2_fma_k(const float* a, const float* b, std::size_t d)
+        {
+            __m256 acc[K];
+            for (std::size_t k = 0; k < K; ++k)
+                acc[k] = _mm256_setzero_ps();
+            std::size_t i = 0;
+            for (; i + 8 * K <= d; i += 8 * K)
+            {
+#pragma GCC unroll 16
+                for (std::size_t k = 0; k < K; ++k)
+                    acc[k] = fma_step(a + i + 8 * k, b + i + 8 * k, acc[k]);
+            }
+            for (std::size_t w = K / 2; w > 0; w /= 2)
+                for (std::size_t k = 0; k < w; ++k)
+                    acc[k] = _mm256_add_ps(acc[k], acc[k + w]);
+            for (; i + 8 <= d; i += 8)
+                acc[0] = fma_step(a + i, b + i, acc[0]);
+            return scalar_tail(a, b, i, d, horizontal_sum(acc[0]));
+        }
+    }
+
+    float l2_avx2_fma8(const float* a, const float* b, std::size_t d) { return l2_avx2_fma_k<8>(a, b, d); }
+    float l2_avx2_fma16(const float* a, const float* b, std::size_t d) { return l2_avx2_fma_k<16>(a, b, d); }
 }
 
 #endif
