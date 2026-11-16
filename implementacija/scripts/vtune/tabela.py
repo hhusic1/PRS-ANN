@@ -23,8 +23,9 @@ FUNKCIJA = {
     "scalar8": "ann::l2_scalar8",
     "scalar16": "ann::l2_scalar16",
     "avx2x8": "ann::l2_avx2_fma8",
-    # avx2x16: kompajler ne ubaci predložak u l2_avx2_fma16, pa se u VTune-u vidi pod
-    # imenom predloška (l2_avx2_fma_k<16>); ime provjeriti u functions.csv prije upotrebe.
+    # avx2x16: kompajler ne ubaci predložak u l2_avx2_fma16, pa VTune vrijeme pokazuje
+    # pod imenom predloška (bez imenskog prostora).
+    "avx2x16": "l2_avx2_fma_k<16>",
     "auto": "ann::l2_auto",
     "omp": "ann::l2_omp",
     "avx2": "ann::l2_avx2_fma1",

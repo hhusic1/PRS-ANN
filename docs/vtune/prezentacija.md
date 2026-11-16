@@ -125,9 +125,52 @@ Sirovi VTune rezultati, `%LOCALAPPDATA%\prs-vtune\`:
 | `scalar-hotspots`, `scalar-uarch-exploration`, `scalar-memory-access` | 15.11. 23:50–23:58, neopterećen računar | snimci 03–05, tabele u izvještaju §6 |
 | `avx2x4-hotspots`, `avx2x4-uarch-exploration`, `avx2x4-memory-access` | 15.11. 23:59 – 16.11. 00:02, neopterećen računar | snimci 06–08, tabele u izvještaju §6 |
 | `scalar4-*`, `avx2-*` | 15.11. 19:41–19:58, opterećen računar | samo za smjer (izvještaj §6, tačka 4) |
+| `scalar8-*`, `scalar16-*`, `avx2x8-*`, `avx2x16-*` | 16.11. 17:09–17:21, režim Best performance | eksperiment razmotavanja (izvještaj §7); `avx2x16` uarch pokazuje Store Bound 13,3 % (akumulator na steku) |
 | `dl-test-1`, `dl-test-1b` | probe skripte | ne koristiti |
 
 Folderi `%LOCALAPPDATA%\prs-vtune-proba` i `prs-vtune-izvjestaji` su probe skripte i pomoćni CSV-ovi; ne koriste se.
+
+## Kako radi skripta za VTune snimanje (`collect.ps1`)
+
+Skripta `implementacija/scripts/vtune/collect.ps1` pokreće VTune iz komandne linije za svaku zadatu varijantu i svaku analizu, pa izvozi CSV izvještaje. Pokreće se u PowerShellu **kao administrator**:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\vtune\collect.ps1 -Distances scalar,avx2x4
+```
+
+Koraci:
+1. **Provjere:** da li je PowerShell pokrenut kao administrator (hardversko uzorkovanje na Windowsu to traži), da li postoje program `build\vtune\prs_ann.exe` (build sa simbolima, `-g`) i `vtune.exe`.
+2. **Za svaku varijantu × analizu** (podrazumijevano `hotspots`, `uarch-exploration`, `memory-access`):
+   1. obriše stari rezultat istog imena u `%LOCALAPPDATA%\prs-vtune\<varijanta>-<analiza>`;
+   2. pokrene VTune:
+      ```
+      vtune -collect <analiza> [-knob sampling-mode=hw] -data-limit 0 -result-dir <folder> --
+            cmd.exe /c start /b /wait /affinity 4 prs_ann.exe ivf-bench data/sift 256 32 1000 3 <varijanta> 0
+      ```
+      - `start /affinity 4`: program se veže za logičko jezgro 2 (P-jezgro), da se ne seli na E-jezgra;
+      - `ivf-bench ... 1000 3`: 1000 upita, zagrijavanje + 3 ponavljanja;
+      - zadnji argument `0`: bez poređenja sa skalarnom referencom, da njeno računanje ne uđe u profil (poređenje se radi u mjerenjima bez VTune-a);
+      - `-data-limit 0`: bez VTune-ove granice od 1000 MB, inače bi duže snimanje stalo;
+   3. ispis VTune-a i programa upiše u `docs/vtune/rezultati/<varijanta>/<analiza>-log.txt`;
+   4. napravi dva izvještaja: `-report summary` (sažetak) i `-report hotspots -group-by function -inline-mode off` (metrike po funkciji; `inline-mode off` pripisuje AVX2 intrinzike funkciji u kojoj su);
+   5. kopira ih u `docs/vtune/rezultati/<varijanta>/` kao `<analiza>-summary.csv` i `<analiza>-functions.csv`.
+3. **Nakon snimanja:** `tabela.py` pravi tabele iz tih CSV-ova, a `grafikoni.py` grafikone.
+
+Zašto kratka putanja za rezultate (`%LOCALAPPDATA%\prs-vtune`): VTune-ov hardverski kolektor ne radi sa putanjama dužim od 260 znakova.
+
+Korisni parametri:
+
+| Parametar | Podrazumijevano | Značenje |
+|---|---|---|
+| `-Distances` | `scalar` | varijante, odvojene zarezom |
+| `-Analyses` | sve tri | npr. `-Analyses uarch-exploration` za samo jednu |
+| `-Queries`, `-Repeats` | 1000, 3 | broj upita i ponavljanja |
+| `-Cpu` | 2 | logičko jezgro za vezivanje |
+| `-ResultRoot` | `%LOCALAPPDATA%\prs-vtune` | gdje idu sirovi rezultati |
+| `-HotspotsMode sw` | `hw` | softverski hotspots, radi bez administratora (za probu) |
+| `-DryRun` | — | samo ispiše komande, ništa ne snima |
+
+Trajanje: oko 3–5 minuta po varijanti za sve tri analize. Memory Access je najduža i pravi najveće rezultate (do 4 GB).
 
 ## Ako asistent traži da otvoriš VTune
 
@@ -135,7 +178,7 @@ Folderi `%LOCALAPPDATA%\prs-vtune-proba` i `prs-vtune-izvjestaji` su probe skrip
 
 Za otvaranje ne treba administrator. Učitavanje traje 20–30 s, a Memory Access rezultati (do 4 GB) i duže. Zato ono što ćeš pokazati otvori **prije** prezentacije.
 
-**VTune projekat `PRS-ANN IVF-Flat`** (na laptopu na kojem je snimano) sadrži svih 12 rezultata:
+**VTune projekat `PRS-ANN IVF-Flat`** (na laptopu na kojem je snimano) sadrži svih 24 rezultata:
 - Otvoriti VTune; projekat je lijevo u *Project Navigator*-u, a rezultat se otvara dvoklikom.
 - Projekat je u `Documents\VTune\Projects\PRS-ANN IVF-Flat`. Rezultati u njemu su veze (junction) na foldere u `%LOCALAPPDATA%\prs-vtune`, ne kopije.
 - **Ne brisati** rezultate iz projekta u VTune-u, jer bi to moglo obrisati i originale.

@@ -1,0 +1,36 @@
+Hierarchy Level,Metric Name,Metric Value
+0,Elapsed Time,33.024969
+1,CPU Time,27.665439
+2,Effective Time,27.660439
+2,Spin Time,0.004999
+2,Overhead Time,0.0
+1,Instructions Retired,360955930000
+1,Microarchitecture Usage,57.8
+2,CPI Rate,0.306808
+1,Total Thread Count,4
+1,Paused Time,0.0
+0,Top Hotspots,
+0,Function,Module,CPU Time,% of CPU Time(%)
+0,l2_scalar_k<8>,prs_ann.exe,24.507845,88.6
+0,ann::l2_scalar8,prs_ann.exe,0.399949,1.4
+0,ann::better,prs_ann.exe,0.278964,1.0
+0,func@0x140007050,ialpss2_gpio2_adl.sys,0.271965,1.0
+0,ann::IvfFlatSeq::search,prs_ann.exe,0.241969,0.9
+0,[Others],N/A,1.964747,7.1
+0,Effective Physical Core Utilization,6.5% (0.777 out of 12)
+1,Effective Logical Core Utilization,5.2% (0.838 out of 16)
+0,Collection and Platform Info,
+1,Application Command Line,cmd.exe "/c" "start" "/b" "/wait" "/affinity" "4" "<repo>\implementacija\build\vtune\prs_ann.exe" "ivf-bench" "data/sift" "256" "32" "1000" "3" "scalar8" "0" 
+1,Operating System,Microsoft Windows 11
+1,Computer Name,DESKTOP-3C81MFD
+1,Result Size,182448757
+1,Collection start time,16:08:24 16/11/2026 UTC
+1,Collection stop time,16:08:57 16/11/2026 UTC
+1,Collector Type,Event-based sampling driver
+1,CPU,
+2,Name,Intel(R) microarchitecture code named Alderlake-P
+2,Frequency,3110400343
+2,Logical CPU Count,16
+2,Cache Allocation Technology,
+3,Level 2 capability,not detected
+3,Level 3 capability,not detected

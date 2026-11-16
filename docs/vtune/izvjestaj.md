@@ -244,7 +244,28 @@ Asembler glavne petlje (`objdump`):
 4. **16 akumulatora je sporije u svim slučajevima.** x86 sa AVX2 ima 16 vektorskih registara (xmm/ymm). Sa 16 akumulatora nema mjesta i za učitane vrijednosti, pa kompajler jedan akumulator drži na steku. U svakom koraku ga čita i piše (`vfmadd213ps (%rsp)` i `vmovups %ymm0,(%rsp)`), pa taj lanac čeka memoriju.
 5. **Zaključak:** najbolje je 8 akumulatora, ali iz RAM-a dobitak je mali. Dalje ubrzanje na SIFT1M traži više jezgara (OpenMP) ili manje bajtova po vektoru.
 
-Uslovi: mjereno 16.11. popodne. Apsolutna vremena se razlikuju od noćnog mjerenja u istom režimu (`scalar` 11,4 s naspram 9,06 s, `avx2x4` 21,4 naspram 18,7 GB/s), pa se porede samo varijante iz ovog pokretanja. Razmotavanje nije snimano VTune-om.
+Uslovi: mjereno 16.11. popodne. Apsolutna vremena se razlikuju od noćnog mjerenja u istom režimu (`scalar` 11,4 s naspram 9,06 s, `avx2x4` 21,4 naspram 18,7 GB/s), pa se porede samo varijante iz ovog pokretanja.
+
+**VTune za razmotavanje.** `scalar8`, `scalar16`, `avx2x8` i `avx2x16` su snimljeni sa `collect.ps1` u režimu Best performance; VTune pokazuje prosječnu frekvenciju ~4 GHz, a kod ranijih snimanja 2,8–3,2 GHz. Rezultati su u VTune projektu i u `rezultati/<varijanta>/`. Funkcija udaljenosti, P-jezgro (sve varijante u [`rezultati/tabele.md`](rezultati/tabele.md)):
+
+| Metrika | `avx2x4`¹ | `avx2x8` | `avx2x16` | `scalar8` | `scalar16` |
+|---|---|---|---|---|---|
+| taktova po elementu | 0,75 | 0,79 | 0,77 | 1,54 | 1,58 |
+| instrukcija po elementu | 0,89 | 1,17 | 1,45 | 5,11 | 5,24 |
+| Front-End Bound % | 4,9 | 1,4 | 0,8 | 1,7 | 1,1 |
+| Memory Bound % | 41,9 | 39,4 | **47,6** | 20,5 | 21,3 |
+| — DRAM Bound % | 43,6 | 33,5 | **22,3** | 15,6 | 13,4 |
+| — **Store Bound %** | 0,0 | 0,0 | **13,3** | 0,0 | 0,0 |
+| Core Bound % | 27,2 | 31,3 | 17,9 | 18,1 | 21,0 |
+| FP Vector % | 37,9 | 34,2 | 31,3 | 0,0 | 0,0 |
+
+¹ `avx2x4` je iz snimanja uz Energy Saver; procenti vezani za memoriju zavise od frekvencije, pa se direktno porede samo `avx2x8` i `avx2x16` (isto snimanje).
+
+Šta VTune dodaje:
+1. **Akumulator na steku vidi se direktno: `avx2x16` ima Store Bound 13,3 %**, a `avx2x4` i `avx2x8` 0 %. To su upisi akumulatora na stek u svakom koraku, isto što pokazuje asembler. Memory Bound zato raste (47,6 %), iako se RAM čeka manje (DRAM Bound 22,3 %): dio čekanja je na vlastiti stek, ne na podatke.
+2. **Više instrukcija po elementu sa više akumulatora** (0,89 → 1,17 → 1,45). Petlja je kraća po elementu, ali SIFT vektor ima samo 128 brojeva, pa se po pozivu funkcije petlja izvrši samo 1–2 puta. Fiksni trošak poziva se ne raspodijeli: sabiranje svih akumulatora na kraju i čuvanje registara xmm6–xmm15, koje Windows x64 konvencija poziva traži kad funkcija koristi te registre.
+3. **Front-End Bound pada sa razmotavanjem** (skalarno 15,3 → 1,1 %, AVX2 4,9 → 0,8 %). Manje skokova i brojača petlje po elementu znači manje posla za dohvat instrukcija.
+4. **Skalarna verzija sa 8 akumulatora:** 1,54 takta po elementu (`scalar4` 1,73 u ranijem snimanju). Lanac sabiranja više ne koči, a Memory Bound raste na ~20 %.
 
 ## 8. Ograničenja mjerenja
 
