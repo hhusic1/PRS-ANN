@@ -411,7 +411,51 @@ Ovo je sažetak top-down metrike Retiring: koliki dio slotova radi koristan posa
 2. **U kešu je dobitak manji (1,11× u odnosu na `avx2x4`),** jer tamo memorija nije bila granica.
 3. **Skalarna `uint8` verzija je samo 1,18× brža od `scalar`.** I ona ima lanac sabiranja, pa joj manje bajtova malo pomaže. Dobitak dolazi tek uz SIMD.
 
-<!-- VTUNE-U8 -->
+**VTune poslije poboljšanja.** `u8avx2` je snimljen sa `collect.ps1 -Distances u8avx2` u režimu Best performance. Najpoštenije se poredi sa `avx2x8`, snimljenim u istom režimu (~4 GHz); `avx2x4` je snimljen uz Energy Saver.
+
+Zastavice (Summary cijelog programa, P-jezgro; ⚑ = VTune označava):
+
+| Metrika | `avx2x8` (float) | `u8avx2` |
+|---|---|---|
+| Back-End Bound | 68,9 % ⚑ | 34,9 % ⚑ |
+| — Memory Bound | 39,6 % ⚑ | **19,6 %** |
+| —— L3 Bound | 8,7 % ⚑ | 4,0 % |
+| ——— SQ Full | 2,8 % ⚑ | **0,3 %** |
+| —— DRAM Bound | 30,9 % ⚑ | 17,6 % |
+| ——— Memory Bandwidth | 92,7 % ⚑ | 71,8 % |
+| — Core Bound | 29,3 % ⚑ | 15,3 % ⚑ |
+| —— Port Utilization | 19,6 % ⚑ | 20,5 % ⚑ |
+| Broj zastavica na P-jezgru (uarch) | 11 | **4** |
+| Memory Access: Memory Bound / DRAM Bound | 38,5 % ⚑ / 32,2 % ⚑ | 22,0 % ⚑ / 16,2 % ⚑ |
+
+Funkcija udaljenosti (P-jezgro; sve u [`rezultati/tabele.md`](rezultati/tabele.md)):
+
+| Metrika | `avx2x4`¹ | `avx2x8` | `u8avx2` |
+|---|---|---|---|
+| taktova po elementu | 0,75 | 0,79 | **0,22** |
+| instrukcija po elementu | 0,89 | 1,17 | 0,62 |
+| Retiring (koristan posao) % | 24,6 | 28,4 | **59,8** |
+| Back-End Bound % | 69,2 | 70,7 | 36,2 |
+| — Memory Bound % | 41,9 | 39,4 | 23,1 |
+| — Core Bound % | 27,2 | 31,3 | 13,1 |
+| 256-bitne vektorske operacije % | 37,9 (FP) | 34,2 (FP) | 15,9 (cjelobrojne) |
+
+¹ snimljeno uz Energy Saver.
+
+**Šta se vidi:**
+1. **Memorijske zastavice u uarch analizi su nestale.**
+   - Memory Bound pada sa 39,6 na 19,6 %.
+   - SQ Full pada sa 2,8 na 0,3 %: red zahtjeva jezgra prema memoriji više nije pun.
+   - Memory Bandwidth pada sa 92,7 na 71,8 %.
+
+   U Memory Access analizi, koja ima niži prag, Memory Bound i DRAM Bound su prepolovljeni, ali i dalje označeni. Podaci i dalje dolaze iz RAM-a (16,7 MB po upitu), samo ih ima 4× manje.
+2. **Koristan posao (Retiring) raste sa 28 na 60 %,** a taktova po elementu je 3,6× manje (0,79 → 0,22).
+3. **Preostale zastavice su Back-End Bound (34,9 %), Core Bound i Port Utilization.** Novo označena je i "Cycles of 3+ Ports Utilized" (55,8 %): izvršne jedinice su sada većinom zauzete, pa je granica pomjerena sa memorije na računanje, što je očekivano za bržu verziju.
+4. **Novo usko grlo se vidi u hotspots.** Funkcija udaljenosti sada nosi 57,9 % vremena (ranije 86 %), a petlja pretrage `IvfFlatU8::search` 20,3 % (top-k heap, pretvaranje u float, prolaz kroz liste). Sljedeće poboljšanje bi bilo tamo, ili sa više jezgara.
+5. **Iskorištenost jezgara je i dalje ~7 % (jedna nit),** što je tema OpenMP faze.
+6. **Vector Capacity Usage (FPU) je 0 %,** jer VTune ovom metrikom broji samo FP instrukcije. `uint8` jezgro koristi cjelobrojne 256-bitne operacije (15,9 % slotova).
+
+Rezultati su u VTune projektu (`u8avx2-*`) i u `rezultati/u8avx2/`; zastavice prije i poslije su u [`rezultati/oznacene-metrike.txt`](rezultati/oznacene-metrike.txt).
 
 ## 9. Zaključak
 

@@ -114,7 +114,7 @@ Zastavica znači "ovdje ima prostora za poboljšanje", a ne "kod je pogrešan". 
 
 | Zastavica | Kratak odgovor | Šta smo uradili |
 |---|---|---|
-| **Back-End / Memory / DRAM Bound, Memory Bandwidth, L3 Bound, SQ Full** (`avx2x4`) | Svaki upit čita 67 MB, svaki bajt jednom, iz RAM-a. SQ Full znači da je red zahtjeva jezgra prema memoriji pun, pa jedno jezgro ne može tražiti brže (~20 GB/s od mogućih ~45). | Vektori kao `uint8` (4× manje bajtova, isti rezultati): **2,45× brže** od `avx2x4` na SIFT1M |
+| **Back-End / Memory / DRAM Bound, Memory Bandwidth, L3 Bound, SQ Full** (`avx2x4`) | Svaki upit čita 67 MB, svaki bajt jednom, iz RAM-a. SQ Full znači da je red zahtjeva jezgra prema memoriji pun, pa jedno jezgro ne može tražiti brže (~20 GB/s od mogućih ~45). | Vektori kao `uint8` (4× manje bajtova, isti rezultati): **2,45× brže** od `avx2x4` na SIFT1M. VTune poslije: memorijske zastavice u uarch nestale (Memory Bound 39,6 → 19,6 %, SQ Full 2,8 → 0,3 %), zastavica na P-jezgru 11 → 4 |
 | **Core Bound, Port Utilization, 2 Ports** (`avx2x4`) | FP instrukcije idu samo na 3 porta; vektor ima samo 128 brojeva, pa fiksni dio po udaljenosti (horizontalni zbir, heap) koristi 1–2 porta. Vektorizacija je već na maksimumu za AVX2 (Vector Capacity Usage 48 % = 256 od 512 bita). | `uint8` jezgro obrađuje 16 vrijednosti po instrukciji umjesto 8 |
 | **Front-End Bound 15,5 %** (`scalar`) | Petlja od 7 instrukcija sa skokom nazad u svakoj iteraciji ide iz Loop Stream Detectora, pa dio slotova ostaje prazan. | Razmotavanje (`scalar8`): Front-End Bound **1,7 %**, 1,89× brže |
 | **Bad Speculation 5–6 %** (`scalar`, nije označeno) | Izlaz iz petlje od 128 iteracija se pogrešno predvidi jednom po udaljenosti: ~17 taktova kazne na ~254 takta ≈ 6–8 %. | Razmotavanje / SIMD: 1,3 % (`scalar8`), 0,2 % (`avx2x4`) |
@@ -144,6 +144,7 @@ Sirovi VTune rezultati, `%LOCALAPPDATA%\prs-vtune\`:
 | `avx2x4-hotspots`, `avx2x4-uarch-exploration`, `avx2x4-memory-access` | 15.11. 23:59 – 16.11. 00:02, neopterećen računar | snimci 06–08, tabele u izvještaju §6 |
 | `scalar4-*`, `avx2-*` | 15.11. 19:41–19:58, opterećen računar | samo za smjer (izvještaj §6, tačka 4) |
 | `scalar8-*`, `scalar16-*`, `avx2x8-*`, `avx2x16-*` | 16.11. 17:09–17:21, režim Best performance | eksperiment razmotavanja (izvještaj §7); `avx2x16` uarch pokazuje Store Bound 13,3 % (akumulator na steku) |
+| `u8avx2-*` | 16.11. 19:16–19:18, režim Best performance | poboljšanje za označene memorijske metrike (izvještaj §8a); porediti sa `avx2x8-*` (isti režim) |
 | `dl-test-1`, `dl-test-1b` | probe skripte | ne koristiti |
 
 Folderi `%LOCALAPPDATA%\prs-vtune-proba` i `prs-vtune-izvjestaji` su probe skripte i pomoćni CSV-ovi; ne koriste se.
@@ -196,7 +197,7 @@ Trajanje: oko 3–5 minuta po varijanti za sve tri analize. Memory Access je naj
 
 Za otvaranje ne treba administrator. Učitavanje traje 20–30 s, a Memory Access rezultati (do 4 GB) i duže. Zato ono što ćeš pokazati otvori **prije** prezentacije.
 
-**VTune projekat `PRS-ANN IVF-Flat`** (na laptopu na kojem je snimano) sadrži svih 24 rezultata:
+**VTune projekat `PRS-ANN IVF-Flat`** (na laptopu na kojem je snimano) sadrži svih 27 rezultata:
 - Otvoriti VTune; projekat je lijevo u *Project Navigator*-u, a rezultat se otvara dvoklikom.
 - Projekat je u `Documents\VTune\Projects\PRS-ANN IVF-Flat`. Rezultati u njemu su veze (junction) na foldere u `%LOCALAPPDATA%\prs-vtune`, ne kopije.
 - **Ne brisati** rezultate iz projekta u VTune-u, jer bi to moglo obrisati i originale.

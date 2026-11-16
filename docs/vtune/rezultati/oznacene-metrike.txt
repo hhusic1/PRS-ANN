@@ -76,3 +76,85 @@ Rezultati: %LOCALAPPDATA%\prs-vtune\<varijanta>-<analiza> (scalar i avx2x4, Ener
       This metric shows how often CPU was stalled on L3 cache, or contended with a sibling Core. Avoiding cache misses (L2 misses/L3 hits) improves the latency and increases performance.
   [P-core] DRAM Bound: 39.3% of Clockticks
       This metric shows how often CPU was stalled on the main memory (DRAM). Caching typically improves the latency and increases performance.
+
+##### Poslije poboljsanja: uint8 vektori (u8avx2) i float poredjenje u istom rezimu (avx2x8), Best performance
+
+=== avx2x8-uarch-exploration
+  [P-core] Back-End Bound: 68.9% of Pipeline Slots
+      A significant portion of pipeline slots are remaining empty. When operations take too long in the back-end, they introduce bubbles in the pipeline that ultimately cause fewer pipeline slots containing useful work to be retired per cycle than the machine is capable to support. This opportunity cost results in slower execution. Long- latency operations like divides and memory operations can cause th
+  [P-core] Memory Bound: 39.6% of Pipeline Slots
+      The metric value is high. This can indicate that the significant fraction of execution pipeline slots could be stalled due to demand memory load and stores. Use Memory Access analysis to have the metric breakdown by memory hierarchy, memory bandwidth information, correlation by memory objects.
+  [P-core] L3 Bound: 8.7% of Clockticks
+      This metric shows how often CPU was stalled on L3 cache, or contended with a sibling Core. Avoiding cache misses (L2 misses/L3 hits) improves the latency and increases performance.
+  [P-core] L3 Latency: 18.9% of Clockticks
+      This metric shows a fraction of cycles with demand load accesses that hit the L3 cache under unloaded scenarios (possibly L3 latency limited). Avoiding private cache misses (i.e. L2 misses/L3 hits) will improve the latency, reduce contention with sibling physical cores and increase performance. Note the value of this node may overlap with its siblings.
+  [P-core] SQ Full: 2.8% of Clockticks
+      This metric measures fraction of cycles where the Super Queue (SQ) was full taking into account all request-types and both hardware SMT threads. The Super Queue is used for requests to access the L2 cache or to go out to the Uncore.
+  [P-core] DRAM Bound: 30.9% of Clockticks
+      This metric shows how often CPU was stalled on the main memory (DRAM). Caching typically improves the latency and increases performance.
+  [P-core] Memory Bandwidth: 92.7% of Clockticks
+      Issue: A significant fraction of cycles was stalled due to approaching bandwidth limits of the main memory (DRAM). Tips: Improve data accesses to reduce cacheline transfers from/to memory using these possible techniques: - Consume all bytes of each cacheline before it is evicted (for example, reorder structure elements and split non-hot ones). - Merge compute-limited and bandwidth-limited loops. -
+  [P-core] Memory Latency: 2.2% of Clockticks
+      Issue: A significant fraction of cycles was stalled due to the latency of the main memory (DRAM). Tips: Improve data accesses or interleave them with compute using such possible techniques as data layout re- structuring or software prefetches (through the compiler).
+  [P-core] Core Bound: 29.3% of Pipeline Slots
+      This metric represents how much Core non-memory issues were of a bottleneck. Shortage in hardware compute resources, or dependencies software's instructions are both categorized under Core Bound. Hence it may indicate the machine ran out of an OOO resources, certain execution units are overloaded or dependencies in program's data- or instruction- flow are limiting the performance (e.g. FP-chained 
+  [P-core] Port Utilization: 19.6% of Clockticks
+      Issue: A significant fraction of cycles was stalled due to Core non-divider-related issues. Tips: Use vectorization to reduce pressure on the execution ports as multiple elements are calculated with same uOp.
+  [P-core] Cycles of 2 Ports Utilized: 9.0% of Clockticks
+      This metric represents cycles fraction CPU executed total of 2 uops per cycle on all execution ports (Logical Processor cycles since ICL, Physical Core cycles otherwise). Tip: Loop Vectorization - most compilers feature auto-Vectorization options today- reduces pressure on the execution ports as multiple elements are calculated with same uop.
+  [E-core] Back-End Bound: 39.2% of Pipeline Slots
+      A significant portion of pipeline slots are remaining empty. When operations take too long in the back-end, they introduce bubbles in the pipeline that ultimately cause fewer pipeline slots containing useful work to be retired per cycle than the machine is capable to support. This opportunity cost results in slower execution. Long- latency operations like divides and memory operations can cause th
+  [E-core] Core Bound: 27.0% of Pipeline Slots
+      This metric represents how much Core non-memory issues were of a bottleneck. Shortage in hardware compute resources, or dependencies software's instructions are both categorized under Core Bound. Hence it may indicate the machine ran out of an OOO resources, certain execution units are overloaded or dependencies in program's data- or instruction- flow are limiting the performance (e.g. FP-chained 
+  [E-core] Serializing Operations: 18.6% of Pipeline Slots
+      A significant fraction of cycles was spent handling serializing operations. Instructions like CPUID, WRMSR, or LFENCE serialize the out-of-order execution, which may limit performance.
+  [ukupno] Effective Physical Core Utilization: 6.2% (0.742 out of 12)
+      The metric value is low, which may signal a poor physical CPU cores utilization caused by: - load imbalance - threading runtime overhead - contended synchronization - thread/process underutilization - incorrect affinity that utilizes logical cores instead of physical cores Explore sub-metrics to estimate the efficiency of MPI and OpenMP parallelism or run the Locks and Waits analysis to identify p
+  [ukupno] Effective Logical Core Utilization: 5.1% (0.822 out of 16)
+      The metric value is low, which may signal a poor logical CPU cores utilization. Consider improving physical core utilization as the first step and then look at opportunities to utilize logical cores, which in some cases can improve processor throughput and overall performance of multi-threaded applications.
+
+=== avx2x8-memory-access
+  [P-core] Memory Bound: 38.5% of Pipeline Slots
+      The metric value is high. This can indicate that the significant fraction of execution pipeline slots could be stalled due to demand memory load and stores. Use Memory Access analysis to have the metric breakdown by memory hierarchy, memory bandwidth information, correlation by memory objects.
+  [P-core] L3 Bound: 8.5% of Clockticks
+      This metric shows how often CPU was stalled on L3 cache, or contended with a sibling Core. Avoiding cache misses (L2 misses/L3 hits) improves the latency and increases performance.
+  [P-core] DRAM Bound: 32.2% of Clockticks
+      This metric shows how often CPU was stalled on the main memory (DRAM). Caching typically improves the latency and increases performance.
+
+=== u8avx2-hotspots
+  [ukupno] Effective Physical Core Utilization: 6.5% (0.775 out of 12)
+      The metric value is low, which may signal a poor physical CPU cores utilization caused by: - load imbalance - threading runtime overhead - contended synchronization - thread/process underutilization - incorrect affinity that utilizes logical cores instead of physical cores Explore sub-metrics to estimate the efficiency of MPI and OpenMP parallelism or run the Locks and Waits analysis to identify p
+  [ukupno] Effective Logical Core Utilization: 5.0% (0.801 out of 16)
+      The metric value is low, which may signal a poor logical CPU cores utilization. Consider improving physical core utilization as the first step and then look at opportunities to utilize logical cores, which in some cases can improve processor throughput and overall performance of multi-threaded applications.
+
+=== u8avx2-uarch-exploration
+  [P-core] Back-End Bound: 34.9% of Pipeline Slots
+      A significant portion of pipeline slots are remaining empty. When operations take too long in the back-end, they introduce bubbles in the pipeline that ultimately cause fewer pipeline slots containing useful work to be retired per cycle than the machine is capable to support. This opportunity cost results in slower execution. Long- latency operations like divides and memory operations can cause th
+  [P-core] Core Bound: 15.3% of Pipeline Slots
+      This metric represents how much Core non-memory issues were of a bottleneck. Shortage in hardware compute resources, or dependencies software's instructions are both categorized under Core Bound. Hence it may indicate the machine ran out of an OOO resources, certain execution units are overloaded or dependencies in program's data- or instruction- flow are limiting the performance (e.g. FP-chained 
+  [P-core] Port Utilization: 20.5% of Clockticks
+      Issue: A significant fraction of cycles was stalled due to Core non-divider-related issues. Tips: Use vectorization to reduce pressure on the execution ports as multiple elements are calculated with same uOp.
+  [P-core] Cycles of 3+ Ports Utilized: 55.8% of Clockticks
+      This metric represents Core cycles fraction CPU executed total of 3 or more uops per cycle on all execution ports (Logical Processor cycles since ICL, Physical Core cycles otherwise).
+  [E-core] Front-End Bound: 21.6% of Pipeline Slots
+      Issue: A significant portion of Pipeline Slots is remaining empty due to issues in the Front-End. Tips:  Make sure the code working size is not too large, the code layout does not require too many memory accesses per cycle to get enough instructions for filling four pipeline slots, or check for microcode assists.
+  [E-core] IFetch Bandwidth: 12.4% of Pipeline Slots
+      This metric represents a fraction of slots that were not delivered by the frontend due to frontend bandwidth restrictions due to decode, predecode, cisc, and other limitations.
+  [E-core] Decode: 5.2% of Pipeline Slots
+      A significant percentage of issue slots were not delivered by the frontend due to decode stall.
+  [E-core] Back-End Bound: 35.8% of Pipeline Slots
+      A significant portion of pipeline slots are remaining empty. When operations take too long in the back-end, they introduce bubbles in the pipeline that ultimately cause fewer pipeline slots containing useful work to be retired per cycle than the machine is capable to support. This opportunity cost results in slower execution. Long- latency operations like divides and memory operations can cause th
+  [E-core] Core Bound: 26.1% of Pipeline Slots
+      This metric represents how much Core non-memory issues were of a bottleneck. Shortage in hardware compute resources, or dependencies software's instructions are both categorized under Core Bound. Hence it may indicate the machine ran out of an OOO resources, certain execution units are overloaded or dependencies in program's data- or instruction- flow are limiting the performance (e.g. FP-chained 
+  [E-core] Serializing Operations: 17.9% of Pipeline Slots
+      A significant fraction of cycles was spent handling serializing operations. Instructions like CPUID, WRMSR, or LFENCE serialize the out-of-order execution, which may limit performance.
+  [ukupno] Effective Physical Core Utilization: 7.0% (0.841 out of 12)
+      The metric value is low, which may signal a poor physical CPU cores utilization caused by: - load imbalance - threading runtime overhead - contended synchronization - thread/process underutilization - incorrect affinity that utilizes logical cores instead of physical cores Explore sub-metrics to estimate the efficiency of MPI and OpenMP parallelism or run the Locks and Waits analysis to identify p
+  [ukupno] Effective Logical Core Utilization: 5.3% (0.853 out of 16)
+      The metric value is low, which may signal a poor logical CPU cores utilization. Consider improving physical core utilization as the first step and then look at opportunities to utilize logical cores, which in some cases can improve processor throughput and overall performance of multi-threaded applications.
+
+=== u8avx2-memory-access
+  [P-core] Memory Bound: 22.0% of Pipeline Slots
+      The metric value is high. This can indicate that the significant fraction of execution pipeline slots could be stalled due to demand memory load and stores. Use Memory Access analysis to have the metric breakdown by memory hierarchy, memory bandwidth information, correlation by memory objects.
+  [P-core] DRAM Bound: 16.2% of Clockticks
+      This metric shows how often CPU was stalled on the main memory (DRAM). Caching typically improves the latency and increases performance.
