@@ -104,23 +104,101 @@ Kako su izračunate brojke po elementu: Clockticks ili Instructions Retired iz V
 - **"Brojke na snimcima malo se razlikuju od tabele."** Snimci prikazuju Summary cijelog programa (sve niti i funkcije), a tabele su za samu funkciju udaljenosti. Npr. Retiring je 67,1 % na snimku 04, a 68,9 % u tabeli.
 - **"Ako je zavisnost granica, zašto VTune ne kaže Core Bound?"** Dok sabiranje traje 2 takta, procesor izvrši ostalih 6 instrukcija petlje, pa VTune vidi koristan posao. Zavisnost se vidi u tačno 2 takta po elementu, a uklanjanjem lanca (`scalar4`) takti padaju za ~30 %.
 
-## Ako bude demonstracija uživo
+## Gdje su svi rezultati
+
+| Šta | Gdje | Napomena |
+|---|---|---|
+| Vremena (`ivf-bench`, bez VTune-a) | `docs/vtune/rezultati/vremena-sift1m.txt`, `vremena-sift10k-u-kesu.txt` | osnovna mjerenja, Energy Saver |
+| Kontrolno mjerenje | `docs/vtune/rezultati/vremena-*-best-performance.txt` | režim Best performance |
+| VTune izvještaji kao CSV | `docs/vtune/rezultati/<varijanta>/`: `<analiza>-summary.csv`, `<analiza>-functions.csv`, `<analiza>-log.txt` | u repou; iz njih su tabele i grafikoni |
+| Prvo VTune snimanje skalarne verzije | `docs/vtune/rezultati/scalar-pocetno/` | samo CSV; sirovi rezultat je zamijenjen ponovljenim snimanjem |
+| Sirovi VTune rezultati (otvaraju se u VTune-u) | `%LOCALAPPDATA%\prs-vtune\<varijanta>-<analiza>\` | samo na laptopu na kojem je snimano, nisu u repou (0,1–4 GB po rezultatu) |
+| Snimci ekrana i grafikoni | `docs/vtune/slike/`: 01–08 snimci, 09–12 grafikoni | |
+| Program za VTune i demonstraciju | `implementacija/build/vtune/prs_ann.exe` | isti kod kao Release, plus simboli (`-g`); nije u repou |
+| Podaci i sačuvani indeks | `implementacija/data/sift/` (SIFT1M, indeks 492 MB), `implementacija/data/siftsmall/` | nisu u repou |
+
+Sirovi VTune rezultati, `%LOCALAPPDATA%\prs-vtune\`:
+
+| Folderi | Snimljeno | Koristi se za |
+|---|---|---|
+| `scalar-hotspots`, `scalar-uarch-exploration`, `scalar-memory-access` | 15.11. 23:50–23:58, neopterećen računar | snimci 03–05, tabele u izvještaju §6 |
+| `avx2x4-hotspots`, `avx2x4-uarch-exploration`, `avx2x4-memory-access` | 15.11. 23:59 – 16.11. 00:02, neopterećen računar | snimci 06–08, tabele u izvještaju §6 |
+| `scalar4-*`, `avx2-*` | 15.11. 19:41–19:58, opterećen računar | samo za smjer (izvještaj §6, tačka 4) |
+| `dl-test-1`, `dl-test-1b` | probe skripte | ne koristiti |
+
+Folderi `%LOCALAPPDATA%\prs-vtune-proba` i `prs-vtune-izvjestaji` su probe skripte i pomoćni CSV-ovi; ne koriste se.
+
+## Ako asistent traži da otvoriš VTune
+
+### Najbrže: otvoriti postojeći rezultat
+
+Za otvaranje ne treba administrator. Učitavanje traje 20–30 s, a Memory Access rezultati (do 4 GB) i duže. Zato ono što ćeš pokazati otvori **prije** prezentacije.
+
+PowerShell:
+
+```powershell
+& "C:\Program Files (x86)\Intel\oneAPI\vtune\latest\bin64\vtune-gui.exe" "$env:LOCALAPPDATA\prs-vtune\avx2x4-uarch-exploration"
+```
+
+Drugi način: u VTune-u *File → Open → Result...* i izabrati `.vtune` fajl u folderu rezultata (npr. `avx2x4-uarch-exploration.vtune`). Za "prije i poslije" otvoriti i `scalar-uarch-exploration`; svaki rezultat se otvara u svom tabu.
+
+### Šta pokazati u kojoj analizi
+
+| Analiza | Tab | Šta pokazati |
+|---|---|---|
+| Hotspots | Summary | *Top Hotspots*: `ann::l2_scalar` nosi 93 % CPU vremena |
+| Hotspots | Bottom-up | funkcije poredane po CPU vremenu. Dvoklik na `ann::l2_scalar` otvara izvorni kod sa vremenom po liniji, a dugme *Assembly* asembler, tj. petlju sa `vaddss` iz izvještaja §3 |
+| Microarchitecture Exploration | Summary | top-down stablo (snimci 04 i 07): Retiring, pa Back-End Bound → Memory Bound → DRAM Bound → Memory Bandwidth |
+| Microarchitecture Exploration | Bottom-up | iste metrike po funkciji; gledati red `ann::l2_scalar` ili `ann::l2_avx2_fma4` |
+| Memory Access | Summary | Memory Bound, DRAM Bound i propusnost DRAM-a |
+
+Kod `avx2x4` Bottom-up prikazuje AVX2 intrinzike (`_mm256_fmadd_ps`...) kao zasebne funkcije, pa `l2_avx2_fma4` izgleda kao da nosi malo vremena. U traci sa filterima na dnu prozora prebaciti *Inline Mode* na *off*; tada se vrijeme pripiše `l2_avx2_fma4`, kao u našim CSV-ovima (`-inline-mode off`).
+
+### Šta znače stvari na ekranu koje nisu u tabelama
+
+| Na ekranu | Značenje |
+|---|---|
+| crvena vrijednost sa zastavicom | VTune označava da metrika prelazi njegov prag za mogući problem (npr. Memory Bound 39,3 % kod `avx2x4`) |
+| "of Pipeline Slots" / "of Clockticks" | jedinica metrike; zato DRAM Bound može biti veći od Memory Bound |
+| Performance-core (P-core) / Efficient-core (E-core) | metrike odvojene po tipu jezgra. Program je vezan za P-jezgro, pa se gleda P-core dio. E-core dio su drugi procesi i sam VTune, sa malo uzoraka |
+| Effective Physical Core Utilization ~6 % (0,7 od 12), crveno | program namjerno koristi jedno jezgro; više jezgara je OpenMP faza |
+| Elapsed Time (npr. 25,9 s) | cijelo snimanje: učitavanje indeksa, zagrijavanje, 3 ponavljanja i trošak VTune-a. Nije vrijeme pretrage, koje je mjereno bez VTune-a (4,9 s) |
+| Clockticks, Instructions Retired | ukupan broj taktova i izvršenih instrukcija; iz njih su izračunati takti i instrukcije po elementu |
+| MUX Reliability (~0,98) | procesor ima ograničen broj brojača, pa ih VTune smjenjuje (multipleksiranje). Vrijednost blizu 1 znači da su procjene pouzdane |
+| Average CPU Frequency (~2,8 GHz) | prosječna frekvencija tokom snimanja; niža od maksimalne zbog Energy Savera (izvještaj §8) |
+| ikona "?" pored metrike | VTune-ov opis metrike; korisno ako asistent pita za definiciju |
+
+### Novo snimanje uživo (samo ako insistira)
+
+Treba PowerShell pokrenut **kao administrator**. Snimanje sa pripremom rezultata traje oko 1,5 minute.
+
+**Ne pokretati `collect.ps1`:** briše postojeće rezultate istog imena i prepisuje CSV-ove u `docs/`. Umjesto toga, iz `implementacija/`, kraće snimanje u poseban folder (200 upita, 1 ponavljanje):
+
+```powershell
+& "C:\Program Files (x86)\Intel\oneAPI\vtune\latest\bin64\vtune.exe" -collect hotspots -knob sampling-mode=hw -result-dir "$env:LOCALAPPDATA\prs-vtune-demo\avx2x4-hotspots" -- cmd.exe /c start /b /wait /affinity 4 "$PWD\build\vtune\prs_ann.exe" ivf-bench data/sift 256 32 200 1 avx2x4 0
+```
+
+```powershell
+& "C:\Program Files (x86)\Intel\oneAPI\vtune\latest\bin64\vtune-gui.exe" "$env:LOCALAPPDATA\prs-vtune-demo\avx2x4-hotspots"
+```
+
+Za ponovno snimanje promijeniti ime foldera rezultata ili obrisati stari.
+
+## Ako bude demonstracija programa uživo
 
 Uslov: na računaru postoje `data/sift` i sačuvani indeks. Prvo pokretanje pravi indeks i traje 1,5–2 minute, pa ga pokrenuti prije prezentacije.
 
-Iz `implementacija/`, u PowerShellu ili cmd-u (vezano za P-jezgro):
+Iz `implementacija/`, u PowerShellu ili cmd-u (vezano za P-jezgro). Na laptopu na kojem je mjereno program je `build\vtune\prs_ann.exe`; nakon običnog CMake builda je `build\Release\prs_ann.exe`.
 
 ```powershell
-cmd /c start /b /wait /affinity 4 build\Release\prs_ann.exe ivf-bench data/sift 256 32 1000 5 scalar
+cmd /c start /b /wait /affinity 4 build\vtune\prs_ann.exe ivf-bench data/sift 256 32 1000 5 scalar
 ```
 
 ```powershell
-cmd /c start /b /wait /affinity 4 build\Release\prs_ann.exe ivf-bench data/sift 256 32 1000 5 avx2x4
+cmd /c start /b /wait /affinity 4 build\vtune\prs_ann.exe ivf-bench data/sift 256 32 1000 5 avx2x4
 ```
 
 U ispisu pokazati medijan, QPS i red "identicno skalarnoj: 1000 / 1000 upita". Skalarna verzija traje oko 1 minute (zagrijavanje + 5 ponavljanja po ~12 s). `avx2x4` traje oko 45 s, jer jednom izračuna i skalarnu referencu za poređenje. Ako nema vremena, staviti 2 ponavljanja umjesto 5.
-
-VTune GUI: otvoriti rezultat iz `%LOCALAPPDATA%\prs-vtune\` (npr. `avx2x4-uarch-exploration`) i pokazati Summary.
 
 ## Ostala vjerovatna pitanja
 
