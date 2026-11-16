@@ -1,4 +1,5 @@
 #include "distance.hpp"
+#include "ivf_u8.hpp"
 
 // AVX2 + FMA verzije udaljenosti. Kompajliraju se sa -mavx2 -mfma (samo na
 // x86, CMakeLists.txt); poziva ih se samo ako cpu_has_avx2_fma() (ivf-bench).
@@ -103,6 +104,46 @@ namespace ann
 
     float l2_avx2_fma8(const float* a, const float* b, std::size_t d) { return l2_avx2_fma_k<8>(a, b, d); }
     float l2_avx2_fma16(const float* a, const float* b, std::size_t d) { return l2_avx2_fma_k<16>(a, b, d); }
+
+    // uint8 verzija (ivf_u8.hpp): 16 bajtova se proširi u 16 × int16
+    // (vpmovzxbw), razlika je u int16 (-255..255), a vpmaddwd kvadrira i sabere
+    // susjedne parove u int32 (najviše 2 · 255² po traci). Četiri akumulatora,
+    // 64 elementa po koraku (SIFT d = 128: dva koraka). Sve je cjelobrojno i
+    // tačno; po elementu se čita 1 bajt umjesto 4.
+    std::uint32_t l2_u8_avx2(const std::uint8_t* a, const std::uint8_t* b, std::size_t d)
+    {
+        const auto step = [&](std::size_t off, __m256i acc)
+        {
+            const __m256i va = _mm256_cvtepu8_epi16(_mm_loadu_si128(reinterpret_cast<const __m128i*>(a + off)));
+            const __m256i vb = _mm256_cvtepu8_epi16(_mm_loadu_si128(reinterpret_cast<const __m128i*>(b + off)));
+            const __m256i diff = _mm256_sub_epi16(va, vb);
+            return _mm256_add_epi32(acc, _mm256_madd_epi16(diff, diff));
+        };
+        __m256i acc0 = _mm256_setzero_si256(), acc1 = _mm256_setzero_si256();
+        __m256i acc2 = _mm256_setzero_si256(), acc3 = _mm256_setzero_si256();
+        std::size_t i = 0;
+        for (; i + 64 <= d; i += 64)
+        {
+            acc0 = step(i, acc0);
+            acc1 = step(i + 16, acc1);
+            acc2 = step(i + 32, acc2);
+            acc3 = step(i + 48, acc3);
+        }
+        __m256i acc = _mm256_add_epi32(_mm256_add_epi32(acc0, acc1), _mm256_add_epi32(acc2, acc3));
+        for (; i + 16 <= d; i += 16)
+            acc = step(i, acc);
+        // Horizontalni zbir 8 traka int32.
+        __m128i s = _mm_add_epi32(_mm256_castsi256_si128(acc), _mm256_extracti128_si256(acc, 1));
+        s = _mm_add_epi32(s, _mm_shuffle_epi32(s, _MM_SHUFFLE(1, 0, 3, 2)));
+        s = _mm_add_epi32(s, _mm_shuffle_epi32(s, _MM_SHUFFLE(2, 3, 0, 1)));
+        auto sum = static_cast<std::uint32_t>(_mm_cvtsi128_si32(s));
+        for (; i < d; ++i)
+        {
+            const int diff = static_cast<int>(a[i]) - static_cast<int>(b[i]);
+            sum += static_cast<std::uint32_t>(diff * diff);
+        }
+        return sum;
+    }
 }
 
 #endif

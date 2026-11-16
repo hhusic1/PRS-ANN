@@ -1,6 +1,6 @@
 # Tabele (generisano)
 
-Generisano skriptom `python implementacija/scripts/vtune/tabela.py scalar scalar4 scalar8 scalar16 avx2 avx2x4 avx2x8 avx2x16`. Vremena su iz samostalnih mjerenja (bez VTune-a), uz Windows Energy Saver; tabele iz fajlova `*-best-performance.txt` su kontrolno mjerenje u režimu Best performance, a `*-razmotavanje.txt` eksperiment sa 8 i 16 akumulatora (Best performance, jedno pokretanje).
+Generisano skriptom `python implementacija/scripts/vtune/tabela.py scalar scalar4 scalar8 scalar16 avx2 avx2x4 avx2x8 avx2x16`. Vremena su iz samostalnih mjerenja (bez VTune-a), uz Windows Energy Saver; tabele iz fajlova `*-best-performance.txt` su kontrolno mjerenje u režimu Best performance, `*-razmotavanje.txt` eksperiment sa 8 i 16 akumulatora, a `*-u8.txt` uint8 vektori (oba Best performance, jedno pokretanje).
 
 VTune: `scalar` i `avx2x4` su iz ponovljenog snimanja na neopterećenom računaru (Energy Saver), `scalar4` i `avx2` iz ranijeg snimanja na opterećenom računaru (Energy Saver), a `scalar8`, `scalar16`, `avx2x8` i `avx2x16` iz snimanja u režimu Best performance (prosječna frekvencija ~4 GHz umjesto ~2,8–3,2 GHz). Izvještaji po funkcijama su sa `-inline-mode off`.
 
@@ -73,6 +73,26 @@ VTune: `scalar` i `avx2x4` su iz ponovljenog snimanja na neopterećenom računar
 | avx2x4 | 0,006 | 16888,3 | 11,5 | 44,0 | 1,0000 | 5,23× |
 | avx2x8 | 0,005 | 20664,1 | 9,4 | 53,9 | 1,0000 | 6,40× |
 | avx2x16 | 0,007 | 13350,7 | 14,5 | 34,8 | 1,0000 | 4,14× |
+
+### Vrijeme pretrage (vremena-sift1m-u8.txt)
+
+| Varijanta | medijan (s) | QPS | ns po udaljenosti | GB/s | Recall@10 | ubrzanje |
+|---|---|---|---|---|---|---|
+| scalar | 8,734 | 114,5 | 66,7 | 7,7 | 0,9975 | 1,00× |
+| avx2x4 | 3,341 | 299,3 | 25,5 | 20,0 | 0,9975 | 2,61× |
+| avx2x8 | 3,499 | 285,8 | 26,7 | 19,1 | 0,9975 | 2,50× |
+| u8 | 7,397 | 135,2 | 56,5 | 2,3 | 0,9975 | 1,18× |
+| u8avx2 | 1,361 | 734,7 | 10,4 | 12,3 | 0,9975 | 6,42× |
+
+### Vrijeme pretrage (vremena-sift10k-u-kesu-u8.txt)
+
+| Varijanta | medijan (s) | QPS | ns po udaljenosti | GB/s | Recall@10 | ubrzanje |
+|---|---|---|---|---|---|---|
+| scalar | 0,030 | 3318,0 | 58,5 | 8,6 | 1,0000 | 1,00× |
+| avx2x4 | 0,005 | 22089,4 | 8,8 | 57,6 | 1,0000 | 6,66× |
+| avx2x8 | 0,005 | 21187,3 | 9,2 | 55,2 | 1,0000 | 6,39× |
+| u8 | 0,026 | 3818,2 | 50,8 | 2,5 | 1,0000 | 1,15× |
+| u8avx2 | 0,004 | 24638,1 | 7,9 | 16,1 | 1,0000 | 7,43× |
 
 ### Udio CPU vremena (hotspots)
 

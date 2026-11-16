@@ -61,10 +61,12 @@ add_library(ann_core STATIC
   src/distance/l2_auto.cpp
   src/distance/l2_omp.cpp
   src/distance/l2_avx2.cpp
+  src/distance/l2_u8.cpp
   src/distance/registry.cpp
   src/seq/bruteforce_seq.cpp
   src/seq/kmeans_seq.cpp
   src/seq/ivf_seq.cpp
+  src/seq/ivf_u8.cpp
 )
 target_include_directories(ann_core PUBLIC include)
 target_compile_options(ann_core PUBLIC
@@ -81,10 +83,10 @@ target_compile_options(ann_core PUBLIC
 # Skalarna referenca mora ostati skalarna, i u Release buildu (kao u Lab 1).
 # Isto i skalarna verzija sa 4 akumulatora (VTune eksperiment, docs/vtune/).
 if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-  set_source_files_properties(src/distance/l2_scalar.cpp src/distance/l2_unrolled.cpp
+  set_source_files_properties(src/distance/l2_scalar.cpp src/distance/l2_unrolled.cpp src/distance/l2_u8.cpp
     PROPERTIES COMPILE_OPTIONS "-fno-tree-vectorize")
 elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-  set_source_files_properties(src/distance/l2_scalar.cpp src/distance/l2_unrolled.cpp
+  set_source_files_properties(src/distance/l2_scalar.cpp src/distance/l2_unrolled.cpp src/distance/l2_u8.cpp
     PROPERTIES COMPILE_OPTIONS "-fno-vectorize;-fno-slp-vectorize")
 endif()
 

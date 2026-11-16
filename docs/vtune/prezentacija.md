@@ -26,6 +26,7 @@ Ako asistent upamti samo jedno, neka bude ovo: *mjerenje je pokazalo šta da opt
 | 8 | Novo usko grlo | grafikon 11 | iz RAM-a jedno jezgro ne povuče više od ~13,6 GB/s, iz keša ista funkcija čita 35 GB/s | 1 min |
 | 9 | Zaključak | izvještaj §9 | sljedeći korak: više jezgara (OpenMP), manje bajtova (`uint8`), grupisanje upita | 1 min |
 | (po potrebi) | Režim napajanja | grafikon 12 | uz Energy Saver je sve ~1,3× sporije, ali ubrzanje i poredak ostaju isti | 0,5 min |
+| (po potrebi) | Označene vrijednosti i `uint8` | izvještaj §8a, grafikon 14 | svaka zastavica ima tačan uzrok; memoriju rješava `uint8` (2,45× brže od `avx2x4`) | 2 min |
 | (po potrebi) | Razmotavanje 8 i 16 | grafikon 13, izvještaj §7 | 8 akumulatora najbolje (u kešu 6,40×), iz RAM-a samo +4 %; 16 sporije jer akumulator ne stane u registre | 1 min |
 
 Snimci su u [`slike/`](slike/) i već su ugrađeni u izvještaj (§11), a grafikoni u §5–§8. Grafikon 12 pokazati ako asistent pita za uslove mjerenja, ili odmah poslije koraka 6. Najlakše je prezentovati direktno iz izvještaja na GitHubu: otvoriti PR, pa *Files changed*, pa `docs/vtune/izvjestaj.md`, pa *View file*.
@@ -104,6 +105,23 @@ Kako su izračunate brojke po elementu: Clockticks ili Instructions Retired iz V
 - **"CPI je porastao sa 0,28 na 0,85; zar to nije gore?"** CPI sam nije mjera brzine. Instrukcija ima 8× manje, a svaka u prosjeku traje 3× duže jer čeka memoriju. Ukupno je 2,6× manje taktova.
 - **"Brojke na snimcima malo se razlikuju od tabele."** Snimci prikazuju Summary cijelog programa (sve niti i funkcije), a tabele su za samu funkciju udaljenosti. Npr. Retiring je 67,1 % na snimku 04, a 68,9 % u tabeli.
 - **"Ako je zavisnost granica, zašto VTune ne kaže Core Bound?"** Dok sabiranje traje 2 takta, procesor izvrši ostalih 6 instrukcija petlje, pa VTune vidi koristan posao. Zavisnost se vidi u tačno 2 takta po elementu, a uklanjanjem lanca (`scalar4`) takti padaju za ~30 %.
+
+## Zašto VTune označava vrijednosti (crvene zastavice)
+
+Detaljno, sa dokazima: izvještaj §8a. Spisak svih zastavica sa VTune-ovim opisom: `docs/vtune/rezultati/oznacene-metrike.txt`.
+
+Zastavica znači "ovdje ima prostora za poboljšanje", a ne "kod je pogrešan". Za svaku smo našli tačan uzrok:
+
+| Zastavica | Kratak odgovor | Šta smo uradili |
+|---|---|---|
+| **Back-End / Memory / DRAM Bound, Memory Bandwidth, L3 Bound, SQ Full** (`avx2x4`) | Svaki upit čita 67 MB, svaki bajt jednom, iz RAM-a. SQ Full znači da je red zahtjeva jezgra prema memoriji pun, pa jedno jezgro ne može tražiti brže (~20 GB/s od mogućih ~45). | Vektori kao `uint8` (4× manje bajtova, isti rezultati): **2,45× brže** od `avx2x4` na SIFT1M |
+| **Core Bound, Port Utilization, 2 Ports** (`avx2x4`) | FP instrukcije idu samo na 3 porta; vektor ima samo 128 brojeva, pa fiksni dio po udaljenosti (horizontalni zbir, heap) koristi 1–2 porta. Vektorizacija je već na maksimumu za AVX2 (Vector Capacity Usage 48 % = 256 od 512 bita). | `uint8` jezgro obrađuje 16 vrijednosti po instrukciji umjesto 8 |
+| **Front-End Bound 15,5 %** (`scalar`) | Petlja od 7 instrukcija sa skokom nazad u svakoj iteraciji ide iz Loop Stream Detectora, pa dio slotova ostaje prazan. | Razmotavanje (`scalar8`): Front-End Bound **1,7 %**, 1,89× brže |
+| **Bad Speculation 5–6 %** (`scalar`, nije označeno) | Izlaz iz petlje od 128 iteracija se pogrešno predvidi jednom po udaljenosti: ~17 taktova kazne na ~254 takta ≈ 6–8 %. | Razmotavanje / SIMD: 1,3 % (`scalar8`), 0,2 % (`avx2x4`) |
+| **Effective Core Utilization 6 %** | Program namjerno koristi jedno jezgro, radi stabilnog mjerenja. | OpenMP faza |
+| **9 zastavica u E-core dijelu** | Na E-jezgrima je samo 0,016 % uzoraka (drugi procesi i VTune), pa su procenti slučajni. | Zanemariti; gleda se P-core |
+
+Rečenica za asistenta: *"VTune označava memoriju jer svaki upit čita 67 MB iz RAM-a, a jedno jezgro ne može imati više zahtjeva u toku (SQ Full). Zato smo smanjili bajtove: SIFT vrijednosti su 0–255, pa ih čuvamo kao uint8, uz identične rezultate i 2,45× bržu pretragu."*
 
 ## Gdje su svi rezultati
 

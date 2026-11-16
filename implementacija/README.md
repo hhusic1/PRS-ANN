@@ -447,6 +447,8 @@ Ovdje je samo kako je ponoviti.
 - `udaljenost`: `scalar` (referenca), `scalar4` (4 akumulatora), `auto` (auto-vektorizacija kompajlera),
   `omp` (`#pragma omp simd reduction`), `avx2` (AVX2 + FMA, 1 akumulator), `avx2x4` (AVX2 + FMA, 4 akumulatora).
   Eksperiment razmotavanja: `scalar8`, `scalar16`, `avx2x8`, `avx2x16` (8 i 16 akumulatora).
+  Vektori kao `uint8` (`IvfFlatU8`, 1 bajt po vrijednosti, samo za skupove sa cijelim brojevima 0..255 kao SIFT):
+  `u8` (skalarno) i `u8avx2` (AVX2).
   AVX2 varijante postoje samo na x86 i traže procesor sa AVX2 i FMA.
 - `provjera`: 1 (podrazumijevano) poredi rezultat sa skalarnom referencom ID po ID (izlazni kod 1 ako se razlikuje);
   0 preskače poređenje (koristi ga VTune skripta, da računanje reference ne uđe u profil).

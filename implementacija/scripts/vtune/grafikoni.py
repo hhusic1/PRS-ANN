@@ -24,6 +24,9 @@ OPIS = {
     "omp": "omp simd",
     "avx2": "avx2 (1 akumulator)",
     "avx2x4": "avx2x4 (4 akumulatora)",
+    "avx2x8": "avx2x8 (8 akumulatora)",
+    "u8": "u8 (uint8, skalarno)",
+    "u8avx2": "u8avx2 (uint8, AVX2)",
 }
 
 # Validirana kategorijska paleta (redoslijed fiksan) i tokeni za tekst.
@@ -89,21 +92,21 @@ def traka_v(x, w, yb, yt, boja, r=4):
             f'H{x + w - r:.1f} A{r},{r} 0 0 1 {x + w:.1f},{yt + r:.1f} V{yb:.1f} Z" fill="{boja}"/>')
 
 
-def grafikon_ubrzanje(ram, kes):
+def grafikon_ubrzanje(ram, kes, varijante=PORADAK, xmax=7.0,
+                      naslov_t="Ubrzanje pretrage u odnosu na skalarnu verziju (veće je bolje)",
+                      podnaslov="1000 upita, nprobe 32, jedno P-jezgro, režim Energy Saver; sve varijante daju identične rezultate"):
     S, lijevo, desno, vrh = 780, 190, 60, 104
     h, razmak, grupa = 14, 2, 46
-    xmax = 7.0
     sx = lambda v: lijevo + (S - lijevo - desno) * v / xmax
-    visina = vrh + grupa * len(PORADAK) + 40
-    t = naslov("Ubrzanje pretrage u odnosu na skalarnu verziju (veće je bolje)",
-               "1000 upita, nprobe 32, jedno P-jezgro, režim Energy Saver; sve varijante daju identične rezultate")
+    visina = vrh + grupa * len(varijante) + 40
+    t = naslov(naslov_t, podnaslov)
     t += legenda(24, 84, [(BOJE[0], "SIFT1M, podaci iz RAM-a"), (BOJE[1], "SIFT10K, podaci u kešu")])
-    dno = vrh + grupa * len(PORADAK) - 8
+    dno = vrh + grupa * len(varijante) - 8
     for v in range(0, int(xmax) + 1):
         x = sx(v)
         t.append(f'<line x1="{x:.1f}" y1="{vrh - 6}" x2="{x:.1f}" y2="{dno}" stroke="{MREZA}" stroke-width="1"/>')
         t.append(tekst(x, dno + 18, f"{v}×", 12, TEKST2, "middle"))
-    for i, var in enumerate(PORADAK):
+    for i, var in enumerate(varijante):
         y = vrh + i * grupa
         t.append(tekst(lijevo - 12, y + h + 5, OPIS[var], 13, TEKST, "end"))
         for j, (podaci, boja) in enumerate(((ram, BOJE[0]), (kes, BOJE[1]))):
@@ -232,6 +235,11 @@ def main():
             naslov_t="Razmotavanje: 1, 4, 8 i 16 akumulatora (GB/s, veće je bolje)",
             podnaslov="Best performance, jedno pokretanje; 8 akumulatora najbolje, 16 sporije (jedan akumulator na steku)",
             rezim="Best performance"),
+        "14-uint8.svg": grafikon_ubrzanje(
+            vremena("vremena-sift1m-u8.txt"), vremena("vremena-sift10k-u-kesu-u8.txt"),
+            varijante=["scalar", "avx2x4", "avx2x8", "u8", "u8avx2"], xmax=8.0,
+            naslov_t="uint8 vektori: ubrzanje u odnosu na skalarnu verziju (veće je bolje)",
+            podnaslov="Best performance, jedno pokretanje; 4× manje bajtova po vektoru, rezultati identični"),
     }
     for ime, sadrzaj in fajlovi.items():
         (SLIKE / ime).write_text(sadrzaj, encoding="utf-8")

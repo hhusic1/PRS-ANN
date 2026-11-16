@@ -26,6 +26,9 @@ FUNKCIJA = {
     # avx2x16: kompajler ne ubaci predložak u l2_avx2_fma16, pa VTune vrijeme pokazuje
     # pod imenom predloška (bez imenskog prostora).
     "avx2x16": "l2_avx2_fma_k<16>",
+    # uint8 vektori (ivf_u8.hpp): 1 bajt po vrijednosti umjesto 4
+    "u8": "ann::l2_u8_scalar",
+    "u8avx2": "ann::l2_u8_avx2",
     "auto": "ann::l2_auto",
     "omp": "ann::l2_omp",
     "avx2": "ann::l2_avx2_fma1",
@@ -90,7 +93,8 @@ def tabela_vremena(fajl, varijante):
         return
     print(f"### Vrijeme pretrage ({fajl})\n")
     # sve varijante iz fajla, ustaljenim redom (i one bez VTune snimanja, npr. auto i omp)
-    poredak = ["scalar", "scalar4", "scalar8", "scalar16", "auto", "omp", "avx2", "avx2x4", "avx2x8", "avx2x16"]
+    poredak = ["scalar", "scalar4", "scalar8", "scalar16", "auto", "omp", "avx2", "avx2x4", "avx2x8", "avx2x16",
+               "u8", "u8avx2"]
     sve = [v for v in poredak if v in redovi] + [v for v in redovi if v not in poredak]
     osnova = float(redovi["scalar"][6]) if "scalar" in redovi else None
     tabela(["Varijanta", "medijan (s)", "QPS", "ns po udaljenosti", "GB/s", "Recall@10", "ubrzanje"],
@@ -108,6 +112,9 @@ def main(varijante):
     # eksperiment razmotavanja (8 i 16 akumulatora), Best performance
     tabela_vremena("vremena-sift1m-razmotavanje.txt", varijante)
     tabela_vremena("vremena-sift10k-u-kesu-razmotavanje.txt", varijante)
+    # poboljšanje za memorijski označene metrike: uint8 vektori (Best performance)
+    tabela_vremena("vremena-sift1m-u8.txt", varijante)
+    tabela_vremena("vremena-sift10k-u-kesu-u8.txt", varijante)
 
     print("### Udio CPU vremena (hotspots)\n")
     redovi = []
