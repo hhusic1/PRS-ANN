@@ -5,10 +5,12 @@ Upotreba (iz korijena repoa):
 
 Pravi docs/vtune/slike/09-ubrzanje.svg, 10-top-down.svg, 11-propusnost.svg i
 12-rezim-napajanja.svg (Energy Saver naspram Best performance) i 13-razmotavanje.svg
-(1, 4, 8 i 16 akumulatora).
+(1, 4, 8 i 16 akumulatora), 14-uint8.svg, te za sekciju 8b 15-zastavice.svg (broj VTune
+zastavica po verziji, iz rezultati/zastavice.csv), 16-top-down-verzije.svg i 17-u8blok.svg.
 Bez dodatnih paketa: SVG se pise direktno, a GitHub ga prikazuje u Markdownu.
 """
 
+import csv
 import sys
 from pathlib import Path
 
@@ -27,7 +29,34 @@ OPIS = {
     "avx2x8": "avx2x8 (8 akumulatora)",
     "u8": "u8 (uint8, skalarno)",
     "u8avx2": "u8avx2 (uint8, AVX2)",
+    "u8avx2b": "u8avx2b (blok-jezgro)",
+    "u8avx2bq": "u8avx2bq (+ grupisanje)",
 }
+# Verzije za sekciju 8b (redom kako su nastajale) i kratki opisi za grafikone.
+VERZIJE = ["scalar", "avx2x4", "u8avx2", "u8avx2b", "u8avx2bq"]
+VERZIJE_OPIS = {
+    "scalar": "scalar (početno)",
+    "avx2x4": "avx2x4 (SIMD)",
+    "u8avx2": "u8avx2 (uint8)",
+    "u8avx2b": "u8avx2b (blok)",
+    "u8avx2bq": "u8avx2bq (blok + grupe)",
+}
+
+
+def pcore_sazetak(varijanta):
+    """Prve vrijednosti metrika u P-core dijelu sažetka uarch-exploration (cijeli program)."""
+    vrijednosti, u_p = {}, False
+    with open(REZULTATI / varijanta / "uarch-exploration-summary.csv", encoding="utf-8-sig", newline="") as f:
+        for red in csv.reader(f):
+            if len(red) < 3:
+                continue
+            if red[1] == "Performance-core (P-core)" and red[2] == "":
+                u_p = True
+            elif red[1] == "Efficient-core (E-core)" and red[2] == "":
+                u_p = False
+            elif u_p and red[1] not in vrijednosti:
+                vrijednosti[red[1]] = red[2]
+    return vrijednosti
 
 # Validirana kategorijska paleta (redoslijed fiksan) i tokeni za tekst.
 BOJE = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4"]
@@ -102,7 +131,8 @@ def grafikon_ubrzanje(ram, kes, varijante=PORADAK, xmax=7.0,
     t = naslov(naslov_t, podnaslov)
     t += legenda(24, 84, [(BOJE[0], "SIFT1M, podaci iz RAM-a"), (BOJE[1], "SIFT10K, podaci u kešu")])
     dno = vrh + grupa * len(varijante) - 8
-    for v in range(0, int(xmax) + 1):
+    korak = 1 if xmax <= 10 else 2
+    for v in range(0, int(xmax) + 1, korak):
         x = sx(v)
         t.append(f'<line x1="{x:.1f}" y1="{vrh - 6}" x2="{x:.1f}" y2="{dno}" stroke="{MREZA}" stroke-width="1"/>')
         t.append(tekst(x, dno + 18, f"{v}×", 12, TEKST2, "middle"))
@@ -221,6 +251,81 @@ def grafikon_rezimi(es, bp):
     return svg(S, dno + 34, t)
 
 
+def grafikon_zastavice(varijante):
+    """Broj VTune zastavica na P-jezgru (uarch-exploration + memory-access) po verziji, po grupama."""
+    grupe = [("memorija", "Čeka memoriju (Memory/DRAM/L3, Bandwidth, SQ Full)"),
+             ("back-end", "Back-End Bound (zbir)"),
+             ("jezgro", "Čeka izvršne jedinice (Core Bound, Port Util.)"),
+             ("zauzetost", "Jezgro punim kapacitetom (Retiring, portovi 0/1/6)"),
+             ("front-end", "Front-End")]
+    broj = {v: {g: 0 for g, _ in grupe} for v in varijante}
+    with open(REZULTATI / "zastavice.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["varijanta"] in broj and r["jezgro"] == "P-core" and r["analiza"] != "hotspots" \
+                    and r["grupa"] in broj[r["varijanta"]]:
+                broj[r["varijanta"]][r["grupa"]] += 1
+    S, lijevo, desno, vrh = 780, 190, 60, 138
+    h, grupa_h = 26, 44
+    xmax = max(10, max(sum(b.values()) for b in broj.values()) + 2)
+    sx = lambda n: lijevo + (S - lijevo - desno) * n / xmax
+    t = naslov("VTune zastavice na P-jezgru po verziji: važnija je vrsta nego broj",
+               "uarch + memory-access; plavo = čeka memoriju, žuto = jezgro radi punim kapacitetom")
+    t += legenda(24, 80, [(BOJE[k], ime) for k, (_, ime) in enumerate(grupe[:2])])
+    t += legenda(24, 98, [(BOJE[k + 2], ime) for k, (_, ime) in enumerate(grupe[2:4])])
+    t += legenda(24, 116, [(BOJE[4], grupe[4][1])])
+    dno = vrh + grupa_h * len(varijante) - 8
+    for n in range(0, int(xmax) + 1, 2):
+        x = sx(n)
+        t.append(f'<line x1="{x:.1f}" y1="{vrh - 6}" x2="{x:.1f}" y2="{dno}" stroke="{MREZA}" stroke-width="1"/>')
+        t.append(tekst(x, dno + 18, str(n), 12, TEKST2, "middle"))
+    for i, v in enumerate(varijante):
+        y = vrh + i * grupa_h
+        t.append(tekst(lijevo - 12, y + h / 2 + 5, VERZIJE_OPIS.get(v, v), 13, TEKST, "end"))
+        x = sx(0)
+        ukupno = 0
+        for k, (g, _) in enumerate(grupe):
+            n = broj[v][g]
+            if n == 0:
+                continue
+            sirina = sx(n) - sx(0)
+            t.append(traka_h(x, x + sirina - 2, y, h, BOJE[k], 0))
+            if sirina > 18:
+                t.append(tekst(x + sirina / 2 - 1, y + h / 2 + 4.5, str(n), 12.5, TEKST, "middle"))
+            x += sirina
+            ukupno += n
+        t.append(tekst(x + 6, y + h / 2 + 4.5, f"ukupno {ukupno}", 12.5, TEKST, tezina="600"))
+    return svg(S, dno + 34, t)
+
+
+def grafikon_top_down_verzije(varijante):
+    """Top-down podjela slotova (P-jezgro, cijeli program) za svaku verziju."""
+    dijelovi = [("Retiring (koristan posao)", "Retiring"), ("Front-End Bound", "Front-End Bound"),
+                ("Bad Speculation", "Bad Speculation"), ("Memory Bound", "Memory Bound"),
+                ("Core Bound", "Core Bound")]
+    S, lijevo, desno, vrh = 780, 190, 30, 124
+    h, grupa_h = 30, 46
+    sx = lambda p: lijevo + (S - lijevo - desno) * p / 100
+    t = naslov("Gdje odlaze taktovi: top-down po verziji (VTune, P-jezgro)",
+               "cijeli program; koristan posao raste, čekanje na memoriju nestaje")
+    t += legenda(24, 84, [(BOJE[k], ime) for k, (ime, _) in enumerate(dijelovi[:3])])
+    t += legenda(24, 104, [(BOJE[k + 3], ime) for k, (ime, _) in enumerate(dijelovi[3:])])
+    for i, v in enumerate(varijante):
+        y = vrh + i * grupa_h
+        t.append(tekst(lijevo - 12, y + h / 2 + 5, VERZIJE_OPIS.get(v, v), 13, TEKST, "end"))
+        s = pcore_sazetak(v)
+        vrijednosti = [float(s.get(kljuc, 0) or 0) for _, kljuc in dijelovi]
+        ukupno = sum(vrijednosti) or 1.0
+        x = sx(0)
+        for k, val in enumerate(vrijednosti):
+            sirina = (S - lijevo - desno) * val / ukupno
+            zadnji = k == len(vrijednosti) - 1
+            t.append(traka_h(x, x + sirina - (0 if zadnji else 2), y, h, BOJE[k], 4 if zadnji else 0))
+            if sirina > 44:
+                t.append(tekst(x + sirina / 2, y + h / 2 + 4.5, zarez(val) + " %", 12, TEKST, "middle"))
+            x += sirina
+    return svg(S, vrh + grupa_h * len(varijante) + 10, t)
+
+
 def main():
     ram, kes = vremena("vremena-sift1m.txt"), vremena("vremena-sift10k-u-kesu.txt")
     uarch = {v: citaj_funkcije(v, "uarch-exploration")[FUNKCIJA[v]] for v in ("scalar", "avx2x4")}
@@ -240,7 +345,17 @@ def main():
             varijante=["scalar", "avx2x4", "avx2x8", "u8", "u8avx2"], xmax=8.0,
             naslov_t="uint8 vektori: ubrzanje u odnosu na skalarnu verziju (veće je bolje)",
             podnaslov="Best performance, jedno pokretanje; 4× manje bajtova po vektoru, rezultati identični"),
+        "17-u8blok.svg": grafikon_ubrzanje(
+            vremena("vremena-sift1m-u8blok.txt"), vremena("vremena-sift10k-u-kesu-u8blok.txt"),
+            varijante=VERZIJE, xmax=20.0,
+            naslov_t="Sekcija 8b: ubrzanje po verziji u odnosu na skalarnu (veće je bolje)",
+            podnaslov="Best performance, jedno pokretanje; sve verzije daju identične rezultate"),
     }
+    # Grafikoni iz VTune podataka: samo ako postoje snimanja svih verzija.
+    if all((REZULTATI / v / "uarch-exploration-summary.csv").exists() for v in VERZIJE):
+        fajlovi["16-top-down-verzije.svg"] = grafikon_top_down_verzije(VERZIJE)
+        if (REZULTATI / "zastavice.csv").exists():
+            fajlovi["15-zastavice.svg"] = grafikon_zastavice(VERZIJE)
     for ime, sadrzaj in fajlovi.items():
         (SLIKE / ime).write_text(sadrzaj, encoding="utf-8")
         print("napisano:", SLIKE / ime)

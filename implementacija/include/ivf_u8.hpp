@@ -28,11 +28,26 @@ namespace ann
     std::uint32_t l2_u8_scalar(const std::uint8_t* a, const std::uint8_t* b, std::size_t d);
     std::uint32_t l2_u8_avx2(const std::uint8_t* a, const std::uint8_t* b, std::size_t d); // samo x86, AVX2
 
+    // Blok-jezgro (docs/vtune/izvjestaj.md, sekcija 8b): udaljenosti jednog
+    // upita do `count` uzastopnih vektora liste, upisane u out[0..count).
+    // Upit je unaprijed proširen u int16 (jednom po upitu, ne u svakom koraku),
+    // a AVX2 verzija obrađuje 4 vektora odjednom sa zajedničkim horizontalnim
+    // zbirom. Jedan poziv po listi umjesto jednog po vektoru.
+    using U8BatchFn = void (*)(const std::int16_t* q, const std::uint8_t* vectors, std::size_t count,
+                               std::size_t d, std::uint32_t* out);
+
+    void l2_u8_batch_scalar(const std::int16_t* q, const std::uint8_t* vectors, std::size_t count, std::size_t d,
+                            std::uint32_t* out);
+    void l2_u8_batch_avx2(const std::int16_t* q, const std::uint8_t* vectors, std::size_t count, std::size_t d,
+                          std::uint32_t* out); // samo x86, AVX2
+
     struct U8DistanceVariant
     {
-        const char* name;  // ime za ivf-bench: "u8", "u8avx2"
-        U8DistFn fn;
+        const char* name;            // ime za ivf-bench: "u8", "u8avx2", "u8avx2b", "u8avx2bq"
+        U8DistFn fn;                 // udaljenost po vektor (nullptr kod blok varijanti)
         bool needs_avx2;
+        U8BatchFn batch = nullptr;   // blok-jezgro (nullptr: poziv po vektoru)
+        bool group_queries = false;  // upiti grupisani po listi (lista se učita jednom za sve upite)
     };
 
     const std::vector<U8DistanceVariant>& u8_distance_variants();
@@ -48,20 +63,33 @@ namespace ann
         // Kopira centroide, offset i ID-eve, a vektore pretvara u uint8.
         // Baca std::invalid_argument ako neka vrijednost nije cijeli broj 0..255.
         IvfFlatU8(const IvfLists& lists, U8DistFn dist);
+        // Blok-jezgro; group_queries = true obrađuje listu po listu za sve
+        // upite koji je traže (lista se iz RAM-a učita jednom, ostaje u kešu).
+        IvfFlatU8(const IvfLists& lists, U8BatchFn batch, bool group_queries);
 
         // Isto kao IvfFlatSeq::search: iste liste (l2_scalar do centroida),
         // isti top-k. Baca std::invalid_argument ako upit nije cijeli broj 0..255.
+        // Redoslijed obilaska se kod group_queries razlikuje, ali top-k ima
+        // strogi poredak (udaljenost, pa ID), pa je rezultat identičan.
         SearchResult search(const FloatMatrix& queries, std::size_t k, std::size_t nprobe,
                             std::size_t* scanned = nullptr) const;
 
         std::size_t nlist() const { return _centroids.n; }
 
     private:
+        void init(const IvfLists& lists);
+
         FloatMatrix _centroids;
         std::vector<std::size_t> _offset;
         std::vector<std::int32_t> _ids;
         std::vector<std::uint8_t> _data; // N × d, liste redom kao u IvfLists
         std::size_t _d = 0;
-        U8DistFn _dist;
+        std::size_t _max_list = 0;       // najduža lista (veličina bafera udaljenosti)
+        U8DistFn _dist = nullptr;
+        U8BatchFn _batch = nullptr;
+        bool _group = false;
     };
+
+    // Pravi indeks za datu varijantu (poziv po vektoru ili blok-jezgro).
+    IvfFlatU8 make_ivf_u8(const IvfLists& lists, const U8DistanceVariant& variant);
 }

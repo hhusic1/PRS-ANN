@@ -46,6 +46,13 @@ namespace ann
             _heap.clear();
         }
 
+        // Ima li već k kandidata. Tada novi kandidat ulazi samo ako je bolji od
+        // worst(), pa pozivalac može jeftino odbaciti sve lošije (ivf_u8.cpp).
+        bool full() const { return _k > 0 && _heap.size() == _k; }
+
+        // Najlošiji od k trenutno najboljih (vrh heapa). Poziva se samo kad je full().
+        float worst() const { return _heap.front().dist; }
+
         void push(float dist, std::int32_t id)
         {
             const Neighbor candidate{ dist, id };

@@ -380,7 +380,7 @@ namespace
         // uint8 kopija listi (baca izuzetak ako vektori nisu cijeli brojevi 0..255).
         std::optional<ann::IvfFlatU8> index_u8;
         if (u8_variant != nullptr)
-            index_u8.emplace(index.lists(), u8_variant->fn);
+            index_u8.emplace(ann::make_ivf_u8(index.lists(), *u8_variant));
         ann::SearchResult result;
         std::size_t scanned = 0;
         perf::Config config;

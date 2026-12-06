@@ -144,6 +144,84 @@ namespace ann
         }
         return sum;
     }
+
+    namespace
+    {
+        // Kvadrat razlike 16 bajtova vektora i 16 vrijednosti upita (int16),
+        // sabran u parove int32 i dodat akumulatoru.
+        inline __m256i u8_step(const std::uint8_t* v, __m256i q, __m256i acc)
+        {
+            const __m256i diff =
+                _mm256_sub_epi16(_mm256_cvtepu8_epi16(_mm_loadu_si128(reinterpret_cast<const __m128i*>(v))), q);
+            return _mm256_add_epi32(acc, _mm256_madd_epi16(diff, diff));
+        }
+
+        inline std::uint32_t u8_tail(const std::int16_t* q, const std::uint8_t* v, std::size_t from, std::size_t d)
+        {
+            std::uint32_t sum = 0;
+            for (std::size_t i = from; i < d; ++i)
+            {
+                const int diff = static_cast<int>(v[i]) - static_cast<int>(q[i]);
+                sum += static_cast<std::uint32_t>(diff * diff);
+            }
+            return sum;
+        }
+    }
+
+    // Blok-jezgro (ivf_u8.hpp, izvještaj sekcija 8b). U odnosu na l2_u8_avx2:
+    //  - upit je već int16 (proširuje se jednom po upitu, ne u svakom koraku):
+    //    jedan vpmovzxbw (port 5) po 16 elemenata umjesto dva;
+    //  - 4 vektora odjednom: učitani dio upita dijele sva četiri, a četiri
+    //    nezavisna akumulatora (po jedan za vektor) nemaju međusobnu zavisnost;
+    //  - zajednički horizontalni zbir: tri vphaddd daju sva četiri zbira
+    //    odjednom, umjesto zasebnog zbira 8 traka za svaki vektor;
+    //  - jedan poziv za cijelu listu umjesto poziva po vektoru.
+    void l2_u8_batch_avx2(const std::int16_t* q, const std::uint8_t* vectors, std::size_t count, std::size_t d,
+                          std::uint32_t* out)
+    {
+        const std::size_t dv = d - d % 16; // dio koji ide u koracima od 16
+        std::size_t j = 0;
+        for (; j + 4 <= count; j += 4)
+        {
+            const std::uint8_t* v0 = vectors + j * d;
+            const std::uint8_t* v1 = v0 + d;
+            const std::uint8_t* v2 = v1 + d;
+            const std::uint8_t* v3 = v2 + d;
+            __m256i a0 = _mm256_setzero_si256(), a1 = _mm256_setzero_si256();
+            __m256i a2 = _mm256_setzero_si256(), a3 = _mm256_setzero_si256();
+            for (std::size_t i = 0; i < dv; i += 16)
+            {
+                const __m256i qq = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(q + i));
+                a0 = u8_step(v0 + i, qq, a0);
+                a1 = u8_step(v1 + i, qq, a1);
+                a2 = u8_step(v2 + i, qq, a2);
+                a3 = u8_step(v3 + i, qq, a3);
+            }
+            // Po 128-bitnoj polovini: [a0, a1, a2, a3] djelimični zbirovi; zbir polovina = konačni zbirovi.
+            const __m256i s = _mm256_hadd_epi32(_mm256_hadd_epi32(a0, a1), _mm256_hadd_epi32(a2, a3));
+            __m128i r = _mm_add_epi32(_mm256_castsi256_si128(s), _mm256_extracti128_si256(s, 1));
+            if (dv < d)
+            {
+                const __m128i tail = _mm_setr_epi32(static_cast<int>(u8_tail(q, v0, dv, d)),
+                                                    static_cast<int>(u8_tail(q, v1, dv, d)),
+                                                    static_cast<int>(u8_tail(q, v2, dv, d)),
+                                                    static_cast<int>(u8_tail(q, v3, dv, d)));
+                r = _mm_add_epi32(r, tail);
+            }
+            _mm_storeu_si128(reinterpret_cast<__m128i*>(out + j), r);
+        }
+        for (; j < count; ++j)
+        {
+            const std::uint8_t* v = vectors + j * d;
+            __m256i a = _mm256_setzero_si256();
+            for (std::size_t i = 0; i < dv; i += 16)
+                a = u8_step(v + i, _mm256_loadu_si256(reinterpret_cast<const __m256i*>(q + i)), a);
+            __m128i s = _mm_add_epi32(_mm256_castsi256_si128(a), _mm256_extracti128_si256(a, 1));
+            s = _mm_add_epi32(s, _mm_shuffle_epi32(s, _MM_SHUFFLE(1, 0, 3, 2)));
+            s = _mm_add_epi32(s, _mm_shuffle_epi32(s, _MM_SHUFFLE(2, 3, 0, 1)));
+            out[j] = static_cast<std::uint32_t>(_mm_cvtsi128_si32(s)) + u8_tail(q, v, dv, d);
+        }
+    }
 }
 
 #endif

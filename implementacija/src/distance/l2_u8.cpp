@@ -26,6 +26,10 @@ namespace ann
             { "u8", l2_u8_scalar, false },
 #if defined(__x86_64__) || defined(__i386__)
             { "u8avx2", l2_u8_avx2, true },
+            // sekcija 8b: blok-jezgro (4 vektora odjednom, upit proširen jednom,
+            // filtriranje prije heapa) i, kod bq, upiti grupisani po listi
+            { "u8avx2b", nullptr, true, l2_u8_batch_avx2, false },
+            { "u8avx2bq", nullptr, true, l2_u8_batch_avx2, true },
 #endif
         };
         return variants;

@@ -26,6 +26,11 @@ Vodič za izlaganje (redoslijed, šta pokazati, značenje brojki): [`prezentacij
 - **Označene vrijednosti u VTune-u** (sekcija 8a): svaka zastavica ima tačan uzrok.
   - Najveća grupa je memorija: svaki upit čita 67 MB, a red zahtjeva jezgra je pun (SQ Full).
   - Poboljšanje: vektori kao `uint8` (SIFT je 0–255, bez gubitka), 4× manje bajtova i **2,45× brže od `avx2x4`** na SIFT1M (6,42× od `scalar`), uz identične rezultate.
+- **Zastavice kroz verzije** (sekcija 8b):
+  - Poslije `uint8` ostali su petlja pretrage (50 instrukcija po vektoru) i ponovno čitanje listi iz RAM-a za svaki upit.
+  - Blok-jezgro i upiti grupisani po listi (`u8avx2bq`) uklanjaju sve memorijske zastavice (sistem čita 3,5 GB/s umjesto 14,1).
+  - Pretraga je **0,49 s**, tj. 19,4× od `scalar` i 2,53× od `u8avx2`.
+  - Preostale zastavice su "zauzetost": portovi 0 i 1 su skoro stalno zaposleni, pa je granica računanje, a ne čekanje.
 - **Razmotavanje na 8 i 16 akumulatora** (sekcija 7):
   - 8 je najbolje (u kešu 6,40× umjesto 5,23×), ali iz RAM-a donosi samo +4 %;
   - 16 je sporije, jer jedan akumulator ne stane u registre i ide na stek.
@@ -456,6 +461,131 @@ Funkcija udaljenosti (P-jezgro; sve u [`rezultati/tabele.md`](rezultati/tabele.m
 6. **Vector Capacity Usage (FPU) je 0 %,** jer VTune ovom metrikom broji samo FP instrukcije. `uint8` jezgro koristi cjelobrojne 256-bitne operacije (15,9 % slotova).
 
 Rezultati su u VTune projektu (`u8avx2-*`) i u `rezultati/u8avx2/`; zastavice prije i poslije su u [`rezultati/oznacene-metrike.txt`](rezultati/oznacene-metrike.txt).
+
+## 8b. Zastavice kroz verzije: zašto ih je bilo toliko, koliko ih je sada i zašto
+
+### Kako čitati zastavice
+
+VTune crvenom zastavicom označava svaku metriku koja prijeđe njegov prag. Postoje dvije vrste zastavica:
+
+| Vrsta | Metrike | Značenje |
+|---|---|---|
+| **Čekanje** | Back-End / Memory / DRAM / L3 Bound, Memory Bandwidth, SQ Full, Core Bound, Port Utilization, Front-End Bound | dio slotova propada, jer instrukcije čekaju podatke ili izvršnu jedinicu |
+| **Zauzetost** | Retiring, Heavy Operations, Few Uops Instructions, Cycles of 3+ Ports Utilized, ALU Operation Utilization, Port 0/1/6 | jezgro radi punim kapacitetom; brže se može samo sa manje operacija |
+
+Zato **broj zastavica nije mjera kvaliteta, važna je njihova vrsta**. Spisak svih zastavica sa VTune-ovim opisima je u [`rezultati/oznacene-metrike.txt`](rezultati/oznacene-metrike.txt), a jedna zastavica po redu, sa grupom, u [`rezultati/zastavice.csv`](rezultati/zastavice.csv). Oba fajla pravi skripta `implementacija/scripts/vtune/zastavice.py` preko `vtune -report summary -report-knob show-issues=true`.
+
+**Zastavice na P-jezgru po verziji** (uarch-exploration + memory-access; vrijeme je iz jednog pokretanja svih verzija, Best performance, `rezultati/vremena-*-u8blok.txt`):
+
+| Verzija | čeka memoriju | Back-End | čeka izvršne jedinice | zauzetost | Front-End | **ukupno** | SIFT1M |
+|---|---|---|---|---|---|---|---|
+| `scalar` | 0 | 0 | 0 | 0 | 1 | **1** | 9,57 s |
+| `avx2x4` | 8 | 1 | 3 | 0 | 0 | **12** | 3,15 s |
+| `u8avx2` | 2 | 1 | 2 | 1 | 0 | **6** | 1,25 s |
+| `u8avx2b` | 8 | 1 | 2 | 0 | 0 | **11** | 1,00 s |
+| `u8avx2bq` | **0** | 1 | 3 | **8** | 0 | **12** | **0,49 s** |
+
+![Zastavice po verziji](slike/15-zastavice.svg)
+
+![Top-down po verziji](slike/16-top-down-verzije.svg)
+
+Uz to sve verzije imaju dvije zastavice iskorištenosti jezgara po analizi (jedna nit, za OpenMP fazu). `avx2x4` i `u8avx2` imaju i zastavice u E-core dijelu, gdje je premalo uzoraka da bi procenti išta značili (§8a, F). `scalar` i `avx2x4` su snimljeni uz Energy Saver, a ostale verzije u režimu Best performance.
+
+### Zašto ih je kod `avx2x4` bilo toliko
+
+Osam od 12 zastavica (i Back-End kao zbir) govori isto: jezgro čeka RAM. Svaki upit čita 67 MB, svaki bajt jednom, a red zahtjeva jezgra prema memoriji je pun (SQ Full). Detaljno u §8a, A i B.
+
+### Šta je ostalo poslije `uint8` (`u8avx2`) i zašto
+
+Zastavice: Back-End Bound 34,9 %, Core Bound 15,3 %, Port Utilization 20,5 %, Cycles of 3+ Ports Utilized 55,8 %, a u Memory Access analizi Memory Bound 22,0 % i DRAM Bound 16,2 %.
+
+VTune po funkcijama (rezultat `u8avx2-uarch-exploration`; instrukcije i taktovi podijeljeni brojem skeniranih vektora) pokazuje dva tačna izvora:
+
+| Funkcija | Udio taktova | Instrukcija po vektoru | Taktova po vektoru | Uzrok |
+|---|---|---|---|---|
+| `l2_u8_avx2` (udaljenost) | 58 % | 79,8 | 27,6 | Upit i vektor se proširuju u svakom koraku (dva `vpmovzxbw`, port 5). Svaki vektor ima svoj horizontalni zbir. Liste se za svaki upit ponovo čitaju iz RAM-a (DRAM Bound 22,9 %). |
+| `IvfFlatU8::search` (petlja) | 21 % | **50,5** | 10,0 | Za svaki vektor: indirektni poziv funkcije, pretvaranje u float i provjera u heapu. |
+
+### Poboljšanje 1: blok-jezgro (`u8avx2b`)
+
+**Šta** (`l2_u8_batch_avx2`, `IvfFlatU8` sa `U8BatchFn`):
+- jedan poziv po listi umjesto po vektoru;
+- upit se u int16 proširi jednom po upitu, pa po 16 elemenata ostaje jedan `vpmovzxbw` umjesto dva;
+- 4 vektora odjednom: dijele učitani dio upita, a horizontalni zbir je zajednički (tri `vphaddd` za sva četiri);
+- kandidati se odbacuju jednim cjelobrojnim poređenjem sa najlošijim od k (`TopK::full`, `TopK::worst`) prije heapa.
+
+**Efekat po funkcijama:**
+- jezgro: 79,8 → **56,4** instrukcija po vektoru (−29 %);
+- petlja pretrage: 50,5 → **7,1** instrukcija po vektoru (−86 %);
+- ukupno: oko 130 → 64 instrukcije po vektoru.
+
+**Vrijeme:** 1,25 → 1,00 s, samo **1,24×**. Memorijske zastavice su se vratile: Memory Bound 37,0 %, DRAM Bound 29,9 %, Memory Bandwidth 82,7 %.
+
+**Zašto:** posla je upola manje, ali isti bajtovi i dalje dolaze iz RAM-a, pa čekanje na memoriju postaje veći dio vremena. Dokaz je Memory Bound u funkciji udaljenosti: 23,1 % kod `u8avx2` i **39,9 %** kod `u8avx2b`. Taktova po vektoru je skoro isto (27,6 → 36,1 u jezgru, uz 10,0 → 1,3 u petlji). Računanje više ne koči, koči memorija.
+
+### Poboljšanje 2: upiti grupisani po listi (`u8avx2bq`)
+
+**Šta:**
+1. Prvo se za sve upite izaberu liste (iste kao u skalarnoj verziji).
+2. Onda se pravi obrnuta mapa: za svaku listu, koji je upiti traže (CSR).
+3. Svaka lista se obradi **jednom** za sve svoje upite.
+
+Prosječna lista ima 3906 vektora × 128 B = 0,5 MB i staje u L2 keš P-jezgra (1,25 MB). Zato se iz RAM-a učita jednom, a ne oko 125 puta (1000 upita × 32 liste / 256 listi). Po seriji od 1000 upita iz RAM-a ide ~128 MB (cijela baza u `uint8`) umjesto 1000 × 16,7 MB = 16,7 GB.
+
+**Tačnost:** redoslijed obilaska je drugačiji, ali top-k ima strogi poredak (udaljenost, pa manji ID), pa je rezultat isti bez obzira na redoslijed. To potvrđuju testovi (tri slučaja: obično, manje kandidata od k, nprobe > nlist) i SIFT1M, gdje je svih 1000 upita identično.
+
+**Ograničenje:** sve upite treba imati unaprijed (paketna obrada). To odgovara mjerenju propusnosti (QPS) na 1000 upita, ali ne skraćuje čekanje na odgovor za jedan upit.
+
+**Efekat** (funkcija udaljenosti, P-jezgro):
+
+| Metrika | `u8avx2` | `u8avx2b` | **`u8avx2bq`** |
+|---|---|---|---|
+| Memory Bound | 23,1 % | 39,9 % | **2,9 %** |
+| DRAM Bound | 22,9 % | 32,7 % | **2,4 %** |
+| Retiring (koristan posao) | 59,8 % | 30,3 % | **73,0 %** |
+| taktova po elementu | 0,22 | 0,28 | **0,11** |
+| instrukcija po elementu | 0,62 | 0,44 | 0,44 |
+| RAM cijelog sistema, prosjek (Memory Access) | 14,1 GB/s | 15,4 GB/s | **3,5 GB/s** |
+| Memory Access: označeno | Memory, DRAM | Memory, L3, DRAM | **ništa** |
+| SIFT1M (1000 upita) | 1,25 s | 1,00 s | **0,49 s** |
+
+| SIFT1M, jedno pokretanje | vrijeme | od `scalar` | od `avx2x4` | od `u8avx2` |
+|---|---|---|---|---|
+| `scalar` | 9,57 s | 1,00× | | |
+| `avx2x4` | 3,15 s | 3,04× | 1,00× | |
+| `u8avx2` | 1,25 s | 7,68× | 2,52× | 1,00× |
+| `u8avx2b` | 1,00 s | 9,54× | 3,14× | 1,24× |
+| **`u8avx2bq`** | **0,49 s** | **19,40×** | **6,38×** | **2,53×** |
+
+![Ubrzanje po verziji](slike/17-u8blok.svg)
+
+U kešu (SIFT10K) blok-jezgro donosi 1,52× u odnosu na `u8avx2` (11,53× od `scalar`), a grupisanje tamo nema šta dodati (11,61×), jer su podaci već u kešu.
+
+### Šta je označeno sada (`u8avx2bq`) i zašto
+
+Nijedna zastavica više ne govori o čekanju na memoriju (Memory Access analiza: 0 zastavica). Ostalo je 12 zastavica u uarch analizi:
+
+| Zastavica | Vrijednost | Vrsta | Tačan razlog |
+|---|---|---|---|
+| Retiring | 67,8 % | zauzetost | Dvije trećine slotova radi koristan posao. VTune ga označava jer je sada glavni faktor: brže se može samo sa manje operacija. |
+| Heavy Operations / Few Uops Instructions | 10,1 % | zauzetost | Instrukcije koje se dekodiraju u 2–4 mikrooperacije: `vpmovzxbw` sa memorijskim operandom (učitavanje i proširenje) i `vphaddd` (3 µop-a) u zajedničkom zbiru. |
+| Cycles of 3+ Ports Utilized, ALU Operation Utilization | 74,4 %, 55,2 % | zauzetost | U tri četvrtine taktova jezgro izvršava 3 ili više mikrooperacija istovremeno. |
+| Port 0 / Port 1 | 72,3 % / 67,1 % | zauzetost | `vpmaddwd` (množenje) radi samo na portovima 0 i 1, a `vpsubw` i `vpaddd` dijele iste portove. Ova dva porta su skoro stalno zauzeta: granica je propusnost množenja. |
+| Port 6 | 39,1 % | zauzetost | Grananja i skalarni brojači: petlje po vektorima, listama i upitima i filter prije heapa. |
+| Core Bound, Port Utilization, Cycles of 2 Ports Utilized | 19,4 %, 25,4 %, 10,2 % | čekanje | Ciklusi u kojima rade samo 1–2 porta: lanac zavisnih instrukcija u zajedničkom zbiru (tri `vphaddd`, pa sabiranje polovina), prelazi između listi i upita, filter sa poređenjem i skokom. |
+| Back-End Bound | 28,1 % | zbir | Memory Bound 8,7 % + Core Bound 19,4 %. Memory Bound cijelog programa je uglavnom izvan pretrage (učitavanje i provjera indeksa od 492 MB, `memcmp`); u funkciji udaljenosti je 2,9 %. |
+
+Više nisu označeni Memory Bound, DRAM Bound, Memory Bandwidth (7,4 %), SQ Full (0,3 %) ni L3 Bound (0,3 %).
+
+**Zaključak:** jedno jezgro je sada ograničeno računanjem, i to propusnošću množenja na portovima 0 i 1, a ne memorijom. Sistem iz RAM-a čita 3,5 GB/s od mogućih 47 GB/s.
+
+**Moguće dalje:**
+- **AVX-VNNI** (`vpdpwssd`, ima ga Alder Lake): spaja `vpmaddwd` i `vpaddd` u jednu instrukciju, pa ima manje mikrooperacija na portovima 0 i 1. Nije urađeno.
+- **Više jezgara (OpenMP):** pošto memorija više nije granica, trebalo bi da skalira skoro linearno na P-jezgrima.
+
+**Napomene o snimanju:**
+- `u8avx2b` i `u8avx2bq` su snimljeni sa `collect.ps1 -Repeats 12`. Pretraga je toliko brza da bi sa 3 ponavljanja učitavanje i provjera indeksa činili veliki dio snimanja i iskrivili zastavice cijelog programa. `tabela.py` broj ponavljanja čita iz loga.
+- Kod `u8avx2bq / uarch-exploration` sam `vtune.exe` je pao pri izlazu (0xC0000005), nakon što je snimanje i obrada završena ("100 % done"); program je normalno završio. Rezultat je ispravan: izvještaji (CSV) su napravljeni ručno sa `vtune -report`, a `memory-access` je snimljen posebno (`-Analyses memory-access`).
 
 ## 9. Zaključak
 

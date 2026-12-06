@@ -26,6 +26,7 @@ Ako asistent upamti samo jedno, neka bude ovo: *mjerenje je pokazalo šta da opt
 | 8 | Novo usko grlo | grafikon 11 | iz RAM-a jedno jezgro ne povuče više od ~13,6 GB/s, iz keša ista funkcija čita 35 GB/s | 1 min |
 | 9 | Zaključak | izvještaj §9 | sljedeći korak: više jezgara (OpenMP), manje bajtova (`uint8`), grupisanje upita | 1 min |
 | (po potrebi) | Režim napajanja | grafikon 12 | uz Energy Saver je sve ~1,3× sporije, ali ubrzanje i poredak ostaju isti | 0,5 min |
+| (po potrebi) | Zastavice kroz verzije, blok-jezgro i grupisanje upita | izvještaj §8b, grafikoni 15–17 | broj zastavica nije mjera, važna je vrsta: memorijske su nestale, ostala je "zauzetost" (portovi 0/1); 0,49 s = 19,4× od `scalar` | 2 min |
 | (po potrebi) | Označene vrijednosti i `uint8` | izvještaj §8a, grafikon 14 | svaka zastavica ima tačan uzrok; memoriju rješava `uint8` (2,45× brže od `avx2x4`) | 2 min |
 | (po potrebi) | Razmotavanje 8 i 16 | grafikon 13, izvještaj §7 | 8 akumulatora najbolje (u kešu 6,40×), iz RAM-a samo +4 %; 16 sporije jer akumulator ne stane u registre | 1 min |
 
@@ -121,6 +122,16 @@ Zastavica znači "ovdje ima prostora za poboljšanje", a ne "kod je pogrešan". 
 | **Effective Core Utilization 6 %** | Program namjerno koristi jedno jezgro, radi stabilnog mjerenja. | OpenMP faza |
 | **9 zastavica u E-core dijelu** | Na E-jezgrima je samo 0,016 % uzoraka (drugi procesi i VTune), pa su procenti slučajni. | Zanemariti; gleda se P-core |
 
+**Poslije `uint8`, zastavice kroz verzije** (detaljno: izvještaj §8b, grafikoni 15–17):
+
+| Pitanje | Odgovor |
+|---|---|
+| Zašto ih je kod `avx2x4` bilo toliko (12)? | Osam govori isto: jezgro čeka RAM (67 MB po upitu, pun red zahtjeva). |
+| Šta je ostalo poslije `uint8`? | Petlja pretrage je trošila 50 instrukcija po vektoru (poziv, pretvaranje, heap), jezgro je proširivalo upit u svakom koraku, a liste su se za svaki upit čitale iz RAM-a. |
+| Zašto je blok-jezgro (`u8avx2b`) samo 1,24× brže i opet ima memorijske zastavice? | Instrukcija je upola manje (130 → 64 po vektoru), ali isti bajtovi i dalje dolaze iz RAM-a, pa čekanje postaje veći dio vremena (Memory Bound 23 → 40 %). |
+| Šta je riješilo memoriju? | Grupisanje upita po listi (`u8avx2bq`): lista (~0,5 MB) se učita jednom u L2 i posluži ~125 upita. Sistem čita 3,5 GB/s umjesto 14, a Memory Bound pada na 2,9 %. |
+| Zašto sada opet 12 zastavica? | Druge su vrste: "zauzetost". Retiring je 68 %, a portovi 0 i 1 rade 72 % i 67 % vremena, jer množenje (`vpmaddwd`) ide samo na njih. Jezgro radi punim kapacitetom; brže može samo sa manje operacija ili više jezgara. |
+
 Rečenica za asistenta: *"VTune označava memoriju jer svaki upit čita 67 MB iz RAM-a, a jedno jezgro ne može imati više zahtjeva u toku (SQ Full). Zato smo smanjili bajtove: SIFT vrijednosti su 0–255, pa ih čuvamo kao uint8, uz identične rezultate i 2,45× bržu pretragu."*
 
 ## Gdje su svi rezultati
@@ -145,6 +156,7 @@ Sirovi VTune rezultati, `%LOCALAPPDATA%\prs-vtune\`:
 | `scalar4-*`, `avx2-*` | 15.11. 19:41–19:58, opterećen računar | samo za smjer (izvještaj §6, tačka 4) |
 | `scalar8-*`, `scalar16-*`, `avx2x8-*`, `avx2x16-*` | 16.11. 17:09–17:21, režim Best performance | eksperiment razmotavanja (izvještaj §7); `avx2x16` uarch pokazuje Store Bound 13,3 % (akumulator na steku) |
 | `u8avx2-*` | 16.11. 19:16–19:18, režim Best performance | poboljšanje za označene memorijske metrike (izvještaj §8a); porediti sa `avx2x8-*` (isti režim) |
+| `u8avx2b-*`, `u8avx2bq-*` | 6.12. 22:32–22:37, režim Best performance, 12 ponavljanja | blok-jezgro i grupisanje upita (izvještaj §8b); `u8avx2bq` nema memorijskih zastavica |
 | `dl-test-1`, `dl-test-1b` | probe skripte | ne koristiti |
 
 Folderi `%LOCALAPPDATA%\prs-vtune-proba` i `prs-vtune-izvjestaji` su probe skripte i pomoćni CSV-ovi; ne koriste se.
@@ -197,7 +209,7 @@ Trajanje: oko 3–5 minuta po varijanti za sve tri analize. Memory Access je naj
 
 Za otvaranje ne treba administrator. Učitavanje traje 20–30 s, a Memory Access rezultati (do 4 GB) i duže. Zato ono što ćeš pokazati otvori **prije** prezentacije.
 
-**VTune projekat `PRS-ANN IVF-Flat`** (na laptopu na kojem je snimano) sadrži svih 27 rezultata:
+**VTune projekat `PRS-ANN IVF-Flat`** (na laptopu na kojem je snimano) sadrži svih 33 rezultata:
 - Otvoriti VTune; projekat je lijevo u *Project Navigator*-u, a rezultat se otvara dvoklikom.
 - Projekat je u `Documents\VTune\Projects\PRS-ANN IVF-Flat`. Rezultati u njemu su veze (junction) na foldere u `%LOCALAPPDATA%\prs-vtune`, ne kopije.
 - **Ne brisati** rezultate iz projekta u VTune-u, jer bi to moglo obrisati i originale.

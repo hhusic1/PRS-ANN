@@ -408,6 +408,58 @@ namespace
         }
     }
 
+    // TopK prag (za filtriranje prije heapa): full() kad ima k kandidata,
+    // worst() je najlošiji od njih (vrh heapa).
+    void test_topk_threshold()
+    {
+        std::puts("top-k: prag (full, worst)");
+        ann::TopK heap(3);
+        heap.push(5.0f, 1);
+        heap.push(2.0f, 2);
+        const bool not_full = !heap.full();
+        heap.push(9.0f, 3);
+        const bool full_9 = heap.full() && heap.worst() == 9.0f;
+        heap.push(4.0f, 4); // izbacuje 9
+        expect(not_full && full_9 && heap.full() && heap.worst() == 5.0f, "full() i worst() prate najlosijeg od k");
+    }
+
+    // Blok-jezgro: udaljenosti jednog upita (int16) do `count` uzastopnih
+    // vektora. Mora se slagati sa pojedinačnim udaljenostima za svaki count
+    // (i ostatak kod obrade po 4 vektora) i svaki d (i ostatak kod koraka 16),
+    // i ne smije pisati izvan out[0..count).
+    void test_u8_batch_kernels()
+    {
+        std::puts("uint8: blok-jezgro == pojedinacne udaljenosti");
+        std::vector<std::pair<const char*, ann::U8BatchFn>> fns = { { "scalar", ann::l2_u8_batch_scalar } };
+#if defined(__x86_64__) || defined(__i386__)
+        if (ann::cpu_has_avx2_fma())
+            fns.push_back({ "avx2", ann::l2_u8_batch_avx2 });
+#endif
+        for (const auto& [name, fn] : fns)
+        {
+            bool ok = true;
+            for (const std::size_t d : { 1, 15, 16, 17, 64, 128, 130, 257 })
+                for (const std::size_t count : { 0, 1, 3, 4, 5, 8, 13 })
+                {
+                    const ann::FloatMatrix m = random_matrix(count + 1, d, 500 + d * 31 + count);
+                    std::vector<std::uint8_t> u((count + 1) * d);
+                    ok = ok && ann::to_u8_exact(m.values.data(), u.size(), u.data());
+                    std::vector<std::int16_t> q(u.begin(), u.begin() + static_cast<std::ptrdiff_t>(d));
+                    std::vector<std::uint32_t> out(count + 1, 0xFFFFFFFFu);
+                    fn(q.data(), u.data() + d, count, d, out.data());
+                    for (std::size_t j = 0; j < count; ++j)
+                        ok = ok && out[j] == ann::l2_u8_scalar(u.data(), u.data() + (j + 1) * d, d);
+                    ok = ok && out[count] == 0xFFFFFFFFu;
+                }
+            const std::vector<std::int16_t> zero(257, 0);
+            const std::vector<std::uint8_t> full(257 * 5, 255);
+            std::vector<std::uint32_t> big(5, 0);
+            fn(zero.data(), full.data(), 5, 257, big.data());
+            ok = ok && std::all_of(big.begin(), big.end(), [](std::uint32_t x) { return x == 257u * 255u * 255u; });
+            expect(ok, (std::string(name) + ": d = 1..257, count = 0..13, najveca udaljenost, bez pisanja van").c_str());
+        }
+    }
+
     // uint8 pretraga mora dati iste ID-eve, udaljenosti i broj skeniranih
     // vektora kao float pretraga, i odbiti indeks ili upit koji nije cijeli
     // broj 0..255.
@@ -423,18 +475,26 @@ namespace
         index.add(base);
 
         const std::size_t k = 10;
-        std::size_t scanned_f = 0;
-        const ann::SearchResult ref = index.search(queries, k, 3, &scanned_f);
         expect(!ann::u8_distance_variants().empty(), "postoji bar jedna uint8 varijanta");
+#if defined(__x86_64__) || defined(__i386__)
+        expect(ann::find_u8_distance("u8avx2b") != nullptr && ann::find_u8_distance("u8avx2bq") != nullptr,
+               "blok varijante u8avx2b i u8avx2bq postoje u registru");
+#endif
         for (const ann::U8DistanceVariant& v : ann::u8_distance_variants())
         {
             if (v.needs_avx2 && !ann::cpu_has_avx2_fma())
                 continue;
-            const ann::IvfFlatU8 u8(index.lists(), v.fn);
-            std::size_t scanned_u = 0;
-            const ann::SearchResult got = u8.search(queries, k, 3, &scanned_u);
-            expect(got.ids == ref.ids && got.distances == ref.distances && scanned_u == scanned_f,
-                   (std::string(v.name) + ": isti ID-evi, udaljenosti i broj skeniranih").c_str());
+            const ann::IvfFlatU8 u8 = ann::make_ivf_u8(index.lists(), v);
+            // (k, nprobe): obično; manje kandidata od k (dopuna -1); nprobe > nlist.
+            bool same = true;
+            for (const auto& [kk, np] : { std::pair<std::size_t, std::size_t>{ k, 3 }, { 100, 1 }, { k, 1000 } })
+            {
+                std::size_t scanned_f = 0, scanned_u = 0;
+                const ann::SearchResult ref = index.search(queries, kk, np, &scanned_f);
+                const ann::SearchResult got = u8.search(queries, kk, np, &scanned_u);
+                same = same && got.ids == ref.ids && got.distances == ref.distances && scanned_u == scanned_f;
+            }
+            expect(same, (std::string(v.name) + ": isti ID-evi, udaljenosti i broj skeniranih (3 slucaja)").c_str());
 
             ann::FloatMatrix bad_query = random_matrix(1, 32, 24);
             bad_query.values.data()[0] = 1.5f;
@@ -501,6 +561,8 @@ int main()
     test_distance_variants();
     test_u8_conversion();
     test_u8_distances();
+    test_topk_threshold();
+    test_u8_batch_kernels();
     test_ivf_u8_search();
     std::printf("\n%s (%d gresaka)\n", failures == 0 ? "SVI TESTOVI PROSLI" : "NEKI TESTOVI NISU PROSLI", failures);
     return failures == 0 ? 0 : 1;

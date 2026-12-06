@@ -448,7 +448,10 @@ Ovdje je samo kako je ponoviti.
   `omp` (`#pragma omp simd reduction`), `avx2` (AVX2 + FMA, 1 akumulator), `avx2x4` (AVX2 + FMA, 4 akumulatora).
   Eksperiment razmotavanja: `scalar8`, `scalar16`, `avx2x8`, `avx2x16` (8 i 16 akumulatora).
   Vektori kao `uint8` (`IvfFlatU8`, 1 bajt po vrijednosti, samo za skupove sa cijelim brojevima 0..255 kao SIFT):
-  `u8` (skalarno) i `u8avx2` (AVX2).
+  `u8` (skalarno) i `u8avx2` (AVX2). Blok-jezgro (`docs/vtune/izvjestaj.md`, sekcija 8b): `u8avx2b`
+  (4 vektora odjednom, jedan poziv po listi) i `u8avx2bq` (uz to upiti grupisani po listi; paketna obrada).
+- Zastavice iz VTune-a (`docs/vtune/rezultati/oznacene-metrike.txt`, `zastavice.csv`):
+  `python implementacija/scripts/vtune/zastavice.py scalar avx2x4 u8avx2 u8avx2b u8avx2bq` (VTune mora biti instaliran).
   AVX2 varijante postoje samo na x86 i traže procesor sa AVX2 i FMA.
 - `provjera`: 1 (podrazumijevano) poredi rezultat sa skalarnom referencom ID po ID (izlazni kod 1 ako se razlikuje);
   0 preskače poređenje (koristi ga VTune skripta, da računanje reference ne uđe u profil).

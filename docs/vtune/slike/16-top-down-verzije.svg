@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="364" viewBox="0 0 780 364" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="780" height="364" rx="8" fill="#fcfcfb"/>
+<text x="24.0" y="34.0" font-size="17" fill="#0b0b0b" text-anchor="start" font-weight="600">Gdje odlaze taktovi: top-down po verziji (VTune, P-jezgro)</text>
+<text x="24.0" y="56.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">cijeli program; koristan posao raste, čekanje na memoriju nestaje</text>
+<rect x="24" y="74" width="12" height="12" rx="3" fill="#2a78d6"/>
+<text x="42.0" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">Retiring (koristan posao)</text>
+<rect x="230.0" y="74" width="12" height="12" rx="3" fill="#eb6834"/>
+<text x="248.0" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">Front-End Bound</text>
+<rect x="364.0" y="74" width="12" height="12" rx="3" fill="#1baf7a"/>
+<text x="382.0" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">Bad Speculation</text>
+<rect x="24" y="94" width="12" height="12" rx="3" fill="#eda100"/>
+<text x="42.0" y="104.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">Memory Bound</text>
+<rect x="136.4" y="94" width="12" height="12" rx="3" fill="#e87ba4"/>
+<text x="154.4" y="104.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">Core Bound</text>
+<text x="178.0" y="144.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">scalar (početno)</text>
+<rect x="190.0" y="124.0" width="373.4" height="30" fill="#2a78d6"/>
+<text x="377.7" y="143.5" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">67,1 %</text>
+<rect x="565.4" y="124.0" width="84.7" height="30" fill="#eb6834"/>
+<text x="608.7" y="143.5" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">15,5 %</text>
+<rect x="652.1" y="124.0" width="26.0" height="30" fill="#1baf7a"/>
+<rect x="680.1" y="124.0" width="42.8" height="30" fill="#eda100"/>
+<text x="702.4" y="143.5" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">8,0 %</text>
+<path d="M724.8,124.0 H746.0 A4,4 0 0 1 750.0,128.0 V150.0 A4,4 0 0 1 746.0,154.0 H724.8 Z" fill="#e87ba4"/>
+<text x="178.0" y="190.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">avx2x4 (SIMD)</text>
+<rect x="190.0" y="170.0" width="138.0" height="30" fill="#2a78d6"/>
+<text x="260.0" y="189.5" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">25,0 %</text>
+<rect x="330.0" y="170.0" width="33.3" height="30" fill="#eb6834"/>
+<rect x="365.3" y="170.0" width="17.6" height="30" fill="#1baf7a"/>
+<rect x="384.9" y="170.0" width="218.1" height="30" fill="#eda100"/>
+<text x="494.9" y="189.5" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">39,3 %</text>
+<path d="M605.0,170.0 H746.0 A4,4 0 0 1 750.0,174.0 V196.0 A4,4 0 0 1 746.0,200.0 H605.0 Z" fill="#e87ba4"/>
+<text x="677.5" y="189.5" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">25,9 %</text>
+<text x="178.0" y="236.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">u8avx2 (uint8)</text>
+<rect x="190.0" y="216.0" width="324.8" height="30" fill="#2a78d6"/>
+<text x="353.4" y="235.5" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">58,3 %</text>
+<rect x="516.8" y="216.0" width="21.5" height="30" fill="#eb6834"/>
+<rect x="540.4" y="216.0" width="12.0" height="30" fill="#1baf7a"/>
+<rect x="554.4" y="216.0" width="107.9" height="30" fill="#eda100"/>
+<text x="609.3" y="235.5" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">19,6 %</text>
+<path d="M664.2,216.0 H746.0 A4,4 0 0 1 750.0,220.0 V242.0 A4,4 0 0 1 746.0,246.0 H664.2 Z" fill="#e87ba4"/>
+<text x="707.1" y="235.5" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">15,3 %</text>
+<text x="178.0" y="282.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">u8avx2b (blok)</text>
+<rect x="190.0" y="262.0" width="174.4" height="30" fill="#2a78d6"/>
+<text x="278.2" y="281.5" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">31,5 %</text>
+<rect x="366.4" y="262.0" width="10.3" height="30" fill="#eb6834"/>
+<rect x="378.7" y="262.0" width="13.1" height="30" fill="#1baf7a"/>
+<rect x="393.8" y="262.0" width="205.2" height="30" fill="#eda100"/>
+<text x="497.4" y="281.5" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">37,0 %</text>
+<path d="M601.0,262.0 H746.0 A4,4 0 0 1 750.0,266.0 V288.0 A4,4 0 0 1 746.0,292.0 H601.0 Z" fill="#e87ba4"/>
+<text x="675.5" y="281.5" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">26,6 %</text>
+<text x="178.0" y="328.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">u8avx2bq (blok + grupe)</text>
+<rect x="190.0" y="308.0" width="372.1" height="30" fill="#2a78d6"/>
+<text x="377.0" y="327.5" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">67,8 %</text>
+<rect x="564.1" y="308.0" width="28.9" height="30" fill="#eb6834"/>
+<rect x="595.0" y="308.0" width="0.0" height="30" fill="#1baf7a"/>
+<rect x="595.0" y="308.0" width="46.0" height="30" fill="#eda100"/>
+<text x="619.0" y="327.5" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">8,7 %</text>
+<path d="M643.0,308.0 H746.0 A4,4 0 0 1 750.0,312.0 V334.0 A4,4 0 0 1 746.0,338.0 H643.0 Z" fill="#e87ba4"/>
+<text x="696.5" y="327.5" font-size="12" fill="#0b0b0b" text-anchor="middle" font-weight="normal">19,4 %</text>
+</svg>
