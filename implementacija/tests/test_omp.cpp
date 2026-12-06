@@ -2,10 +2,13 @@
 // provjera ispisuje [ OK ] ili [FAIL], a program vraća 1 ako je ijedna pala.
 // Glavna provjera svuda: paralelna verzija daje ISTI rezultat kao sekvencijalna.
 
+#include "kmeans_omp.hpp"
 #include "omp_config.hpp"
 
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <omp.h>
 #include <stdexcept>
 #include <string>
@@ -34,6 +37,107 @@ namespace
             return true;
         }
         return false;
+    }
+
+    // Cijeli brojevi 0..255, kao SIFT (kopija iz test_seq.cpp).
+    ann::FloatMatrix random_matrix(std::size_t n, std::size_t d, std::uint64_t seed)
+    {
+        ann::FloatMatrix m;
+        m.n = n;
+        m.d = d;
+        m.values = simd::AlignedFloats(n * d);
+        for (std::size_t i = 0; i < n * d; ++i)
+        {
+            seed = seed * 6364136223846793005ULL + 1442695040888963407ULL;
+            m.values.data()[i] = static_cast<float>((seed >> 40) % 256);
+        }
+        return m;
+    }
+
+    // Skup sa mnogo duplikata (kao test_kmeans_empty_clusters u test_seq.cpp):
+    // pravi prazne klastere, koje k-means mora premjestiti isto kao sekvencijalno.
+    ann::FloatMatrix duplicates_matrix()
+    {
+        constexpr std::size_t n = 110, d = 8;
+        ann::FloatMatrix m;
+        m.n = n;
+        m.d = d;
+        m.values = simd::AlignedFloats(n * d);
+        std::memset(m.values.data(), 0, n * d * sizeof(float));
+        for (std::size_t i = 90; i < n; ++i)
+            for (std::size_t j = 0; j < d; ++j)
+                m.values.data()[i * d + j] = static_cast<float>((i - 89) * 10 + j);
+        return m;
+    }
+
+    const ann::KMeansLayout all_layouts[] = { ann::KMeansLayout::Padded, ann::KMeansLayout::Unpadded,
+                                              ann::KMeansLayout::SharedCounters,
+                                              ann::KMeansLayout::SharedCountersPadded };
+
+    bool same_kmeans(const ann::KMeansResult& a, const ann::KMeansResult& b)
+    {
+        bool objective_close = a.objective.size() == b.objective.size();
+        for (std::size_t i = 0; objective_close && i < a.objective.size(); ++i)
+            objective_close = std::fabs(a.objective[i] - b.objective[i]) <=
+                              1e-12 * std::max(1.0, std::fabs(b.objective[i]));
+        return a.centroids.n == b.centroids.n && a.centroids.d == b.centroids.d &&
+               std::memcmp(a.centroids.values.data(), b.centroids.values.data(),
+                           a.centroids.n * a.centroids.d * sizeof(float)) == 0 &&
+               a.relocated == b.relocated && a.final_sizes == b.final_sizes && objective_close;
+    }
+
+    // Paralelni k-means: centroidi bit-identični sekvencijalnim za svaki broj
+    // niti (i kad n nije djeljivo brojem niti), oba raspoređivanja i sva
+    // četiri rasporeda lokalnih suma; prazni klasteri se premještaju isto.
+    void test_kmeans_omp_identical()
+    {
+        std::puts("OpenMP k-means: isto kao sekvencijalni (centroidi bit-identicni)");
+        struct Case
+        {
+            const char* name;
+            ann::FloatMatrix data;
+            ann::KMeansParams params;
+        };
+        Case cases[2];
+        cases[0].name = "slucajni podaci, n = 1001";
+        cases[0].data = random_matrix(1001, 16, 5);
+        cases[0].params.nlist = 20;
+        cases[0].params.iterations = 6;
+        cases[1].name = "duplikati (prazni klasteri)";
+        cases[1].data = duplicates_matrix();
+        cases[1].params.nlist = 15;
+        cases[1].params.iterations = 10;
+        for (const Case& c : cases)
+        {
+            const ann::KMeansResult ref = ann::kmeans_train_seq(c.data, c.params);
+            bool same = true;
+            for (const int threads : { 1, 2, 3, 8 })
+                for (const ann::Schedule s : { ann::Schedule::Static, ann::Schedule::Dynamic })
+                    for (const ann::KMeansLayout layout : all_layouts)
+                        same = same && same_kmeans(ann::kmeans_train_omp(c.data, c.params, { threads, s, 0 }, layout), ref);
+            expect(same, (std::string(c.name) + ": niti 1/2/3/8 x static/dynamic x 4 rasporeda").c_str());
+        }
+        std::size_t relocated = 0;
+        for (const std::size_t r : ann::kmeans_train_seq(cases[1].data, cases[1].params).relocated)
+            relocated += r;
+        expect(relocated > 0, "test sa duplikatima zaista pravi prazne klastere");
+    }
+
+    void test_kmeans_omp_deterministic()
+    {
+        std::puts("OpenMP k-means: ponovljivost i imena rasporeda");
+        const ann::FloatMatrix data = random_matrix(777, 8, 9);
+        ann::KMeansParams p;
+        p.nlist = 12;
+        p.iterations = 5;
+        const ann::KMeansResult a = ann::kmeans_train_omp(data, p, { 4, ann::Schedule::Dynamic, 0 });
+        const ann::KMeansResult b = ann::kmeans_train_omp(data, p, { 4, ann::Schedule::Dynamic, 0 });
+        expect(same_kmeans(a, b) && a.objective == b.objective, "dva poziva sa istom konfiguracijom daju isto");
+        expect(ann::parse_layout("shared-padded") == ann::KMeansLayout::SharedCountersPadded &&
+                   ann::parse_layout("padded") == ann::KMeansLayout::Padded &&
+                   std::string(ann::layout_name(ann::KMeansLayout::Unpadded)) == "unpadded",
+               "parse_layout / layout_name");
+        expect(throws([] { ann::parse_layout("nepostoji"); }), "nepoznat raspored baca izuzetak");
     }
 
     void test_omp_config()
@@ -72,6 +176,8 @@ namespace
 int main()
 {
     test_omp_config();
+    test_kmeans_omp_identical();
+    test_kmeans_omp_deterministic();
     std::printf("\n%s (%d gresaka)\n", failures == 0 ? "SVI TESTOVI PROSLI" : "NEKI TESTOVI NISU PROSLI", failures);
     return failures == 0 ? 0 : 1;
 }
