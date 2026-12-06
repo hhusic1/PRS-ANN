@@ -118,8 +118,50 @@ namespace ann
         _lists.n = n;
     }
 
-    SearchResult IvfFlatOmp::search(const FloatMatrix&, std::size_t, std::size_t, std::size_t*) const
+    // Paralelno po upitima (kao FAISS): upiti su nezavisni, svaka nit ima svoj
+    // top-k heap i svoj niz izabranih listi, a rezultat upita q se upisuje na
+    // mjesto q. Raspoređivanje bira _omp (schedule(runtime)): liste su različite
+    // dužine, pa upiti imaju različitu cijenu.
+    SearchResult IvfFlatOmp::search(const FloatMatrix& queries, std::size_t k, std::size_t nprobe,
+                                    std::size_t* scanned) const
     {
-        throw std::logic_error("IvfFlatOmp::search: jos nije implementirano (zadatak 4)");
+        if (!is_trained() || _lists.offset.empty())
+            throw std::logic_error("IvfFlatOmp::search: indeks nije treniran ili baza nije dodana");
+        if (queries.d != _lists.d())
+            throw std::invalid_argument("IvfFlatOmp::search: dimenzija upita se razlikuje od dimenzije indeksa");
+        if (k == 0 || nprobe == 0)
+            throw std::invalid_argument("IvfFlatOmp::search: k i nprobe moraju biti > 0");
+
+        apply_omp(_omp);
+        const std::size_t d = _lists.d();
+        SearchResult result(queries.n, k);
+        std::size_t total_scanned = 0;
+
+#pragma omp parallel reduction(+ : total_scanned)
+        {
+            TopK heap(k);
+            std::vector<Neighbor> probes;
+#pragma omp for schedule(runtime)
+            for (std::size_t q = 0; q < queries.n; ++q)
+            {
+                const float* x = queries.row(q);
+                select_probes(x, _lists.centroids, _dist, nprobe, probes);
+                for (const Neighbor& probe : probes)
+                {
+                    const auto c = static_cast<std::size_t>(probe.id);
+                    const float* vectors = _lists.list_vectors(c);
+                    const std::int32_t* ids = _lists.list_vector_ids(c);
+                    const std::size_t size = _lists.list_size(c);
+                    for (std::size_t j = 0; j < size; ++j)
+                        heap.push(_dist(x, vectors + j * d, d), ids[j]);
+                    total_scanned += size;
+                }
+                heap.write_sorted(result.ids.data() + q * k, result.distances.data() + q * k);
+            }
+        }
+
+        if (scanned != nullptr)
+            *scanned = total_scanned;
+        return result;
     }
 }

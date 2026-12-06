@@ -180,6 +180,66 @@ namespace
         expect(same_lists(trained.lists(), seq.lists()), "train + add: cijeli indeks identican");
     }
 
+    const ann::Schedule all_schedules[] = { ann::Schedule::Static, ann::Schedule::Dynamic, ann::Schedule::Guided };
+
+    // (k, nprobe): obično; manje kandidata od k (dopuna -1); nprobe > nlist.
+    const std::pair<std::size_t, std::size_t> search_cases[] = { { 10, 3 }, { 100, 1 }, { 10, 1000 } };
+
+    // Paralelna float pretraga po upitima: ID-evi, udaljenosti i broj
+    // skeniranih isti kao sekvencijalni za svaki broj niti i raspoređivanje,
+    // i za 1 upit sa 8 niti, i kad se broj niti mijenja između poziva.
+    void test_ivf_omp_search_identical()
+    {
+        std::puts("IvfFlatOmp: pretraga isto kao sekvencijalno");
+        const ann::FloatMatrix base = random_matrix(600, 32, 21);
+        const ann::FloatMatrix queries = random_matrix(40, 32, 22);
+        const ann::FloatMatrix one_query = random_matrix(1, 32, 77);
+        ann::KMeansParams km;
+        km.iterations = 5;
+        std::vector<std::pair<const char*, ann::DistFn>> dists = { { "l2_scalar", ann::l2_scalar } };
+#if defined(__x86_64__) || defined(__i386__)
+        if (ann::cpu_has_avx2_fma())
+            dists.push_back({ "l2_avx2_fma4", ann::l2_avx2_fma4 });
+#endif
+        for (const auto& [name, dist] : dists)
+        {
+            ann::IvfFlatSeq seq(dist, km);
+            seq.train(base, 10);
+            seq.add(base);
+            ann::IvfFlatOmp omp(dist, km);
+            omp.set_centroids(seq.lists().centroids);
+            omp.add(base);
+
+            auto same = [&](const ann::FloatMatrix& q, std::size_t k, std::size_t np)
+            {
+                std::size_t s1 = 0, s2 = 0;
+                const ann::SearchResult ref = seq.search(q, k, np, &s1);
+                const ann::SearchResult got = omp.search(q, k, np, &s2);
+                return got.ids == ref.ids && got.distances == ref.distances && s1 == s2;
+            };
+            bool ok = true;
+            for (const int threads : { 1, 2, 3, 8 })
+                for (const ann::Schedule s : all_schedules)
+                    for (const auto& [k, np] : search_cases)
+                    {
+                        omp.set_omp({ threads, s, 0 });
+                        ok = ok && same(queries, k, np);
+                    }
+            expect(ok, (std::string(name) + ": niti 1/2/3/8 x static/dynamic/guided x 3 slucaja").c_str());
+
+            omp.set_omp({ 8, ann::Schedule::Dynamic, 0 });
+            expect(same(one_query, 10, 3), (std::string(name) + ": 1 upit sa 8 niti").c_str());
+
+            bool repeated = true;
+            for (const int threads : { 8, 2, 8 })
+            {
+                omp.set_omp({ threads, ann::Schedule::Static, 0 });
+                repeated = repeated && same(queries, 10, 3);
+            }
+            expect(repeated, (std::string(name) + ": uzastopno 8, 2, 8 niti na istom objektu").c_str());
+        }
+    }
+
     void test_imbalance_factor()
     {
         std::puts("imbalance faktor listi");
@@ -239,6 +299,7 @@ int main()
     test_kmeans_omp_deterministic();
     test_ivf_omp_add_identical();
     test_imbalance_factor();
+    test_ivf_omp_search_identical();
     std::printf("\n%s (%d gresaka)\n", failures == 0 ? "SVI TESTOVI PROSLI" : "NEKI TESTOVI NISU PROSLI", failures);
     return failures == 0 ? 0 : 1;
 }
