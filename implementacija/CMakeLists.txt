@@ -70,6 +70,8 @@ add_library(ann_core STATIC
   # OpenMP faza (docs/openmp/)
   src/omp/omp_config.cpp
   src/omp/kmeans_omp.cpp
+  src/omp/ivf_omp.cpp
+  src/omp/imbalance.cpp
 )
 target_include_directories(ann_core PUBLIC include)
 

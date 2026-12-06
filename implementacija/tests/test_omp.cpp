@@ -2,6 +2,7 @@
 // provjera ispisuje [ OK ] ili [FAIL], a program vraća 1 ako je ijedna pala.
 // Glavna provjera svuda: paralelna verzija daje ISTI rezultat kao sekvencijalna.
 
+#include "ivf_omp.hpp"
 #include "kmeans_omp.hpp"
 #include "omp_config.hpp"
 
@@ -140,6 +141,64 @@ namespace
         expect(throws([] { ann::parse_layout("nepostoji"); }), "nepoznat raspored baca izuzetak");
     }
 
+    bool same_lists(const ann::IvfLists& a, const ann::IvfLists& b)
+    {
+        return a.n == b.n && a.offset == b.offset && a.list_ids == b.list_ids &&
+               a.list_data.size() == b.list_data.size() &&
+               std::memcmp(a.list_data.data(), b.list_data.data(), a.list_data.size() * sizeof(float)) == 0;
+    }
+
+    // Paralelno punjenje listi: uz iste centroide offset, ID-evi i vektori su
+    // bit-identični sekvencijalnim (n = 1003 nije djeljivo brojem niti).
+    void test_ivf_omp_add_identical()
+    {
+        std::puts("IvfFlatOmp: add i train isto kao sekvencijalno");
+        const ann::FloatMatrix base = random_matrix(1003, 8, 31);
+        ann::KMeansParams km;
+        km.iterations = 5;
+        ann::IvfFlatSeq seq(ann::l2_scalar, km);
+        seq.train(base, 10);
+        seq.add(base);
+        bool same = true;
+        for (const int threads : { 1, 2, 3, 8 })
+            for (const ann::Schedule s : { ann::Schedule::Static, ann::Schedule::Dynamic })
+            {
+                ann::IvfFlatOmp omp(ann::l2_scalar, km, { threads, s, 0 });
+                omp.set_centroids(seq.lists().centroids);
+                omp.add(base);
+                same = same && same_lists(omp.lists(), seq.lists());
+            }
+        expect(same, "add: offset, ID-evi i vektori identicni (niti 1/2/3/8, static/dynamic)");
+
+        ann::IvfFlatOmp trained(ann::l2_scalar, km, { 4, ann::Schedule::Dynamic, 0 });
+        trained.train(base, 10);
+        const ann::FloatMatrix& a = trained.lists().centroids;
+        const ann::FloatMatrix& b = seq.lists().centroids;
+        expect(a.n == b.n && std::memcmp(a.values.data(), b.values.data(), a.n * a.d * sizeof(float)) == 0,
+               "train: centroidi bit-identicni sekvencijalnim");
+        trained.add(base);
+        expect(same_lists(trained.lists(), seq.lists()), "train + add: cijeli indeks identican");
+    }
+
+    void test_imbalance_factor()
+    {
+        std::puts("imbalance faktor listi");
+        auto lists_with = [](std::vector<std::size_t> offset)
+        {
+            ann::IvfLists l;
+            l.centroids.n = offset.size() - 1;
+            l.centroids.d = 1;
+            l.n = offset.back();
+            l.offset = std::move(offset);
+            return l;
+        };
+        expect(std::fabs(ann::imbalance_factor(lists_with({ 0, 25, 50, 75, 100 })) - 1.0) < 1e-12,
+               "4 liste po 25 vektora: 1,0");
+        expect(std::fabs(ann::imbalance_factor(lists_with({ 0, 4, 4, 4, 4 })) - 4.0) < 1e-12,
+               "svi vektori u jednoj od 4 liste: 4,0");
+        expect(throws([&] { ann::imbalance_factor(lists_with({ 0, 0, 0 })); }), "prazan indeks baca izuzetak");
+    }
+
     void test_omp_config()
     {
         std::puts("OpenMP: konfiguracija (raspoređivanje, lista niti, broj niti)");
@@ -178,6 +237,8 @@ int main()
     test_omp_config();
     test_kmeans_omp_identical();
     test_kmeans_omp_deterministic();
+    test_ivf_omp_add_identical();
+    test_imbalance_factor();
     std::printf("\n%s (%d gresaka)\n", failures == 0 ? "SVI TESTOVI PROSLI" : "NEKI TESTOVI NISU PROSLI", failures);
     return failures == 0 ? 0 : 1;
 }
