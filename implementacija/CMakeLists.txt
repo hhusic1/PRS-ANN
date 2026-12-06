@@ -67,8 +67,15 @@ add_library(ann_core STATIC
   src/seq/kmeans_seq.cpp
   src/seq/ivf_seq.cpp
   src/seq/ivf_u8.cpp
+  # OpenMP faza (docs/openmp/)
+  src/omp/omp_config.cpp
 )
 target_include_directories(ann_core PUBLIC include)
+
+# OpenMP (GCC: libgomp; macOS: libomp, vidi README). PUBLIC: i program i testovi
+# se linkuju sa OpenMP bibliotekom, jer je ann_core koristi.
+find_package(OpenMP REQUIRED)
+target_link_libraries(ann_core PUBLIC OpenMP::OpenMP_CXX)
 target_compile_options(ann_core PUBLIC
   -Wall -Wextra -Wpedantic
   # Zabrana spajanja a*b + c u FMA kod skalarnog koda. Apple clang to radi po
@@ -110,3 +117,8 @@ enable_testing()
 add_executable(ann_tests tests/test_seq.cpp)
 target_link_libraries(ann_tests PRIVATE ann_core)
 add_test(NAME ann_tests COMMAND ann_tests)
+
+# Testovi OpenMP verzija: paralelni rezultat mora biti isti kao sekvencijalni.
+add_executable(ann_omp_tests tests/test_omp.cpp)
+target_link_libraries(ann_omp_tests PRIVATE ann_core)
+add_test(NAME ann_omp_tests COMMAND ann_omp_tests)
