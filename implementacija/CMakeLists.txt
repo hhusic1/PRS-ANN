@@ -72,6 +72,7 @@ add_library(ann_core STATIC
   src/omp/kmeans_omp.cpp
   src/omp/ivf_omp.cpp
   src/omp/imbalance.cpp
+  src/omp/ivf_u8_omp.cpp
 )
 target_include_directories(ann_core PUBLIC include)
 

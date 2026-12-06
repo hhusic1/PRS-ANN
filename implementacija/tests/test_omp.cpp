@@ -3,6 +3,7 @@
 // Glavna provjera svuda: paralelna verzija daje ISTI rezultat kao sekvencijalna.
 
 #include "ivf_omp.hpp"
+#include "ivf_u8.hpp"
 #include "kmeans_omp.hpp"
 #include "omp_config.hpp"
 
@@ -240,6 +241,69 @@ namespace
         }
     }
 
+    // uint8 OpenMP pretraga: za svaku varijantu i obje strategije isto kao
+    // sekvencijalna uint8 pretraga; i za 1 upit, i za indeks sa praznom listom
+    // kad niti ima više nego listi (strategija po listama).
+    void test_ivf_u8_omp_identical()
+    {
+        std::puts("IvfFlatU8: OpenMP pretraga isto kao sekvencijalna");
+        const ann::FloatMatrix base = random_matrix(600, 32, 21);
+        const ann::FloatMatrix queries = random_matrix(40, 32, 22);
+        const ann::FloatMatrix one_query = random_matrix(1, 32, 77);
+        ann::KMeansParams km;
+        km.iterations = 5;
+        ann::IvfFlatSeq index(ann::l2_scalar, km);
+        index.train(base, 10);
+        index.add(base);
+
+        // Indeks sa 4 liste, od kojih je jedna prazna: četvrti centroid je
+        // daleko od svih vektora (vrijednosti su 0..255).
+        const ann::FloatMatrix small_base = random_matrix(60, 32, 5);
+        ann::FloatMatrix cents;
+        cents.n = 4;
+        cents.d = 32;
+        cents.values = simd::AlignedFloats(4 * 32);
+        for (std::size_t c = 0; c < 3; ++c)
+            std::memcpy(cents.values.data() + c * 32, small_base.row(c), 32 * sizeof(float));
+        for (std::size_t j = 0; j < 32; ++j)
+            cents.values.data()[3 * 32 + j] = 5000.0f;
+        ann::IvfFlatSeq with_empty(ann::l2_scalar, km);
+        with_empty.set_centroids(cents);
+        with_empty.add(small_base);
+        const bool has_empty = with_empty.lists().list_size(3) == 0;
+
+        for (const ann::U8DistanceVariant& v : ann::u8_distance_variants())
+        {
+            if (v.needs_avx2 && !ann::cpu_has_avx2_fma())
+                continue;
+            const ann::IvfFlatU8 u8 = ann::make_ivf_u8(index.lists(), v);
+            auto same = [&](const ann::IvfFlatU8& idx, const ann::FloatMatrix& q, std::size_t k, std::size_t np,
+                            const ann::OmpConfig& c, ann::U8GroupStrategy st)
+            {
+                std::size_t s1 = 0, s2 = 0;
+                const ann::SearchResult ref = idx.search(q, k, np, &s1);
+                const ann::SearchResult got = idx.search_omp(q, k, np, c, st, &s2);
+                return got.ids == ref.ids && got.distances == ref.distances && s1 == s2;
+            };
+            bool ok = true;
+            for (const ann::U8GroupStrategy st : { ann::U8GroupStrategy::QueryBlocks, ann::U8GroupStrategy::Lists })
+                for (const int threads : { 1, 2, 3, 8 })
+                    for (const ann::Schedule s : all_schedules)
+                        for (const auto& [k, np] : search_cases)
+                            ok = ok && same(u8, queries, k, np, { threads, s, 0 }, st);
+            expect(ok, (std::string(v.name) + ": 2 strategije x niti 1/2/3/8 x 3 rasporedjivanja x 3 slucaja").c_str());
+
+            const ann::IvfFlatU8 u8_empty = ann::make_ivf_u8(with_empty.lists(), v);
+            bool edge = has_empty;
+            for (const ann::U8GroupStrategy st : { ann::U8GroupStrategy::QueryBlocks, ann::U8GroupStrategy::Lists })
+            {
+                edge = edge && same(u8, one_query, 10, 3, { 8, ann::Schedule::Dynamic, 0 }, st);
+                edge = edge && same(u8_empty, queries, 10, 4, { 8, ann::Schedule::Static, 0 }, st);
+            }
+            expect(edge, (std::string(v.name) + ": 1 upit sa 8 niti; prazna lista i 8 niti na 4 liste").c_str());
+        }
+    }
+
     void test_imbalance_factor()
     {
         std::puts("imbalance faktor listi");
@@ -300,6 +364,7 @@ int main()
     test_ivf_omp_add_identical();
     test_imbalance_factor();
     test_ivf_omp_search_identical();
+    test_ivf_u8_omp_identical();
     std::printf("\n%s (%d gresaka)\n", failures == 0 ? "SVI TESTOVI PROSLI" : "NEKI TESTOVI NISU PROSLI", failures);
     return failures == 0 ? 0 : 1;
 }
