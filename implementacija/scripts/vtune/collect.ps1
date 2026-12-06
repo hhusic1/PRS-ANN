@@ -10,7 +10,7 @@ Program mora biti build sa simbolima (-g), npr. CMake RelWithDebInfo:
   cmake --build build/vtune
 
 Rezultati:
-  implementacija/build/vtune-results/<udaljenost>-<analiza>   sirovi rezultat (otvara se u VTune GUI-ju)
+  %LOCALAPPDATA%\prs-vtune\<udaljenost>-<analiza>            sirovi rezultat (otvara se u VTune GUI-ju)
   docs/vtune/rezultati/<udaljenost>/<analiza>-summary.csv      sazetak analize
   docs/vtune/rezultati/<udaljenost>/<analiza>-functions.csv    metrike po funkcijama
   docs/vtune/rezultati/<udaljenost>/<analiza>-log.txt          ispis VTune-a i programa

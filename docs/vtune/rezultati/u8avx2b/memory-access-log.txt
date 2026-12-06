@@ -1,0 +1,336 @@
+﻿vtune: Peak bandwidth measurement started.
+vtune: Peak bandwidth measurement finished.
+vtune: Collection started. To stop the collection, either press CTRL-C or enter from another console window: vtune -r C:\Users\User\AppData\Local\prs-vtune\u8avx2b-memory-access -command stop.
+Skup:      sift, base = 1000000, upita = 1000, d = 128 (Release)
+Indeks:    ucitan iz data/sift\sift_ivf_nlist256_seed20261107.bin
+Pretraga:  nlist = 256, nprobe = 32, k = 10, udaljenost = u8avx2b, 12 ponavljanja
+
+  medijan / minimum:        1.1596 s / 1.1076 s
+  QPS:                      862.4
+  skenirano po upitu:       130769 vektora (13.08 % baze)
+  ns po udaljenosti:        8.85 (ukljucujuci udaljenosti do centroida)
+  propusnost skeniranja:    14.43 GB/s
+  Recall@10:                0.9975
+  identicno skalarnoj:      nije provjereno (provjera = 0)
+
+CSV: u8avx2b,sift,256,32,1000,12,1.159609,1.107551,862.4,130769,8.850,14.435,0.9975,1000
+vtune: Collection stopped.
+vtune: Using result path `C:\Users\User\AppData\Local\prs-vtune\u8avx2b-memory-access'
+System.Management.Automation.RemoteException
+vtune: Executing actions  0 %                                                  
+vtune: Executing actions  0 % Finalizing results                               
+vtune: Executing actions  0 % Finalizing the result                            
+vtune: Executing actions  0 % Clearing the database                            
+vtune: Executing actions  7 % Clearing the database                            
+vtune: Executing actions  7 % Loading raw data to the database                 
+vtune: Executing actions  7 % Loading 'systemcollector-3316-DESKTOP-3C81MFD.sc'
+vtune: Executing actions 12 % Loading 'systemcollector-3316-DESKTOP-3C81MFD.sc'
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Loading 'sep5d5c.20261206T223347.228597.tb7' file
+vtune: Executing actions 12 % Updating precomputed scalar metrics              
+vtune: Executing actions 14 % Updating precomputed scalar metrics              
+vtune: Executing actions 14 % Processing profile metrics and debug information 
+vtune: Executing actions 19 % Processing profile metrics and debug information 
+vtune: Executing actions 19 % Setting data model parameters                    
+vtune: Executing actions 19 % Resolving module symbols                         
+vtune: Executing actions 19 % Resolving information for `fltmgr.sys'           
+vtune: Executing actions 19 % Resolving information for `wdfilter.sys'         
+vtune: Executing actions 19 % Resolving information for `storport.sys'         
+vtune: Executing actions 19 % Resolving information for `ntdll.dll'            
+vtune: Executing actions 19 % Resolving information for `fileinfo.sys'         
+vtune: Executing actions 19 % Resolving information for `wof.sys'              
+vtune: Executing actions 19 % Resolving information for `faceit_ac.sys'        
+vtune: Executing actions 19 % Resolving information for `vgk.sys'              
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\wd\wdfilter.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 19 % Resolving information for `dam.sys'              
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\fltmgr.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\fileinfo.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 19 % Resolving information for `cng.sys'              
+vtune: Executing actions 19 % Resolving information for `watchdog.sys'         
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\ntdll.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 19 % Resolving information for `stornvme.sys'         
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\wof.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 19 % Resolving information for `wldp.dll'             
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\storport.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `wldp.dll'             
+vtune: Executing actions 20 % Resolving information for `gameflt.sys'          
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\dam.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\program files\faceit ac\faceit_ac.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for dangling locations     
+vtune: Executing actions 20 % Resolving information for `prs_ann.exe'          
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\watchdog.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `kernelbase.dll'       
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\cng.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `ahcache.sys'          
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\stornvme.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\program files\riot vanguard\vgk.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `symcryptk.dll'        
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\wldp.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `acpi.sys'             
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\driverstore\filerepository\gameflt.inf_amd64_d2c1f8a33143122f\gameflt.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `partmgr.sys'          
+vtune: Executing actions 20 % Resolving information for `igdkmdn64.sys'        
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\kernelbase.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `bindflt.sys'          
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\ahcache.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 21 % Resolving information for `bindflt.sys'          
+vtune: Executing actions 21 % Resolving information for `ntfs.sys'             
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\symcryptk.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 21 % Resolving information for `dxgkrnl.sys'          
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\acpi.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 21 % Resolving information for `ci.dll'               
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\partmgr.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 21 % Resolving information for `dxgmms2.sys'          
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\driverstore\filerepository\41_hp_adl-p_iigd_dch.inf_amd64_ac129e059a032af3\igdkmdn64.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\bindflt.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 21 % Resolving information for `ntoskrnl.exe'         
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\ntfs.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\dxgkrnl.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 21 % Resolving information for `cldflt.sys'           
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\ci.dll'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\dxgmms2.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 21 % Resolving information for `bam.sys'              
+vtune: Executing actions 21 % Resolving information for `ucrtbase.dll'         
+vtune: Executing actions 21 % Resolving information for `intelppm.sys'         
+vtune: Executing actions 21 % Resolving information for `nvlddmkm.sys'         
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\ntoskrnl.exe'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\cldflt.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 22 % Resolving information for `nvlddmkm.sys'         
+vtune: Executing actions 22 % Resolving information for `luafv.sys'            
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\bam.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 22 % Resolving information for `fvevol.sys'           
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\ucrtbase.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 22 % Resolving information for `rt68cx21x64.sys'      
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\intelppm.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\luafv.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\fvevol.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\driverstore\filerepository\nvhm.inf_amd64_fc65fff9472a8323\nvlddmkm.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\driverstore\filerepository\rt68cx21x64.inf_amd64_d337a2c0d97264a1\rt68cx21x64.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 23 % Resolving information for `rt68cx21x64.sys'      
+vtune: Executing actions 23 % Resolving bottom user stack information          
+vtune: Executing actions 23 % Resolving thread name information                
+vtune: Executing actions 24 % Resolving thread name information                
+vtune: Executing actions 24 % Resolving call target names for dynamic code     
+vtune: Executing actions 25 % Resolving call target names for dynamic code     
+vtune: Executing actions 25 % Resolving interrupt name information             
+vtune: Executing actions 26 % Resolving interrupt name information             
+vtune: Executing actions 26 % Processing profile metrics and debug information 
+vtune: Executing actions 27 % Processing profile metrics and debug information 
+vtune: Executing actions 28 % Processing profile metrics and debug information 
+vtune: Executing actions 29 % Processing profile metrics and debug information 
+vtune: Executing actions 30 % Processing profile metrics and debug information 
+vtune: Executing actions 31 % Processing profile metrics and debug information 
+vtune: Executing actions 31 % Preparing output tree                            
+vtune: Executing actions 31 % Parsing columns in input tree                    
+vtune: Executing actions 32 % Parsing columns in input tree                    
+vtune: Executing actions 32 % Creating top-level columns                       
+vtune: Executing actions 32 % Creating top-level rows                          
+vtune: Executing actions 33 % Creating top-level rows                          
+vtune: Executing actions 33 % Setting data model parameters                    
+vtune: Executing actions 34 % Setting data model parameters                    
+vtune: Executing actions 34 % Precomputing frequently used data                
+vtune: Executing actions 34 % Precomputing frequently used data                
+vtune: Executing actions 35 % Precomputing frequently used data                
+vtune: Executing actions 36 % Precomputing frequently used data                
+vtune: Executing actions 37 % Precomputing frequently used data                
+vtune: Executing actions 38 % Precomputing frequently used data                
+vtune: Executing actions 39 % Precomputing frequently used data                
+vtune: Executing actions 39 % Updating precomputed scalar metrics              
+vtune: Executing actions 41 % Updating precomputed scalar metrics              
+vtune: Executing actions 41 % Discarding redundant overtime data               
+vtune: Executing actions 42 % Discarding redundant overtime data               
+vtune: Executing actions 42 % Saving the result                                
+vtune: Executing actions 44 % Saving the result                                
+vtune: Executing actions 46 % Saving the result                                
+vtune: Executing actions 49 % Saving the result                                
+vtune: Executing actions 50 % Saving the result                                
+vtune: Executing actions 50 % Generating a report                              
+vtune: Executing actions 50 % Setting data model parameters                    
+vtune: Executing actions 75 % Setting data model parameters                    
+Elapsed Time: 16.540s
+    CPU Time: 14.884s
+    Performance-core (P-core)
+        Memory Bound: 32.4% of Pipeline Slots
+         | The metric value is high. This can indicate that the significant
+         | fraction of execution pipeline slots could be stalled due to demand
+         | memory load and stores. Use Memory Access analysis to have the metric
+         | breakdown by memory hierarchy, memory bandwidth information,
+         | correlation by memory objects.
+         |
+            L1 Bound: 2.2% of Clockticks
+            L2 Bound: 0.4% of Clockticks
+            L3 Bound: 6.9% of Clockticks
+             | This metric shows how often CPU was stalled on L3 cache, or
+             | contended with a sibling Core. Avoiding cache misses (L2
+             | misses/L3 hits) improves the latency and increases performance.
+             |
+            DRAM Bound: 26.0% of Clockticks
+             | This metric shows how often CPU was stalled on the main memory
+             | (DRAM). Caching typically improves the latency and increases
+             | performance.
+             |
+            Store Bound: 0.2% of Clockticks
+    Efficient-core (E-core)
+        Memory Bound: 0.0% of Clockticks
+            L1 Bound: 0.0% of Clockticks
+            L2 Bound: 0.0% of Clockticks
+            L3 Bound: 0.0% of Clockticks
+    Uncore
+        DRAM Bandwidth Bound: 0.0% of Elapsed Time
+    Loads: 27,562,426,848
+    Stores: 2,212,166,363
+    LLC Miss Count: 642,669,808
+    Total Thread Count: 5
+    Paused Time: 0s
+
+Bandwidth Utilization
+Bandwidth Domain  Platform Maximum  Observed Maximum  Average  % of Elapsed Time with High BW Utilization(%)
+----------------  ----------------  ----------------  -------  ---------------------------------------------
+DRAM, GB/sec      47                          29.000   15.361                                           0.0%
+Collection and Platform Info
+    Application Command Line: cmd.exe "/c" "start" "/b" "/wait" "/affinity" "4" "<repo>\implementacija\build\vtune\prs_ann.exe" "ivf-bench" "data/sift" "256" "32" "1000" "12" "u8avx2b" "0" 
+    Operating System: Microsoft Windows 11
+    Computer Name: DESKTOP-3C81MFD
+    Result Size: 105.3 MB 
+    Collection start time: 21:33:47 06/12/2026 UTC
+    Collection stop time: 21:34:04 06/12/2026 UTC
+    Collector Type: Event-based sampling driver
+    CPU
+        Name: Intel(R) microarchitecture code named Alderlake-P
+        Frequency: 3.110 GHz
+        Logical CPU Count: 16
+        Max DRAM Single-Package Bandwidth: 47.000 GB/s
+        Cache Allocation Technology
+            Level 2 capability: not detected
+            Level 3 capability: not detected
+
+If you want to skip descriptions of detected performance issues in the report,
+enter: vtune -report summary -report-knob show-issues=false -r <my_result_dir>.
+Alternatively, you may view the report in the csv format: vtune -report
+<report_name> -format=csv.
+vtune: Executing actions 75 % Generating a report                              
+vtune: Executing actions 100 % Generating a report                             
+vtune: Executing actions 100 % done                                            

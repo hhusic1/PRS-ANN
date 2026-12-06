@@ -25,6 +25,7 @@
 #include "eval.hpp"
 #include "ivf_index.hpp"
 #include "ivf_io.hpp"
+#include "ivf_u8.hpp"
 #include "kmeans.hpp"
 
 #include <algorithm>
@@ -35,6 +36,7 @@
 #include <cstdlib>
 #include <exception>
 #include <filesystem>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -304,18 +306,25 @@ namespace
     int run_ivf_bench(const fs::path& dir, std::size_t nlist, std::size_t nprobe, std::size_t max_queries,
                       int repeats, const std::string& dist_name, bool check)
     {
+        // Float varijanta (distance.hpp) ili uint8 varijanta (ivf_u8.hpp: isti
+        // indeks, vektori pretvoreni u uint8, 4× manje bajtova po vektoru).
         const ann::DistanceVariant* variant = ann::find_distance(dist_name);
-        if (variant == nullptr)
+        const ann::U8DistanceVariant* u8_variant = variant == nullptr ? ann::find_u8_distance(dist_name) : nullptr;
+        if (variant == nullptr && u8_variant == nullptr)
         {
             std::fprintf(stderr, "Nepoznata udaljenost '%s'. Moguce:", dist_name.c_str());
             for (const ann::DistanceVariant& v : ann::distance_variants())
                 std::fprintf(stderr, " %s", v.name);
+            for (const ann::U8DistanceVariant& v : ann::u8_distance_variants())
+                std::fprintf(stderr, " %s", v.name);
             std::fputc('\n', stderr);
             return 2;
         }
-        if (variant->needs_avx2_fma && !ann::cpu_has_avx2_fma())
+        const char* variant_name = variant != nullptr ? variant->name : u8_variant->name;
+        const bool needs_avx2 = variant != nullptr ? variant->needs_avx2_fma : u8_variant->needs_avx2;
+        if (needs_avx2 && !ann::cpu_has_avx2_fma())
         {
-            std::fprintf(stderr, "Udaljenost '%s' trazi procesor sa AVX2 i FMA, a ovaj ih nema.\n", variant->name);
+            std::fprintf(stderr, "Udaljenost '%s' trazi procesor sa AVX2 i FMA, a ovaj ih nema.\n", variant_name);
             return 2;
         }
         if (repeats < 1)
@@ -362,19 +371,28 @@ namespace
         // Skalarna referenca (za ostale varijante), u svom bloku da se njen
         // indeks oslobodi prije mjerenja.
         ann::SearchResult reference;
-        const bool is_reference = variant->fn == ann::l2_scalar;
+        const bool is_reference = variant != nullptr && variant->fn == ann::l2_scalar;
         const bool compare = check && !is_reference;
         if (compare)
             reference = load_index(ann::l2_scalar).search(queries, k, nprobe);
 
-        const ann::IvfFlatSeq index = load_index(variant->fn);
+        const ann::IvfFlatSeq index = load_index(variant != nullptr ? variant->fn : ann::l2_scalar);
+        // uint8 kopija listi (baca izuzetak ako vektori nisu cijeli brojevi 0..255).
+        std::optional<ann::IvfFlatU8> index_u8;
+        if (u8_variant != nullptr)
+            index_u8.emplace(ann::make_ivf_u8(index.lists(), *u8_variant));
         ann::SearchResult result;
         std::size_t scanned = 0;
         perf::Config config;
         config.warmups = 1;
         config.repeats = repeats;
         const perf::Sample sample = perf::measure(
-            config, [&] { result = index.search(queries, k, nprobe, &scanned); },
+            config,
+            [&]
+            {
+                result = index_u8 ? index_u8->search(queries, k, nprobe, &scanned)
+                                  : index.search(queries, k, nprobe, &scanned);
+            },
             [&] { return perf::checksum(result.distances.data(), result.distances.size()); });
 
         std::size_t identical = queries.n;
@@ -400,11 +418,13 @@ namespace
         const double distances = static_cast<double>(scanned) + nq * static_cast<double>(index.lists().nlist());
         const double ns_per_dist = median * 1e9 / distances;
         // Propusnost skeniranja: samo vektori iz listi (centroidi su mali i ostaju u kešu).
-        const double gbps = static_cast<double>(scanned) * static_cast<double>(base.d) * sizeof(float) / median / 1e9;
+        // Bajtova po vrijednosti: 4 (float) ili 1 (uint8).
+        const double bytes_per_value = u8_variant != nullptr ? 1.0 : static_cast<double>(sizeof(float));
+        const double gbps = static_cast<double>(scanned) * static_cast<double>(base.d) * bytes_per_value / median / 1e9;
         const double recall = ann::recall_at_k(result, gt, k);
 
         std::printf("Pretraga:  nlist = %zu, nprobe = %zu, k = %zu, udaljenost = %s, %d ponavljanja\n\n", nlist,
-                    nprobe, k, variant->name, repeats);
+                    nprobe, k, variant_name, repeats);
         std::printf("  medijan / minimum:        %.4f s / %.4f s\n", median, sample.min_s);
         std::printf("  QPS:                      %.1f\n", nq / median);
         std::printf("  skenirano po upitu:       %.0f vektora (%.2f %% baze)\n", per_query,
@@ -418,7 +438,7 @@ namespace
             std::printf("  identicno skalarnoj:      nije provjereno (provjera = 0)\n");
         else
             std::printf("  identicno skalarnoj:      %zu / %zu upita\n", identical, queries.n);
-        std::printf("\nCSV: %s,%s,%zu,%zu,%zu,%d,%.6f,%.6f,%.1f,%.0f,%.3f,%.3f,%.4f,%zu\n", variant->name, name.c_str(),
+        std::printf("\nCSV: %s,%s,%zu,%zu,%zu,%d,%.6f,%.6f,%.1f,%.0f,%.3f,%.3f,%.4f,%zu\n", variant_name, name.c_str(),
                     nlist, nprobe, queries.n, repeats, median, sample.min_s, nq / median, per_query, ns_per_dist, gbps,
                     recall, identical);
         return identical == queries.n ? 0 : 1;

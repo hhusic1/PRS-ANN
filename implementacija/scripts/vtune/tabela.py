@@ -20,6 +20,18 @@ REZULTATI = Path(__file__).resolve().parents[3] / "docs" / "vtune" / "rezultati"
 FUNKCIJA = {
     "scalar": "ann::l2_scalar",
     "scalar4": "ann::l2_scalar4",
+    "scalar8": "ann::l2_scalar8",
+    "scalar16": "ann::l2_scalar16",
+    "avx2x8": "ann::l2_avx2_fma8",
+    # avx2x16: kompajler ne ubaci predložak u l2_avx2_fma16, pa VTune vrijeme pokazuje
+    # pod imenom predloška (bez imenskog prostora).
+    "avx2x16": "l2_avx2_fma_k<16>",
+    # uint8 vektori (ivf_u8.hpp): 1 bajt po vrijednosti umjesto 4
+    "u8": "ann::l2_u8_scalar",
+    "u8avx2": "ann::l2_u8_avx2",
+    # blok-jezgro (sekcija 8b); kod bq su upiti grupisani po listi
+    "u8avx2b": "ann::l2_u8_batch_avx2",
+    "u8avx2bq": "ann::l2_u8_batch_avx2",
     "auto": "ann::l2_auto",
     "omp": "ann::l2_omp",
     "avx2": "ann::l2_avx2_fma1",
@@ -27,6 +39,22 @@ FUNKCIJA = {
 }
 PODRAZUMIJEVANE = ["scalar", "scalar4", "avx2", "avx2x4"]
 ELEMENATA = 4 * 1000 * (130769 + 256) * 128
+
+
+def elemenata(varijanta):
+    """Broj obrađenih elemenata za VTune snimanje varijante.
+
+    Broj ponavljanja se čita iz ispisa programa u logu (red "... N ponavljanja"),
+    jer se brze varijante snimaju sa više ponavljanja (collect.ps1 -Repeats), da
+    pretraga, a ne učitavanje indeksa, čini veći dio snimanja.
+    Prolaza je N + 1 (jedno zagrijavanje)."""
+    log = REZULTATI / varijanta / "uarch-exploration-log.txt"
+    if log.exists():
+        for linija in log.read_text(encoding="utf-8-sig", errors="replace").splitlines():
+            if linija.startswith("Pretraga:") and "ponavljanja" in linija:
+                ponavljanja = int(linija.rsplit(",", 1)[1].split()[0])
+                return (ponavljanja + 1) * 1000 * (130769 + 256) * 128
+    return ELEMENATA
 
 
 def citaj_funkcije(varijanta, analiza):
@@ -84,7 +112,8 @@ def tabela_vremena(fajl, varijante):
         return
     print(f"### Vrijeme pretrage ({fajl})\n")
     # sve varijante iz fajla, ustaljenim redom (i one bez VTune snimanja, npr. auto i omp)
-    poredak = ["scalar", "scalar4", "auto", "omp", "avx2", "avx2x4"]
+    poredak = ["scalar", "scalar4", "scalar8", "scalar16", "auto", "omp", "avx2", "avx2x4", "avx2x8", "avx2x16",
+               "u8", "u8avx2", "u8avx2b", "u8avx2bq"]
     sve = [v for v in poredak if v in redovi] + [v for v in redovi if v not in poredak]
     osnova = float(redovi["scalar"][6]) if "scalar" in redovi else None
     tabela(["Varijanta", "medijan (s)", "QPS", "ns po udaljenosti", "GB/s", "Recall@10", "ubrzanje"],
@@ -99,6 +128,15 @@ def main(varijante):
     # kontrolno mjerenje u rezimu Best performance (ostalo je mjereno uz Energy Saver)
     tabela_vremena("vremena-sift1m-best-performance.txt", varijante)
     tabela_vremena("vremena-sift10k-u-kesu-best-performance.txt", varijante)
+    # eksperiment razmotavanja (8 i 16 akumulatora), Best performance
+    tabela_vremena("vremena-sift1m-razmotavanje.txt", varijante)
+    tabela_vremena("vremena-sift10k-u-kesu-razmotavanje.txt", varijante)
+    # poboljšanje za memorijski označene metrike: uint8 vektori (Best performance)
+    tabela_vremena("vremena-sift1m-u8.txt", varijante)
+    tabela_vremena("vremena-sift10k-u-kesu-u8.txt", varijante)
+    # sekcija 8b: blok-jezgro i upiti grupisani po listi (Best performance)
+    tabela_vremena("vremena-sift1m-u8blok.txt", varijante)
+    tabela_vremena("vremena-sift10k-u-kesu-u8blok.txt", varijante)
 
     print("### Udio CPU vremena (hotspots)\n")
     redovi = []
@@ -135,7 +173,7 @@ def main(varijante):
     print("### Takti i instrukcije po elementu\n")
     redovi = []
     for ime, kljuc in (("taktova po elementu", "Clockticks"), ("instrukcija po elementu", "Instructions Retired")):
-        redovi.append([ime] + [broj(float(uarch[v][kljuc]) / ELEMENATA, 2) for v in varijante])
+        redovi.append([ime] + [broj(float(uarch[v][kljuc]) / elemenata(v), 2) for v in varijante])
     tabela(["Metrika"] + varijante, redovi)
 
     print("### Memorija (memory-access)\n")

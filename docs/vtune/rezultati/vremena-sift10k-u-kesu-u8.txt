@@ -1,0 +1,10 @@
+﻿  identicno skalarnoj:      (ovo je skalarna referenca)
+CSV: scalar,siftsmall,64,32,100,50,0.030139,0.028778,3318.0,5091,58.471,8.648,1.0000,100
+  identicno skalarnoj:      100 / 100 upita
+CSV: avx2x4,siftsmall,64,32,100,50,0.004527,0.004143,22089.4,5091,8.783,57.573,1.0000,100
+  identicno skalarnoj:      100 / 100 upita
+CSV: avx2x8,siftsmall,64,32,100,50,0.004720,0.004447,21187.3,5091,9.157,55.222,1.0000,100
+  identicno skalarnoj:      100 / 100 upita
+CSV: u8,siftsmall,64,32,100,50,0.026190,0.024634,3818.2,5091,50.810,2.488,1.0000,100
+  identicno skalarnoj:      100 / 100 upita
+CSV: u8avx2,siftsmall,64,32,100,50,0.004059,0.003954,24638.1,5091,7.874,16.054,1.0000,100

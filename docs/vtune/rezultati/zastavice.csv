@@ -1,0 +1,102 @@
+varijanta,analiza,jezgro,metrika,vrijednost,grupa
+scalar,hotspots,ukupno,Effective Physical Core Utilization,6.5% (0.785 out of 12),iskoristenost
+scalar,hotspots,ukupno,Effective Logical Core Utilization,5.0% (0.806 out of 16),iskoristenost
+scalar,uarch-exploration,P-core,Front-End Bound,15.5% of Pipeline Slots,front-end
+scalar,uarch-exploration,ukupno,Effective Physical Core Utilization,6.6% (0.795 out of 12),iskoristenost
+scalar,uarch-exploration,ukupno,Effective Logical Core Utilization,5.2% (0.831 out of 16),iskoristenost
+avx2x4,hotspots,ukupno,Microarchitecture Usage,25.7% of Pipeline Slots,ostalo
+avx2x4,hotspots,ukupno,Effective Physical Core Utilization,6.3% (0.758 out of 12),iskoristenost
+avx2x4,hotspots,ukupno,Effective Logical Core Utilization,5.0% (0.803 out of 16),iskoristenost
+avx2x4,uarch-exploration,P-core,Back-End Bound,65.2% of Pipeline Slots,back-end
+avx2x4,uarch-exploration,P-core,Memory Bound,39.3% of Pipeline Slots,memorija
+avx2x4,uarch-exploration,P-core,L3 Bound,6.3% of Clockticks,memorija
+avx2x4,uarch-exploration,P-core,SQ Full,4.8% of Clockticks,memorija
+avx2x4,uarch-exploration,P-core,DRAM Bound,40.8% of Clockticks,memorija
+avx2x4,uarch-exploration,P-core,Memory Bandwidth,90.9% of Clockticks,memorija
+avx2x4,uarch-exploration,P-core,Core Bound,25.9% of Pipeline Slots,jezgro
+avx2x4,uarch-exploration,P-core,Port Utilization,23.9% of Clockticks,jezgro
+avx2x4,uarch-exploration,P-core,Cycles of 2 Ports Utilized,11.4% of Clockticks,jezgro
+avx2x4,uarch-exploration,E-core,Front-End Bound,51.4% of Pipeline Slots,front-end
+avx2x4,uarch-exploration,E-core,IFetch Bandwidth,51.4% of Pipeline Slots,front-end
+avx2x4,uarch-exploration,E-core,Decode,17.1% of Pipeline Slots,front-end
+avx2x4,uarch-exploration,E-core,Front-End Other,17.1% of Pipeline Slots,front-end
+avx2x4,uarch-exploration,E-core,Back-End Bound,51.4% of Pipeline Slots,back-end
+avx2x4,uarch-exploration,E-core,Memory Subsystem Bound,34.3% of Clockticks,memorija
+avx2x4,uarch-exploration,E-core,L2 Miss,17.1% of Clockticks,memorija
+avx2x4,uarch-exploration,E-core,Memory Bound,17.1% of Clockticks,memorija
+avx2x4,uarch-exploration,E-core,Core Bound,17.1% of Pipeline Slots,jezgro
+avx2x4,uarch-exploration,ukupno,Effective Physical Core Utilization,6.1% (0.733 out of 12),iskoristenost
+avx2x4,uarch-exploration,ukupno,Effective Logical Core Utilization,5.0% (0.800 out of 16),iskoristenost
+avx2x4,memory-access,P-core,Memory Bound,40.5% of Pipeline Slots,memorija
+avx2x4,memory-access,P-core,L3 Bound,6.0% of Clockticks,memorija
+avx2x4,memory-access,P-core,DRAM Bound,39.3% of Clockticks,memorija
+avx2x8,hotspots,ukupno,Microarchitecture Usage,24.9% of Pipeline Slots,ostalo
+avx2x8,hotspots,ukupno,Effective Physical Core Utilization,7.0% (0.842 out of 12),iskoristenost
+avx2x8,hotspots,ukupno,Effective Logical Core Utilization,5.4% (0.860 out of 16),iskoristenost
+avx2x8,uarch-exploration,P-core,Back-End Bound,68.9% of Pipeline Slots,back-end
+avx2x8,uarch-exploration,P-core,Memory Bound,39.6% of Pipeline Slots,memorija
+avx2x8,uarch-exploration,P-core,L3 Bound,8.7% of Clockticks,memorija
+avx2x8,uarch-exploration,P-core,L3 Latency,18.9% of Clockticks,memorija
+avx2x8,uarch-exploration,P-core,SQ Full,2.8% of Clockticks,memorija
+avx2x8,uarch-exploration,P-core,DRAM Bound,30.9% of Clockticks,memorija
+avx2x8,uarch-exploration,P-core,Memory Bandwidth,92.7% of Clockticks,memorija
+avx2x8,uarch-exploration,P-core,Memory Latency,2.2% of Clockticks,memorija
+avx2x8,uarch-exploration,P-core,Core Bound,29.3% of Pipeline Slots,jezgro
+avx2x8,uarch-exploration,P-core,Port Utilization,19.6% of Clockticks,jezgro
+avx2x8,uarch-exploration,P-core,Cycles of 2 Ports Utilized,9.0% of Clockticks,jezgro
+avx2x8,uarch-exploration,E-core,Back-End Bound,39.2% of Pipeline Slots,back-end
+avx2x8,uarch-exploration,E-core,Core Bound,27.0% of Pipeline Slots,jezgro
+avx2x8,uarch-exploration,E-core,Serializing Operations,18.6% of Pipeline Slots,jezgro
+avx2x8,uarch-exploration,ukupno,Effective Physical Core Utilization,6.2% (0.742 out of 12),iskoristenost
+avx2x8,uarch-exploration,ukupno,Effective Logical Core Utilization,5.1% (0.822 out of 16),iskoristenost
+avx2x8,memory-access,P-core,Memory Bound,38.5% of Pipeline Slots,memorija
+avx2x8,memory-access,P-core,L3 Bound,8.5% of Clockticks,memorija
+avx2x8,memory-access,P-core,DRAM Bound,32.2% of Clockticks,memorija
+u8avx2,hotspots,ukupno,Effective Physical Core Utilization,6.5% (0.775 out of 12),iskoristenost
+u8avx2,hotspots,ukupno,Effective Logical Core Utilization,5.0% (0.801 out of 16),iskoristenost
+u8avx2,uarch-exploration,P-core,Back-End Bound,34.9% of Pipeline Slots,back-end
+u8avx2,uarch-exploration,P-core,Core Bound,15.3% of Pipeline Slots,jezgro
+u8avx2,uarch-exploration,P-core,Port Utilization,20.5% of Clockticks,jezgro
+u8avx2,uarch-exploration,P-core,Cycles of 3+ Ports Utilized,55.8% of Clockticks,zauzetost
+u8avx2,uarch-exploration,E-core,Front-End Bound,21.6% of Pipeline Slots,front-end
+u8avx2,uarch-exploration,E-core,IFetch Bandwidth,12.4% of Pipeline Slots,front-end
+u8avx2,uarch-exploration,E-core,Decode,5.2% of Pipeline Slots,front-end
+u8avx2,uarch-exploration,E-core,Back-End Bound,35.8% of Pipeline Slots,back-end
+u8avx2,uarch-exploration,E-core,Core Bound,26.1% of Pipeline Slots,jezgro
+u8avx2,uarch-exploration,E-core,Serializing Operations,17.9% of Pipeline Slots,jezgro
+u8avx2,uarch-exploration,ukupno,Effective Physical Core Utilization,7.0% (0.841 out of 12),iskoristenost
+u8avx2,uarch-exploration,ukupno,Effective Logical Core Utilization,5.3% (0.853 out of 16),iskoristenost
+u8avx2,memory-access,P-core,Memory Bound,22.0% of Pipeline Slots,memorija
+u8avx2,memory-access,P-core,DRAM Bound,16.2% of Clockticks,memorija
+u8avx2b,hotspots,ukupno,Microarchitecture Usage,32.8% of Pipeline Slots,ostalo
+u8avx2b,hotspots,ukupno,Effective Physical Core Utilization,6.9% (0.831 out of 12),iskoristenost
+u8avx2b,hotspots,ukupno,Effective Logical Core Utilization,5.3% (0.850 out of 16),iskoristenost
+u8avx2b,uarch-exploration,P-core,Back-End Bound,63.6% of Pipeline Slots,back-end
+u8avx2b,uarch-exploration,P-core,Memory Bound,37.0% of Pipeline Slots,memorija
+u8avx2b,uarch-exploration,P-core,L3 Bound,8.5% of Clockticks,memorija
+u8avx2b,uarch-exploration,P-core,SQ Full,0.2% of Clockticks,memorija
+u8avx2b,uarch-exploration,P-core,DRAM Bound,29.9% of Clockticks,memorija
+u8avx2b,uarch-exploration,P-core,Memory Bandwidth,82.7% of Clockticks,memorija
+u8avx2b,uarch-exploration,P-core,Core Bound,26.6% of Pipeline Slots,jezgro
+u8avx2b,uarch-exploration,P-core,Port Utilization,23.0% of Clockticks,jezgro
+u8avx2b,uarch-exploration,ukupno,Effective Physical Core Utilization,7.5% (0.902 out of 12),iskoristenost
+u8avx2b,uarch-exploration,ukupno,Effective Logical Core Utilization,5.7% (0.919 out of 16),iskoristenost
+u8avx2b,memory-access,P-core,Memory Bound,32.4% of Pipeline Slots,memorija
+u8avx2b,memory-access,P-core,L3 Bound,6.9% of Clockticks,memorija
+u8avx2b,memory-access,P-core,DRAM Bound,26.0% of Clockticks,memorija
+u8avx2bq,hotspots,ukupno,Effective Physical Core Utilization,7.2% (0.860 out of 12),iskoristenost
+u8avx2bq,hotspots,ukupno,Effective Logical Core Utilization,5.5% (0.878 out of 16),iskoristenost
+u8avx2bq,uarch-exploration,P-core,Retiring,67.8% of Pipeline Slots,zauzetost
+u8avx2bq,uarch-exploration,P-core,Heavy Operations,10.1% of Pipeline Slots,zauzetost
+u8avx2bq,uarch-exploration,P-core,Few Uops Instructions,10.1% of Pipeline Slots,zauzetost
+u8avx2bq,uarch-exploration,P-core,Back-End Bound,28.1% of Pipeline Slots,back-end
+u8avx2bq,uarch-exploration,P-core,Core Bound,19.4% of Pipeline Slots,jezgro
+u8avx2bq,uarch-exploration,P-core,Port Utilization,25.4% of Clockticks,jezgro
+u8avx2bq,uarch-exploration,P-core,Cycles of 2 Ports Utilized,10.2% of Clockticks,jezgro
+u8avx2bq,uarch-exploration,P-core,Cycles of 3+ Ports Utilized,74.4% of Clockticks,zauzetost
+u8avx2bq,uarch-exploration,P-core,ALU Operation Utilization,55.2% of Clockticks,zauzetost
+u8avx2bq,uarch-exploration,P-core,Port 0,72.3% of Clockticks,zauzetost
+u8avx2bq,uarch-exploration,P-core,Port 1,67.1% of Clockticks,zauzetost
+u8avx2bq,uarch-exploration,P-core,Port 6,39.1% of Clockticks,zauzetost
+u8avx2bq,uarch-exploration,ukupno,Effective Physical Core Utilization,7.1% (0.854 out of 12),iskoristenost
+u8avx2bq,uarch-exploration,ukupno,Effective Logical Core Utilization,5.7% (0.918 out of 16),iskoristenost

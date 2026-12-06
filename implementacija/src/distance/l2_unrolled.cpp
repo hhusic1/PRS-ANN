@@ -37,4 +37,43 @@ namespace ann
         }
         return sum;
     }
+
+    namespace
+    {
+        // Eksperiment razmotavanja: K nezavisnih akumulatora, K elemenata po
+        // koraku. Petlja po k ima konstantan broj prolaza, pa je kompajler
+        // potpuno razmota, a niz s[] drži u registrima (x86-64 ima 16 xmm
+        // registara; kod K = 16 ih ponestaje, pa dio ide na stek).
+        template <std::size_t K>
+        float l2_scalar_k(const float* PERF_RESTRICT a, const float* PERF_RESTRICT b, std::size_t d)
+        {
+            float s[K] = {};
+            std::size_t i = 0;
+            PERF_NO_VECTORIZE
+            for (; i + K <= d; i += K)
+            {
+#pragma GCC unroll 16
+                for (std::size_t k = 0; k < K; ++k)
+                {
+                    const float diff = a[i + k] - b[i + k];
+                    s[k] += diff * diff;
+                }
+            }
+            // Zbir akumulatora u parovima (stablo), pa ostatak petlje.
+            for (std::size_t w = K / 2; w > 0; w /= 2)
+                for (std::size_t k = 0; k < w; ++k)
+                    s[k] += s[k + w];
+            float sum = s[0];
+            PERF_NO_VECTORIZE
+            for (; i < d; ++i)
+            {
+                const float diff = a[i] - b[i];
+                sum += diff * diff;
+            }
+            return sum;
+        }
+    }
+
+    float l2_scalar8(const float* a, const float* b, std::size_t d) { return l2_scalar_k<8>(a, b, d); }
+    float l2_scalar16(const float* a, const float* b, std::size_t d) { return l2_scalar_k<16>(a, b, d); }
 }
