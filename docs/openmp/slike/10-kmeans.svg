@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="450" viewBox="0 0 780 450" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="780" height="450" rx="8" fill="#fcfcfb"/>
-<text x="24.0" y="34.0" font-size="17" fill="#0b0b0b" text-anchor="start" font-weight="600">Izgradnja indeksa: ubrzanje k-meansa i punjenja listi (1 nit: k-means 41,60 s)</text>
-<text x="24.0" y="56.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">scalar udaljenost, static, sume poravnate na 64 B; centroidi i liste bit-identični sekvencijalnim; avx2x4: 5,37 s → 1,01 s</text>
+<text x="24.0" y="34.0" font-size="17" fill="#0b0b0b" text-anchor="start" font-weight="600">Izgradnja indeksa: ubrzanje k-meansa i punjenja listi (1 nit: k-means 41,74 s)</text>
+<text x="24.0" y="56.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">scalar udaljenost, static, sume poravnate na 64 B; centroidi i liste bit-identični sekvencijalnim; avx2x4: 5,95 s → 1,02 s</text>
 <rect x="24" y="74" width="12" height="12" rx="3" fill="#2a78d6"/>
 <text x="42.0" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">k-means (train)</text>
 <rect x="157.5" y="74" width="12" height="12" rx="3" fill="#eb6834"/>
@@ -41,43 +41,43 @@
 <text x="587.1" y="416.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
 <text transform="translate(18,258.0) rotate(-90)" font-size="12" fill="#52514e" text-anchor="middle">ubrzanje (×)</text>
 <text x="334.0" y="436.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">broj niti</text>
-<polyline points="80.9,363.0 114.6,328.4 148.4,294.4 182.1,266.5 215.9,291.6 249.6,275.7 283.4,258.4 317.1,248.8 350.9,236.5 384.6,223.2 418.4,208.4 452.1,193.4 485.9,182.2 519.6,174.8 553.4,171.0 587.1,167.6" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="80.9" cy="363.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 1 niti: 41,603 s</title></circle>
-<circle cx="114.6" cy="328.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 2 niti: 20,922 s</title></circle>
-<circle cx="148.4" cy="294.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 3 niti: 14,055 s</title></circle>
-<circle cx="182.1" cy="266.5" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 4 niti: 11,075 s</title></circle>
-<circle cx="215.9" cy="291.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 5 niti: 13,684 s</title></circle>
-<circle cx="249.6" cy="275.7" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 6 niti: 11,910 s</title></circle>
-<circle cx="283.4" cy="258.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 7 niti: 10,434 s</title></circle>
-<circle cx="317.1" cy="248.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 8 niti: 9,759 s</title></circle>
-<circle cx="350.9" cy="236.5" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 9 niti: 9,014 s</title></circle>
-<circle cx="384.6" cy="223.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 10 niti: 8,329 s</title></circle>
-<circle cx="418.4" cy="208.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 11 niti: 7,679 s</title></circle>
-<circle cx="452.1" cy="193.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 12 niti: 7,118 s</title></circle>
-<circle cx="485.9" cy="182.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 13 niti: 6,747 s</title></circle>
-<circle cx="519.6" cy="174.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 14 niti: 6,523 s</title></circle>
-<circle cx="553.4" cy="171.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 15 niti: 6,414 s</title></circle>
-<circle cx="587.1" cy="167.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 16 niti: 6,319 s</title></circle>
-<polyline points="80.9,363.0 114.6,327.4 148.4,292.5 182.1,260.6 215.9,282.0 249.6,268.5 283.4,245.7 317.1,232.7 350.9,223.8 384.6,214.0 418.4,197.7 452.1,188.5 485.9,189.6 519.6,180.5 553.4,175.7 587.1,162.4" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="80.9" cy="363.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 1 niti: 16,1114 s</title></circle>
-<circle cx="114.6" cy="327.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 2 niti: 7,9832 s</title></circle>
-<circle cx="148.4" cy="292.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 3 niti: 5,3449 s</title></circle>
-<circle cx="182.1" cy="260.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 4 niti: 4,1040 s</title></circle>
-<circle cx="215.9" cy="282.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 5 niti: 4,8600 s</title></circle>
-<circle cx="249.6" cy="268.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 6 niti: 4,3558 s</title></circle>
-<circle cx="283.4" cy="245.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 7 niti: 3,7035 s</title></circle>
-<circle cx="317.1" cy="232.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 8 niti: 3,4119 s</title></circle>
-<circle cx="350.9" cy="223.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 9 niti: 3,2368 s</title></circle>
-<circle cx="384.6" cy="214.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 10 niti: 3,0648 s</title></circle>
-<circle cx="418.4" cy="197.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 11 niti: 2,8155 s</title></circle>
-<circle cx="452.1" cy="188.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 12 niti: 2,6914 s</title></circle>
-<circle cx="485.9" cy="189.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 13 niti: 2,7063 s</title></circle>
-<circle cx="519.6" cy="180.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 14 niti: 2,5927 s</title></circle>
-<circle cx="553.4" cy="175.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 15 niti: 2,5372 s</title></circle>
-<circle cx="587.1" cy="162.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 16 niti: 2,3934 s</title></circle>
+<polyline points="80.9,363.0 114.6,328.9 148.4,295.2 182.1,265.1 215.9,292.6 249.6,272.8 283.4,260.4 317.1,246.5 350.9,234.8 384.6,221.9 418.4,206.5 452.1,192.9 485.9,184.0 519.6,176.8 553.4,175.0 587.1,168.9" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="80.9" cy="363.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 1 niti: 41,741 s</title></circle>
+<circle cx="114.6" cy="328.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 2 niti: 21,134 s</title></circle>
+<circle cx="148.4" cy="295.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 3 niti: 14,205 s</title></circle>
+<circle cx="182.1" cy="265.1" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 4 niti: 10,992 s</title></circle>
+<circle cx="215.9" cy="292.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 5 niti: 13,855 s</title></circle>
+<circle cx="249.6" cy="272.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 6 niti: 11,670 s</title></circle>
+<circle cx="283.4" cy="260.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 7 niti: 10,618 s</title></circle>
+<circle cx="317.1" cy="246.5" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 8 niti: 9,645 s</title></circle>
+<circle cx="350.9" cy="234.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 9 niti: 8,953 s</title></circle>
+<circle cx="384.6" cy="221.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 10 niti: 8,297 s</title></circle>
+<circle cx="418.4" cy="206.5" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 11 niti: 7,629 s</title></circle>
+<circle cx="452.1" cy="192.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 12 niti: 7,123 s</title></circle>
+<circle cx="485.9" cy="184.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 13 niti: 6,827 s</title></circle>
+<circle cx="519.6" cy="176.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 14 niti: 6,605 s</title></circle>
+<circle cx="553.4" cy="175.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 15 niti: 6,550 s</title></circle>
+<circle cx="587.1" cy="168.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>k-means, 16 niti: 6,378 s</title></circle>
+<polyline points="80.9,363.0 114.6,328.1 148.4,298.3 182.1,262.0 215.9,284.8 249.6,268.0 283.4,245.3 317.1,230.3 350.9,223.2 384.6,214.7 418.4,203.4 452.1,191.1 485.9,182.4 519.6,184.7 553.4,178.3 587.1,172.9" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="80.9" cy="363.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 1 niti: 16,0079 s</title></circle>
+<circle cx="114.6" cy="328.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 2 niti: 8,0144 s</title></circle>
+<circle cx="148.4" cy="298.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 3 niti: 5,6194 s</title></circle>
+<circle cx="182.1" cy="262.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 4 niti: 4,1195 s</title></circle>
+<circle cx="215.9" cy="284.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 5 niti: 4,9513 s</title></circle>
+<circle cx="249.6" cy="268.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 6 niti: 4,3104 s</title></circle>
+<circle cx="283.4" cy="245.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 7 niti: 3,6699 s</title></circle>
+<circle cx="317.1" cy="230.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 8 niti: 3,3403 s</title></circle>
+<circle cx="350.9" cy="223.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 9 niti: 3,2054 s</title></circle>
+<circle cx="384.6" cy="214.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 10 niti: 3,0569 s</title></circle>
+<circle cx="418.4" cy="203.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 11 niti: 2,8791 s</title></circle>
+<circle cx="452.1" cy="191.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 12 niti: 2,7081 s</title></circle>
+<circle cx="485.9" cy="182.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 13 niti: 2,5991 s</title></circle>
+<circle cx="519.6" cy="184.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 14 niti: 2,6273 s</title></circle>
+<circle cx="553.4" cy="178.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 15 niti: 2,5500 s</title></circle>
+<circle cx="587.1" cy="172.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>add, 16 niti: 2,4890 s</title></circle>
 <polyline points="80.9,363.0 317.1,118.0" fill="none" stroke="#52514e" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
-<circle cx="618.0" cy="162.4" r="4" fill="#eb6834"/>
-<text x="627.0" y="166.4" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">punjenje 6,73×</text>
-<circle cx="618.0" cy="177.4" r="4" fill="#2a78d6"/>
-<text x="627.0" y="181.4" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">k-means 6,58×</text>
+<circle cx="618.0" cy="168.9" r="4" fill="#2a78d6"/>
+<text x="627.0" y="172.9" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">k-means 6,55×</text>
+<circle cx="618.0" cy="183.9" r="4" fill="#eb6834"/>
+<text x="627.0" y="187.9" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">punjenje 6,43×</text>
 </svg>

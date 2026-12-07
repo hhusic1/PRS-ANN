@@ -4,6 +4,7 @@
 
 #include "dataset.hpp"
 #include "ivf_index.hpp"
+#include "omp_config.hpp"
 
 #include <cstddef>
 #include <cstdint>
@@ -29,11 +30,15 @@ namespace ann::cli
                       std::size_t max_queries, int repeats, const std::string& variant, const std::string& threads,
                       const std::string& schedule, bool check);
 
-    // build-bench: paralelni k-means (train) i punjenje listi (add) za svaki broj niti.
+    // build-bench: paralelni k-means (train) i punjenje listi (add) za svaki broj niti,
+    // pa Recall@10 napravljenog indeksa (nprobe 32, prvih 1000 upita, sve niti procesa).
     int run_build_bench(const std::filesystem::path& dir, std::size_t nlist, const std::string& threads,
                         const std::string& schedule, const std::string& layout, int repeats, const std::string& dist,
                         bool save);
 
     // mem-bench: propusnost paralelnog čitanja bafera od `mb` megabajta.
     int run_mem_bench(std::size_t mb, const std::string& threads, int repeats);
+
+    // Broj niti i raspoređivanje petlje u mem-bench-u.
+    OmpConfig mem_bench_config(int threads);
 }

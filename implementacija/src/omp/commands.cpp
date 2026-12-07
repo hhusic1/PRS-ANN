@@ -212,6 +212,15 @@ namespace ann::cli
         const std::string name = set_name(dir);
         const FloatMatrix learn = read_fvecs(dir / (name + "_learn.fvecs"));
         const FloatMatrix base = read_fvecs(dir / (name + "_base.fvecs"));
+        // Recall@10 napravljenog indeksa: pokazuje da li drugačiji centroidi (npr.
+        // avx2x4 udaljenost) mijenjaju tačnost pretrage. Isti upiti i nprobe kao
+        // mjerenja pretrage (mjeri.ps1: prvih 1000 upita, nprobe 32), pa je recall
+        // scalar indeksa jednak onom iz omp-bench-a.
+        constexpr std::size_t recall_queries = 1000;
+        constexpr std::size_t recall_k = 10;
+        constexpr std::size_t recall_nprobe = 32;
+        const FloatMatrix queries = read_fvecs(dir / (name + "_query.fvecs"), recall_queries);
+        const IntMatrix gt = read_ivecs(dir / (name + "_groundtruth.ivecs"), recall_queries);
         const fs::path path = ivf_index_path(dir, nlist);
         std::optional<IvfLists> saved;
         if (fs::exists(path))
@@ -252,12 +261,15 @@ namespace ann::cli
                 same = equal ? "da" : "ne";
             }
             const double imbalance = imbalance_factor(built);
+            index->set_omp({ omp_get_num_procs(), Schedule::Dynamic, 0 }); // pretraga: sve niti procesa
+            const double recall = recall_at_k(index->search(queries, recall_k, recall_nprobe), gt, recall_k);
             std::printf("\nniti = %d (%s): k-means %.3f s, add %.3f s, imbalance %.4f, identicno sacuvanom %s, "
-                        "max razlika centroida %g\n",
-                        t, schedule_name(sched), median(kmeans_s), median(add_s), imbalance, same.c_str(), max_diff);
-            std::printf("CSV-BUILD: %s,%zu,%d,%s,%s,%s,%.4f,%.4f,%.6f,%s,%g,%d\n", name.c_str(), nlist, t,
+                        "max razlika centroida %g, Recall@10 (nprobe %zu, %zu upita) %.4f\n",
+                        t, schedule_name(sched), median(kmeans_s), median(add_s), imbalance, same.c_str(), max_diff,
+                        recall_nprobe, queries.n, recall);
+            std::printf("CSV-BUILD: %s,%zu,%d,%s,%s,%s,%.4f,%.4f,%.6f,%s,%g,%d,%.4f\n", name.c_str(), nlist, t,
                         schedule_name(sched), layout_name(lay), dv->name, median(kmeans_s), median(add_s), imbalance,
-                        same.c_str(), max_diff, omp_get_num_procs());
+                        same.c_str(), max_diff, omp_get_num_procs(), recall);
             if (save && !saved)
             {
                 save_ivf_lists(built, path);
@@ -267,6 +279,12 @@ namespace ann::cli
         }
         return 0;
     }
+
+    // dynamic sa komadima od 1 << 15 elemenata (256 KB; bafer od 1 GB = 4096
+    // komada): brža P-jezgra uzmu više komada od E-jezgara. Kod static svaka nit
+    // dobije isti dio, pa najsporija nit određuje vrijeme i dodavanje E-jezgara
+    // može smanjiti izmjerenu propusnost platforme.
+    OmpConfig mem_bench_config(int threads) { return { threads, Schedule::Dynamic, 1 << 15 }; }
 
     int run_mem_bench(std::size_t mb, const std::string& threads, int repeats)
     {
@@ -280,7 +298,7 @@ namespace ann::cli
         std::printf("mem-bench: bafer %zu MB, procesora dostupno = %d\n", mb, omp_get_num_procs());
         for (const int t : thread_list)
         {
-            apply_omp({ t, Schedule::Static, 0 });
+            apply_omp(mem_bench_config(t));
             std::uint64_t sum = 0;
             perf::Config config;
             config.warmups = 1;
@@ -292,7 +310,7 @@ namespace ann::cli
                     std::uint64_t s = 0;
                     // Cjelobrojni zbir: kompajler ga vektorizuje (AVX2), pa je
                     // ograničenje čitanje iz memorije, a ne sabiranje.
-#pragma omp parallel for reduction(+ : s) schedule(static)
+#pragma omp parallel for reduction(+ : s) schedule(runtime)
                     for (std::size_t i = 0; i < n; ++i)
                         s += buffer[i];
                     sum = s;

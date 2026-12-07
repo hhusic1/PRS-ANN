@@ -9,26 +9,26 @@ Dizajn: [`dizajn.md`](dizajn.md). Plan: [`plan-implementacije.md`](plan-implemen
 - **OpenMP je dodan na sve što je urađeno do sada:**
   - pretraga za svih 15 varijanti udaljenosti (10 float i 5 `uint8`), uključujući `u8avx2bq` u dvije strategije (po blokovima upita i po listama);
   - k-means (`train`) i izgradnja listi (`add`).
-- **Rezultati su identični sekvencijalnim.** Pretraga daje iste ID-eve i udaljenosti, red po red, za svaki broj niti, raspoređivanje i strategiju. Paralelni k-means daje bit-identične centroide i liste. To pokazuje 270 provjerenih mjerenja na SIFT1M (po 1000 upita) i 35 testova.
+- **Rezultati su identični sekvencijalnim.** Pretraga daje iste ID-eve i udaljenosti, red po red, za svaki broj niti, raspoređivanje i strategiju. Paralelni k-means daje bit-identične centroide i liste. To pokazuje 270 provjerenih mjerenja na SIFT1M (po 1000 upita) i 37 testova.
 - **Najbrže:**
   - `u8avx2bq-liste` sa 16 niti pretražuje 1000 upita za **0,107 s**;
   - to je **85× brže** od sekvencijalnog `scalar` na jednom P-jezgru (9,05 s) i 5,4× brže od iste varijante na jednoj niti.
 - **Glavna priča, memorija:**
-  - `avx2x4` već sa jednom niti čita 19,3 GB/s, koliko i čisto čitanje memorije (`mem-bench` 19,8 GB/s). Zato sa 16 niti dobija samo **2,50×**.
+  - `avx2x4` već sa jednom niti čita 19,3 GB/s, koliko i čisto čitanje memorije (`mem-bench` 18,4–19,8 GB/s u dva pokretanja). Zato sa 16 niti dobija samo **2,50×**.
   - `scalar` je na jednom jezgru ograničen računanjem (7,4 GB/s) i skalira **6,46×**. Pri 16 niti obje udare u isti zid od ~48 GB/s i traju jednako dugo (1,40 s naspram 1,39 s).
   - `uint8` čita 4× manje bajtova.
-  - Upiti grupisani po listi (`u8avx2bq`) čitaju listu jednom za više upita. Prividni protok im je 116–157 GB/s, 2,6–3,5× više od propusnosti platforme, jer podatke uzimaju iz keša.
+  - Upiti grupisani po listi (`u8avx2bq`) čitaju listu jednom za više upita. Prividni protok im je 116–157 GB/s, 2,6–3,6× više od propusnosti platforme, jer podatke uzimaju iz keša.
 - **Hibridni procesor:**
   - Do 4 niti (jedna po P-jezgru) skaliranje je skoro idealno: `scalar` 3,88×, efikasnost 0,97.
   - E-jezgra dodaju manje (procjena: ~0,5 P-jezgra za skalarni kod, ~0,3 za AVX2 `uint8`).
-  - Uz `static` raspoređivanje prvo E-jezgro čak **usporava** k-means (11,08 s sa 4 niti, 13,68 s sa 5).
+  - Uz `static` raspoređivanje prvo E-jezgro čak **usporava** k-means (10,99 s sa 4 niti, 13,86 s sa 5).
 - **Raspoređivanje:**
   - `dynamic` je najbolje ili skoro najbolje svuda.
   - Kod strategije po listama `static` je 37–41 % sporiji, jer je posao po listi vrlo nejednak.
-- **k-means:** 6,58× sa 16 niti (41,6 s → 6,32 s), punjenje listi 6,73×.
+- **k-means:** 6,55× sa 16 niti (41,7 s → 6,38 s), punjenje listi 6,43×. Sa `avx2x4` udaljenošću k-means traje 1,02 s; centroidi nisu bit-isti, ali je recall@10 isti (0,9976 naspram 0,9975).
 - **Lažno dijeljenje:**
   - Nema mjerljivog efekta, ni u namjerno naivnoj verziji.
-  - Razlog: jedan upis brojača dolazi na ~16,6 µs računanja (256 udaljenosti po tački), pa je cijena dijeljene keš linije ispod 1 %.
+  - Razlog: jedan upis brojača dolazi na ~16,7 µs računanja (256 udaljenosti po tački), pa je cijena dijeljene keš linije ispod 1 %.
 
 ## 1. Postavka
 
@@ -67,7 +67,7 @@ Kod je u `implementacija/src/omp/`. Sekvencijalni kod je netaknut i služi kao r
 | `u8avx2bq-liste` (po listama) | niti dijele liste; za svaki upit heap po niti, a na kraju se heapovi spoje (paralelno po upitima) | `ivf_u8_omp.cpp` |
 | k-means | paralelna dodjela tačaka; lokalne sume u `double` po niti, sabrane u fiksnom redoslijedu niti; 4 rasporeda suma (lažno dijeljenje) | `kmeans_omp.cpp` |
 | Punjenje listi (`add`) | paralelna dodjela i brojanje po niti, sekvencijalan prefix sum, paralelno punjenje na ista mjesta kao sekvencijalno | `ivf_omp.cpp` |
-| Mjerenje | `omp-bench` (pretraga), `build-bench` (k-means i `add`), `mem-bench` (propusnost memorije) | `commands.cpp` |
+| Mjerenje | `omp-bench` (pretraga), `build-bench` (k-means, `add` i recall napravljenog indeksa), `mem-bench` (propusnost memorije) | `commands.cpp` |
 
 ## 3. Metode
 
@@ -76,7 +76,7 @@ Kod je u `implementacija/src/omp/`. Sekvencijalni kod je netaknut i služi kao r
 - **Karp–Flatt:** e(n) = (1/S − 1/n) / (1 − 1/n), eksperimentalno određen serijski dio.
 - **Amdahl:** f se dobija metodom najmanjih kvadrata kroz tačke n = 2–4 (samo P-jezgra, jezgra iste snage). Granica ubrzanja je tada 1/f.
 - **GB/s pretrage:** skenirani bajtovi (vektori po upitu × 128 × 4 B za float, × 1 B za `uint8`) podijeljeni vremenom. To je **logički** protok, ne stvarni promet sa RAM-om: ako se dio podataka čita iz keša, broj može biti veći od propusnosti memorije.
-- **Propusnost platforme (`mem-bench`):** cjelobrojni zbir bafera od 1024 MB (vektorizovan, `static`), dakle čisto čitanje.
+- **Propusnost platforme (`mem-bench`):** cjelobrojni zbir bafera od 1024 MB (vektorizovan), dakle čisto čitanje. Raspoređivanje je `dynamic` sa komadima od 256 KB: brža P-jezgra uzmu više komada. Sa `static` bi svaka nit dobila isti dio, pa bi najsporija (E) nit određivala vrijeme; prva verzija je zato pokazivala pad pri dodavanju E-jezgara (37,1 GB/s sa 8 niti, 40,7 sa 4).
 - **Imbalance faktor:** nlist · Σ|Lᵢ|² / N², kao u FAISS-u (1 = sve liste jednake).
 - **Serija mjerenja:** `implementacija/scripts/openmp/mjeri.ps1 -Serija sve`, 1 h 34 min, računar miran. Pozadina u zaglavljima fajlova je ispod 0,3 CPU sekunde u 2 s.
 
@@ -96,10 +96,10 @@ Kod je u `implementacija/src/omp/`. Sekvencijalni kod je netaknut i služi kao r
 
   Slabo skaliranje ima drugačiji broj upita, pa se ne provjerava.
 - **Zašto može biti identično:** upiti su nezavisni, a top-k ima strogi poredak (udaljenost, pa manji ID). Zato redoslijed obilaska listi ne mijenja rezultat, a ni spajanje heapova po nitima u strategiji po listama.
-- **k-means i liste:** sa `scalar` udaljenošću centroidi, ID-evi i vektori u listama su **bit-identični** sačuvanom (sekvencijalnom) indeksu. To vrijedi za svih 16 brojeva niti, oba raspoređivanja i sva 4 rasporeda suma: 32 od 32 mjerenja. Moguće je zato što su SIFT vrijednosti cijeli brojevi 0–255, pa su sume u `double` tačne bez obzira na redoslijed sabiranja.
-- **k-means sa `avx2x4`:** nije identičan, kako je dizajn i predvidio, jer AVX2 sabira drugim redoslijedom pa se udaljenosti razlikuju u zadnjim bitima. Najveća razlika centroida je 3,594 (na skali 0–255). Imbalance je skoro isti: 1,0950 naspram 1,0945.
+- **k-means i liste:** sa `scalar` udaljenošću centroidi, ID-evi i vektori u listama su **bit-identični** sačuvanom (sekvencijalnom) indeksu. To vrijedi za sva 32 mjerenja: 16 brojeva niti (`static`, `padded`) i 16 kombinacija rasporeda suma (4), raspoređivanja (2) i broja niti (8 i 16). Moguće je zato što su SIFT vrijednosti cijeli brojevi 0–255, pa su sume u `double` tačne bez obzira na redoslijed sabiranja.
+- **k-means sa `avx2x4`:** nije identičan, kako je dizajn i predvidio. AVX2 sabira drugim redoslijedom, pa se udaljenosti razlikuju u zadnjim bitima. Kad je tačka skoro jednako daleko od dva centroida, to promijeni njenu dodjelu, a Lloydove iteracije onda odu malo drugim putem. Zato razlika centroida nije u zadnjim bitima nego do 3,594 (na skali 0–255). Imbalance je skoro isti (1,0950 naspram 1,0945), a recall@10 pri `nprobe` 32 je 0,9976 naspram 0,9975: drugačiji centroidi ne kvare tačnost.
 - **Testovi:**
-  - `ann_omp_tests`: 35 testova, među njima k-means i `add` za niti 1/2/3/8 × `static`/`dynamic` × 4 rasporeda suma, prazni klasteri, sve `uint8` strategije sa praznom listom i 8 niti na 4 liste;
+  - `ann_omp_tests`: 37 testova, među njima k-means i `add` za niti 1/2/3/8 × `static`/`dynamic` × 4 rasporeda suma, k-means kad tim niti bude manji od traženog (OMP_DYNAMIC i manja maska procesa), `OMP_NUM_THREADS` u novom procesu, prazni klasteri, sve `uint8` strategije sa praznom listom i 8 niti na 4 liste;
   - `ann_tests`: 86 sekvencijalnih testova, nepromijenjeni;
   - svi prolaze.
 
@@ -125,9 +125,9 @@ Fiksno 1000 upita, maska po redoslijedu punjenja, `dynamic`.
   - Na P-jezgrima efikasnost je 0,97–1,00, a Karp–Flatt e ≤ 0,010. Serijskog dijela praktično nema.
   - Sa 16 niti stiže do 47,8 GB/s, što je granica platforme (sekcija 6). Zato i on prestaje rasti oko n = 11–13.
 - **`avx2x4` skoro ne skalira.**
-  - Već sa jednom niti čita 19,3 GB/s, a jedno jezgro može 19,8 GB/s (`mem-bench`). Sa 4 niti je 42,8 GB/s, pa od n = 4 vrijeme stoji na ~1,4 s.
+  - Već sa jednom niti čita 19,3 GB/s, a jedno jezgro čisto čita 18,4–19,8 GB/s (`mem-bench`, dva pokretanja). Sa 4 niti je 42,8 GB/s, pa poslije n = 4 vrijeme pada još malo: 1,56 s sa 4 niti, 1,39 s sa 16.
   - Amdahl daje f = 0,228, ali to **nije serijski kod**: dio koji se ne ubrzava je dijeljena propusnost memorije. Amdahlov model pretpostavlja da se paralelni dio ubrzava linearno, a ovdje to ne važi.
-- **`u8avx2b`** čita 4× manje bajtova, pa memorija kasnije postaje granica. Sa 16 niti je na 55,9 GB/s logičkog protoka, tj. i on je blizu zida (dio podataka dolazi iz L3; sekcija 6).
+- **`u8avx2b`** čita 4× manje bajtova, pa memorija kasnije postaje granica. Sa 16 niti je na 55,9 GB/s logičkog protoka, tj. i on je blizu zida. Da je dio iznad platforme iz L3, tumačenje je; provjera je VTune Memory Access (sekcija 14).
 - **`u8avx2bq` (po blokovima upita)** skalira slabije nego što bi grupisanje obećavalo.
   - Veličina bloka je nq / (4 · niti): 250 upita sa jednom niti, a samo ~16 sa 16 niti.
   - Sa više niti svaku listu u bloku dijeli manje upita, pa se lista manje puta iskoristi iz keša. To je ugrađena cijena ove strategije.
@@ -145,16 +145,16 @@ Fiksno 1000 upita, maska po redoslijedu punjenja, `dynamic`.
 
 | niti | `mem-bench` GB/s | `scalar` | `avx2x4` | `u8avx2b` | `u8avx2bq` | `u8avx2bq-liste` |
 |---:|---:|---:|---:|---:|---:|---:|
-| 1 | 19,8 | 7,4 (37 %) | 19,3 (98 %) | 13,9 (70 %) | 29,6 (150 %) | 29,2 (148 %) |
+| 1 | 18,4 | 7,4 (40 %) | 19,3 (105 %) | 13,9 (76 %) | 29,6 (161 %) | 29,2 (159 %) |
 | 4 | 40,7 | 28,7 (71 %) | 42,8 (105 %) | 40,6 (100 %) | 97,3 (239 %) | 113,2 (278 %) |
-| 8 | 37,1 | 38,7 (104 %) | 46,9 (126 %) | 46,3 (125 %) | 106,5 (287 %) | 128,0 (345 %) |
-| 16 | 44,8 | 47,8 (107 %) | 48,2 (108 %) | 55,9 (125 %) | 116,0 (259 %) | 157,0 (351 %) |
+| 8 | 43,6 | 38,7 (89 %) | 46,9 (108 %) | 46,3 (106 %) | 106,5 (244 %) | 128,0 (294 %) |
+| 16 | 44,1 | 47,8 (108 %) | 48,2 (110 %) | 55,9 (127 %) | 116,0 (263 %) | 157,0 (356 %) |
 
 (U zagradi: udio propusnosti platforme pri istom broju niti.)
 
-- **Platforma:** jedno P-jezgro 19,8 GB/s, četiri 40,7 GB/s, najviše 44,8 GB/s. Poslije 4 P-jezgra skoro ništa ne raste: memorija je zasićena.
-- **Float varijante** stižu do ~48 GB/s i tu staju. Malo iznad `mem-bench` su zato što istovremeni upiti često traže iste popularne liste, pa dio dođe iz L3. Koliko tačno dolazi iz RAM-a pokazuje VTune Memory Access (sekcija 14).
-- **Grupisane `uint8` varijante** pokazuju 1,5–3,5× više od platforme. Lista se iz RAM-a čita jednom, a koristi za sve upite koji je traže. To je bio cilj poboljšanja iz VTune faze (sekcija 8b), i zato one i sa 16 niti nisu ograničene memorijom.
+- **Platforma:** jedno P-jezgro 18,4 GB/s (u prvom pokretanju 19,8; razlika između pokretanja), četiri 40,7 GB/s, najviše 45,4 GB/s. Poslije 4 P-jezgra raste još samo ~10 %: memorija je skoro zasićena. Sa `dynamic` raspoređivanjem dodavanje E-jezgara ne smanjuje propusnost (prva verzija sa `static` je pokazivala 37,1 GB/s sa 8 niti, sekcija 3).
+- **Float varijante** stižu do ~48 GB/s i tu staju. Malo iznad `mem-bench` su vjerovatno zato što istovremeni upiti često traže iste popularne liste, pa dio dođe iz L3 (tumačenje). Koliko tačno dolazi iz RAM-a pokazuje VTune Memory Access (sekcija 14).
+- **Grupisane `uint8` varijante** pokazuju 1,6–3,6× više od platforme. Lista se iz RAM-a čita jednom, a koristi za sve upite koji je traže. To je bio cilj poboljšanja iz VTune faze (sekcija 8b), i zato one i sa 16 niti nisu ograničene memorijom.
 
 ## 7. (b) Sve varijante pri 1, 4, 8 i 16 niti
 
@@ -262,12 +262,12 @@ Indeksi za 1024 i 4096 listi napravljeni su paralelnim k-meansom (`scalar`, 16 n
 
 | nlist | k-means s (16 niti) | `add` s | imbalance | recall@10 | skenirano | `scalar` | `avx2x4` | `u8avx2b` | `u8avx2bq` | `u8avx2bq-liste` |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 256 | 6,32 | 2,393 | 1,095 | 0,9975 | 130 769 | 720 | 729 | 3 524 | 8 268 | 8 223 |
+| 256 | 6,38 | 2,489 | 1,095 | 0,9975 | 130 769 | 720 | 729 | 3 524 | 8 268 | 8 223 |
 | 1024 | 21,85 | 8,680 | 1,161 | 0,9744 | 34 292 | 2 598 | 2 762 | 12 200 | 19 261 | 27 506 |
 | 4096 | 100,24 | 41,186 | 1,397 | 0,9136 | 10 157 | 6 230 | 9 105 | 16 708 | 18 240 | 21 911 |
 
 - **Više listi** znači kraće liste: uz isti `nprobe` skenira se 3,8× (1024) i 12,9× (4096) manje vektora, a recall pada na 0,974 i 0,914.
-- **`avx2x4`** ubrzava tačno koliko manje čita (729 → 2 762 → 9 105 QPS, 3,8× i 12,5×). To je još jedan dokaz da je ograničen memorijom.
+- **`avx2x4`** ubrzava skoro tačno koliko manje čita: QPS 729 → 2 762 → 9 105 (3,8× i 12,5×), a skenira 3,8× i 12,9× manje. To je još jedan dokaz da je ograničen memorijom.
 - **Grupisane `uint8` varijante** pri 4096 listi dobijaju manje nego što bi se očekivalo, a `liste` čak pada (27 506 → 21 911). Moguća su dva razloga; ovo nije posebno profilisano:
   1. sa 4096 listi svaku listu traži manje upita, pa je manje ponovne upotrebe;
   2. izbor listi (udaljenost do 4096 centroida po upitu) postaje uporediv sa samim skeniranjem (10 157 vektora).
@@ -282,33 +282,33 @@ Indeksi za 1024 i 4096 listi napravljeni su paralelnim k-meansom (`scalar`, 16 n
 
 | niti | k-means s | S | `add` s | S | identično |
 |---:|---:|---:|---:|---:|---|
-| 1 | 41,603 | 1,00× | 16,111 | 1,00× | da |
-| 4 | 11,075 | 3,76× | 4,104 | 3,93× | da |
-| 5 | 13,684 | 3,04× | 4,860 | 3,32× | da |
-| 8 | 9,759 | 4,26× | 3,412 | 4,72× | da |
-| 12 | 7,118 | 5,84× | 2,691 | 5,99× | da |
-| 16 | 6,319 | 6,58× | 2,393 | 6,73× | da |
+| 1 | 41,741 | 1,00× | 16,008 | 1,00× | da |
+| 4 | 10,992 | 3,80× | 4,120 | 3,89× | da |
+| 5 | 13,855 | 3,01× | 4,951 | 3,23× | da |
+| 8 | 9,645 | 4,33× | 3,340 | 4,79× | da |
+| 12 | 7,123 | 5,86× | 2,708 | 5,91× | da |
+| 16 | 6,378 | 6,55× | 2,489 | 6,43× | da |
 
 - **Prvo E-jezgro usporava.**
   - Uz `static` svaka nit dobija isti broj tačaka, a iteracija čeka najsporiju nit. Sa 5 niti to je nit na E-jezgru, sa 1/5 tačaka.
-  - Rezultat je 13,68 s, sporije nego 11,08 s sa 4 niti. Iz omjera izlazi da je E-jezgro ovdje ~1,5× sporije od P-jezgra (procjena: 13,684 / 11,075 × 5/4).
+  - Rezultat je 13,86 s, sporije nego 10,99 s sa 4 niti. Iz omjera izlazi da je E-jezgro ovdje ~1,6× sporije od P-jezgra (procjena: 13,855 / 10,992 × 5/4). Kod pretrage je procjena ~2× (sekcija 9: jedno E-jezgro ≈ 0,5 P-jezgra); to su različiti poslovi i različite metode procjene, pa se brojevi ne moraju poklapati.
   - Sa još E-jezgara posao se dijeli na više niti, pa vrijeme opet pada.
-- **`dynamic`** to rješava samo djelimično. Na P-jezgrima (maska FF) je isto kao `static` (11,62 s naspram 11,66 s), a sa svim jezgrima je 5 % brže (6,04 s naspram 6,38 s).
-- **Hyper-threading ne pomaže k-meansu:** 8 niti na 4 P-jezgra (FF) 11,66 s, a 4 niti 11,08 s.
-- **`add`** skalira malo bolje od k-meansa (6,73×), uz serijski prefix sum koji je zanemariv (256 brojeva).
-- **k-means sa `avx2x4`:** 5,37 s sa jednom niti i 1,006 s sa 16 niti, tj. 41× brže od sekvencijalnog `scalar` k-meansa. Rezultat nije identičan (sekcija 4). Jedna nit je ovdje mjerena pod punom maskom.
+- **`dynamic`** to rješava samo djelimično. Na P-jezgrima (maska FF) je skoro isto kao `static` (11,38 s naspram 11,53 s), a sa svim jezgrima je 5 % brže (6,03 s naspram 6,33 s).
+- **Hyper-threading ne pomaže k-meansu:** 8 niti na 4 P-jezgra (FF) 11,53 s, a 4 niti 10,99 s.
+- **`add`** skalira slično k-meansu (6,43× naspram 6,55×), uz serijski prefix sum koji je zanemariv (256 brojeva).
+- **k-means sa `avx2x4`:** 5,95 s sa jednom niti i 1,017 s sa 16 niti, tj. 41× brže od `scalar` k-meansa sa jednom niti na P-jezgru (41,7 s; isti rezultat kao sekvencijalni). Centroidi nisu identični (sekcija 4), ali je recall@10 indeksa isti: 0,9976 naspram 0,9975. Jedna nit je ovdje mjerena pod punom maskom.
 
 ![Lažno dijeljenje](slike/11-lazno-dijeljenje.svg)
 
 | raspored suma | 8 niti, static (FF) | 16 niti, static | 8 niti, dynamic | 16 niti, dynamic |
 |---|---:|---:|---:|---:|
-| padded (64 B) | 11,656 | 6,381 | 11,621 | 6,044 |
-| unpadded | 11,527 | 6,264 | 11,457 | 6,051 |
-| shared (naivno) | 11,240 | 6,115 | 11,396 | 5,952 |
-| shared-padded | 11,401 | 5,997 | 11,287 | 5,896 |
+| padded (64 B) | 11,527 | 6,329 | 11,376 | 6,032 |
+| unpadded | 11,418 | 6,177 | 11,385 | 5,890 |
+| shared (naivno) | 11,437 | 6,081 | 11,284 | 5,913 |
+| shared-padded | 11,424 | 6,148 | 11,337 | 5,967 |
 
-- **Lažnog dijeljenja nema mjerljivo**, ni u namjerno naivnoj verziji (`shared`: brojači i funkcija cilja svih niti u istoj keš liniji, upis za svaku tačku). Razlike su do 6 %, ali je najsporiji upravo poravnati `padded` (u 3 od 4 kolone), suprotno od očekivanog. To je šum (2 ponavljanja), ne lažno dijeljenje.
-- **Razlog: omjer posla.** Jedna dodjela tačke je 256 udaljenosti × 128 dimenzija. Na jednoj niti to je 41,6 s / (100.000 tačaka × 25 iteracija) = **16,6 µs po tački**. Prebacivanje keš linije između jezgara košta reda 100 ns (procjena), pa je to ispod 1 % posla.
+- **Lažnog dijeljenja nema mjerljivo**, ni u namjerno naivnoj verziji (`shared`: brojači i funkcija cilja svih niti u istoj keš liniji, upis za svaku tačku). Razlike su do 4 %, ali je najsporiji upravo poravnati `padded` (u 3 od 4 kolone), suprotno od očekivanog. To je šum (2 ponavljanja), ne lažno dijeljenje.
+- **Razlog: omjer posla.** Jedna dodjela tačke je 256 udaljenosti × 128 dimenzija. Na jednoj niti to je 41,7 s / (100.000 tačaka × 25 iteracija) = **16,7 µs po tački**. Prebacivanje keš linije između jezgara košta reda 100 ns (procjena), pa je to ispod 1 % posla.
 - **Prirodni raspored** (blok suma od 256 × 128 `double` = 256 KB po niti) dijeli najviše jednu liniju sa susjednom niti.
 - Lažno dijeljenje bi se vidjelo tek kad bi posao po upisu bio reda nekoliko desetina nanosekundi.
 
@@ -321,8 +321,8 @@ Snimanja pri 8 i 16 niti (threading, hotspots, uarch-exploration, memory-access)
 - **Jedan računar, hibridni procesor.** Brojke "po jezgru" (E ≈ 0,5 ili 0,3 P) su procjene iz omjera vremena, ne direktno mjerenje.
 - **Logički GB/s** pretrage nije promet sa RAM-om. Vrijednosti iznad `mem-bench` znače čitanje iz keša. Stvarni DRAM promet daje VTune (sekcija 14).
 - **T(1) pod punom maskom** (serije `varijante`, `nprobe`, `nlist`, k-means `avx2x4`) može biti na E-jezgru, pa su S(16) u tim tabelama veći nego prema P-jezgru.
-- **Ponavljanja:** 5 za glavne serije, 3 za `nprobe`/`nlist`, 2 za k-means. Razlike od nekoliko posto su u granici šuma, npr. između rasporeda suma (do 6 % uz 2 ponavljanja) ili pojedinačne tačke na krivama.
-- **Recall indeksa** napravljenog `avx2x4` k-meansom nije mjeren. Mjerene su samo razlika centroida i imbalance, koji su skoro isti.
+- **Ponavljanja:** 5 za glavne serije, 3 za `nprobe`/`nlist`, 2 za k-means. Razlike od nekoliko posto su u granici šuma, npr. između rasporeda suma (do 4 % uz 2 ponavljanja) ili pojedinačne tačke na krivama.
+- **Recall indeksa** napravljenog `avx2x4` k-meansom mjeren je samo pri `nprobe` 32 i `nlist` 256 (0,9976 naspram 0,9975 za `scalar`).
 - **`mem-bench`** je jedan tok čitanja po niti (zbir). Stvarni maksimum platforme može biti nešto veći, što je drugi razlog za vrijednosti malo iznad 100 %.
 
 ## 16. Zaključak

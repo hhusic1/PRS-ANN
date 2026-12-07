@@ -531,6 +531,7 @@ kako ih ponoviti. Programi iz `build/provjera` (sekcija 5, build bez CMake-a) il
 - `build-bench <skup> <nlist> <niti> <raspored> <raspored_suma> [ponavljanja] [udaljenost] [sacuvaj]`
   - `raspored_suma`: `padded` (blokovi suma po niti poravnati na 64 B), `unpadded`, `shared` (namjerno lažno dijeljenje) ili `shared-padded`.
   - Poredi centroide i liste sa sačuvanim indeksom (`identicno sacuvanom`); `sacuvaj` 1 čuva novi indeks ako ga nema.
+  - Na kraju mjeri Recall@10 napravljenog indeksa (`nprobe` 32, prvih 1000 upita, kao mjerenja pretrage); to je zadnja kolona reda `CSV-BUILD:`.
   - Ovako su napravljeni indeksi za `nlist` 1024 i 4096.
 - `mem-bench <MB> <niti> [ponavljanja]`: vektorizovan zbir bafera (čisto čitanje), GB/s po broju niti.
 - Na hibridnom procesoru broj niti treba vezati za tačno toliko logičkih jezgara, inače Windows sam bira P- ili E-jezgra:
@@ -556,6 +557,7 @@ Iz korijena repoa, PowerShell (ne treba administrator, osim za VTune):
 `mjeri.ps1` prije svake serije zapisuje režim napajanja i pozadinsko opterećenje. Mjeriti u režimu Best performance,
 na punjaču, bez drugih programa.
 
-**macOS:** Apple clang nema OpenMP, pa treba `libomp` (sekcija 2, macOS). Build na macOS-u nije provjeren u ovoj fazi;
-ako CMake ne nađe OpenMP, dati mu putanju, npr. `-DOpenMP_ROOT=$(brew --prefix libomp)`. AVX2 varijante na Apple
-Silicon ne postoje.
+**macOS:** Apple clang nema OpenMP, pa treba `libomp` (sekcija 2, macOS). `CMakeLists.txt` sam uzima putanju iz
+`brew --prefix libomp` ako `OpenMP_ROOT` nije zadat. Build na macOS-u nije provjeren u ovoj fazi; ako CMake ipak ne
+nađe OpenMP, dati mu putanju ručno, npr. `-DOpenMP_ROOT=$(brew --prefix libomp)`. AVX2 varijante na Apple Silicon ne
+postoje.

@@ -20,7 +20,7 @@ Ako asistent upamti samo jedno, neka bude ovo: *ubrzanje od više jezgara ograni
 | 2 | Ispravnost | izvještaj §4 | 270/270 identično; k-means bit-identičan jer su SIFT vrijednosti cijeli brojevi pa su `double` sume tačne | 1 min |
 | 3 | Procesor | izvještaj §1 (topologija), maske | 4 P-jezgra sa HT + 8 E-jezgara; niti se dodaju P → E → HT, pa kriva ima tri dijela | 1 min |
 | 4 | Skaliranje | grafikoni 01 i 02 | P-jezgra skoro idealno (`scalar` 3,88× sa 4); `avx2x4` staje na 2,5×; E-jezgra dodaju manje | 2 min |
-| 5 | Zašto: memorija | grafikon 03 | `avx2x4` sa jednom niti već troši propusnost jednog jezgra (19,3 od 19,8 GB/s); svi float staju na ~48 GB/s; grupisani `uint8` "čitaju" 157 GB/s jer listu uzimaju iz keša | 2 min |
+| 5 | Zašto: memorija | grafikon 03 | `avx2x4` sa jednom niti već troši propusnost jednog jezgra (19,3 GB/s; čisto čitanje 18,4–19,8); svi float staju na ~48 GB/s; grupisani `uint8` "čitaju" 157 GB/s jer listu uzimaju iz keša | 2 min |
 | 6 | Sve varijante | grafikon 04 | svih 10 float varijanti pri 16 niti ~720 QPS: SIMD na više jezgara ne pomaže kad je zid memorija | 1 min |
 | 7 | Raspoređivanje | grafikon 05 | `dynamic` najbolje; po listama `static` 37–41 % sporiji (nejednak posao po listi) | 1 min |
 | 8 | Hibridni procesor | grafikon 06 | 8 E = 4 P za skalarni kod, ali samo pola za AVX2; HT pomaže kodu koji čeka unutar jezgra | 1 min |
@@ -28,7 +28,7 @@ Ako asistent upamti samo jedno, neka bude ovo: *ubrzanje od više jezgara ograni
 | (po potrebi) | Slabo skaliranje | grafikon 07 | efikasnost slabog ≈ jakog (0,36 naspram 0,40): granica je hardver, ne serijski kod | 0,5 min |
 | (po potrebi) | Recall i brzina | grafikon 08 | recall isti za sve varijante; `nprobe` 32 = 0,998 recall uz 9 792 QPS | 0,5 min |
 | (po potrebi) | nlist | grafikon 09 | `avx2x4` ubrzava tačno koliko manje čita (dokaz ograničenja memorijom); imbalance raste | 1 min |
-| (po potrebi) | k-means i lažno dijeljenje | grafikoni 10 i 11 | 6,58×; prvo E-jezgro usporava uz `static`; lažnog dijeljenja nema jer je posao po upisu 16,6 µs | 1,5 min |
+| (po potrebi) | k-means i lažno dijeljenje | grafikoni 10 i 11 | 6,55×; prvo E-jezgro usporava uz `static`; lažnog dijeljenja nema jer je posao po upisu 16,7 µs; `avx2x4` k-means 1,02 s, isti recall | 1,5 min |
 | (po potrebi) | VTune | izvještaj §14 | iskorištenost jezgara i stvarni DRAM promet pri 8 i 16 niti | 1,5 min |
 
 Grafikoni su u [`slike/`](slike/) i ugrađeni u izvještaj. Najlakše je prezentovati direktno iz izvještaja na GitHubu (PR → *Files changed* → `docs/openmp/izvjestaj.md` → *View file*).
@@ -58,7 +58,7 @@ Grafikoni su u [`slike/`](slike/) i ugrađeni u izvještaj. Najlakše je prezent
 | **Karp–Flatt e** | eksperimentalni serijski dio iz izmjerenog S | važi za jezgra iste snage; od n = 5 raste zbog E-jezgara, ne zbog koda |
 | **Amdahl f, 1/f** | serijski dio iz n = 2–4 (samo P-jezgra) i granica ubrzanja | kod `avx2x4` f = 0,23 nije serijski kod, nego dijeljena memorija |
 | **GB/s pretrage** | skenirani bajtovi / vrijeme (logički protok) | iznad `mem-bench` znači da dio dolazi iz keša, ne da je RAM brži |
-| **`mem-bench`** | čisto čitanje bafera od 1 GB: 19,8 GB/s jedno jezgro, ~45 GB/s sva | jedan tok čitanja po niti; stvarni maksimum može biti nešto veći |
+| **`mem-bench`** | čisto čitanje bafera od 1 GB: 18,4–19,8 GB/s jedno jezgro, ~45 GB/s sva | jedan tok čitanja po niti; stvarni maksimum može biti nešto veći |
 | **maska (npr. 55, FF55)** | koja logička jezgra proces smije koristiti (heks, bit = jezgro) | 55 = jezgra 0, 2, 4, 6 = po jedno na svakom P-jezgru |
 | **imbalance** | nlist · Σ\|Lᵢ\|² / N²; 1 = sve liste jednake | 1,095 za 256 listi, 1,397 za 4096 |
 | **identično** | broj upita (od 1000) sa istim ID-evima i udaljenostima kao sekvencijalno | u slabom skaliranju se ne provjerava (drugi broj upita) |
@@ -68,7 +68,7 @@ Grafikoni su u [`slike/`](slike/) i ugrađeni u izvještaj. Najlakše je prezent
 - **"Zašto je `scalar` skalirao bolje od `avx2x4`? Znači li to da je SIMD loš?"** Ne. `avx2x4` je brži na jednoj niti upravo zato što već tada troši svu propusnost jednog jezgra. `scalar` ima više prostora za rast, ali pri 16 niti oba traju jednako (1,40 s naspram 1,39 s). Ubrzanje je relativno, a vrijeme je ono što se računa.
 - **"Zašto ubrzanje nije 16×?"** 16 logičkih jezgara nije 16 jezgara: 4 su druga nit istog P-jezgra, a 8 su E-jezgra (~0,5 P za skalarni kod). U "P-ekvivalentima" mašina ima otprilike 4 + 8 · 0,5 = 8, plus malo od HT (procjena). `scalar` stiže do 6,46×, jer pri 16 niti dođe i do zida memorije (47,8 GB/s); ostale varijante još ranije.
 - **"Kako znaš da je rezultat isti?"** `omp-bench` sa provjerom poredi sa sekvencijalnom referencom svaki upit. 270 od 270 mjerenja identično.
-- **"Zašto nema lažnog dijeljenja?"** Napravljena je i namjerno loša verzija. Jedan upis brojača dolazi na 16,6 µs računanja, a prebacivanje keš linije košta reda 100 ns, ispod 1 %.
+- **"Zašto nema lažnog dijeljenja?"** Napravljena je i namjerno loša verzija. Jedan upis brojača dolazi na 16,7 µs računanja, a prebacivanje keš linije košta reda 100 ns, ispod 1 %.
 - **"Zašto `static` uopšte postoji ako je `dynamic` bolji?"** Za jednak posao `static` nema troška dijeljenja. Ovdje posao nije jednak (liste, E-jezgra), pa `dynamic` pobjeđuje.
 
 ## Gdje su svi rezultati

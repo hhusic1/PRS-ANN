@@ -177,28 +177,28 @@ Broj upita raste sa brojem niti (isti broj upita po niti), maska po redoslijedu 
 
 ## (f) Propusnost memorije
 
-*Izvor: `docs/openmp/rezultati/memorija.txt`; serija memorija, skup sift, 2026-12-07 01:52; racunar: Energy Saver Disabled, napajanje Adequate, rezim Best performance; pozadina (CPU sekundi u 2 s): Spotify 0.14, QtWebEngineProcess 0.12, Spotify 0.05.*
+*Izvor: `docs/openmp/rezultati/memorija.txt`; serija memorija, skup sift, 2026-12-07 03:12; racunar: Energy Saver Disabled, napajanje Adequate, rezim Best performance; pozadina (CPU sekundi u 2 s): Spotify 0.19, QtWebEngineProcess 0.09, claude 0.08.*
 
-`mem-bench`: cjelobrojni zbir bafera od 1024 MB (vektorizovan, static), čisto čitanje iz memorije. Pretraga: GB/s skeniranih vektora iz serije skaliranje i, u zagradi, udio propusnosti platforme pri istom broju niti.
+`mem-bench`: cjelobrojni zbir bafera od 1024 MB (vektorizovan; dynamic sa komadima od 256 KB, da brža jezgra uzmu više posla), čisto čitanje iz memorije. Pretraga: GB/s skeniranih vektora iz serije skaliranje i, u zagradi, udio propusnosti platforme pri istom broju niti.
 
 | niti | jezgra | mem-bench GB/s | mem-bench puna maska | scalar GB/s | avx2x4 GB/s | u8avx2b GB/s | u8avx2bq GB/s | u8avx2bq-liste GB/s |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | P | 19,8 | 16,8 | 7,4 (37 %) | 19,3 (98 %) | 13,9 (70 %) | 29,6 (150 %) | 29,2 (148 %) |
-| 2 | P | 33,7 | 26,1 | 14,8 (44 %) | 33,6 (100 %) | 24,3 (72 %) | 50,7 (150 %) | 55,7 (165 %) |
-| 3 | P | 38,8 | 35,2 | 21,8 (56 %) | 40,2 (104 %) | 33,9 (87 %) | 72,9 (188 %) | 85,9 (222 %) |
-| 4 | P | 40,7 | 36,0 | 28,7 (71 %) | 42,8 (105 %) | 40,6 (100 %) | 97,3 (239 %) | 113,2 (278 %) |
-| 5 | P+E | 39,6 | 38,9 | 32,5 (82 %) | 43,9 (111 %) | 42,9 (108 %) | 88,0 (222 %) | 109,6 (276 %) |
-| 6 | P+E | 40,1 | 39,7 | 34,2 (85 %) | 45,4 (113 %) | 42,2 (105 %) | 102,9 (257 %) | 120,7 (301 %) |
-| 7 | P+E | 39,3 | 40,2 | 37,0 (94 %) | 45,7 (116 %) | 43,9 (112 %) | 106,9 (272 %) | 117,0 (298 %) |
-| 8 | P+E | 37,1 | 41,9 | 38,7 (104 %) | 46,9 (126 %) | 46,3 (125 %) | 106,5 (287 %) | 128,0 (345 %) |
-| 9 | P+E | 39,1 | 41,9 | 42,8 (109 %) | 47,8 (122 %) | 49,9 (128 %) | 100,1 (256 %) | 134,4 (343 %) |
-| 10 | P+E | 40,7 | 41,9 | 44,9 (111 %) | 48,0 (118 %) | 51,7 (127 %) | 110,9 (273 %) | 136,0 (335 %) |
-| 11 | P+E | 42,1 | 43,4 | 46,4 (110 %) | 47,2 (112 %) | 53,0 (126 %) | 109,6 (260 %) | 150,0 (356 %) |
-| 12 | P+E | 43,4 | 44,3 | 46,2 (106 %) | 47,3 (109 %) | 53,9 (124 %) | 110,8 (255 %) | 144,0 (331 %) |
-| 13 | P+E+HT | 42,9 | 44,6 | 48,0 (112 %) | 47,5 (111 %) | 54,6 (127 %) | 122,7 (286 %) | 158,9 (370 %) |
-| 14 | P+E+HT | 44,3 | 44,8 | 45,9 (104 %) | 47,3 (107 %) | 55,4 (125 %) | 106,3 (240 %) | 130,2 (294 %) |
-| 15 | P+E+HT | 44,3 | 43,9 | 41,5 (94 %) | 47,7 (108 %) | 53,6 (121 %) | 114,1 (258 %) | 165,9 (374 %) |
-| 16 | P+E+HT | 44,8 | 45,2 | 47,8 (107 %) | 48,2 (108 %) | 55,9 (125 %) | 116,0 (259 %) | 157,0 (351 %) |
+| 1 | P | 18,4 | 18,5 | 7,4 (40 %) | 19,3 (105 %) | 13,9 (76 %) | 29,6 (161 %) | 29,2 (159 %) |
+| 2 | P | 32,6 | 33,4 | 14,8 (46 %) | 33,6 (103 %) | 24,3 (75 %) | 50,7 (156 %) | 55,7 (171 %) |
+| 3 | P | 38,7 | 35,3 | 21,8 (56 %) | 40,2 (104 %) | 33,9 (88 %) | 72,9 (189 %) | 85,9 (222 %) |
+| 4 | P | 40,7 | 38,8 | 28,7 (71 %) | 42,8 (105 %) | 40,6 (100 %) | 97,3 (239 %) | 113,2 (278 %) |
+| 5 | P+E | 40,4 | 40,8 | 32,5 (80 %) | 43,9 (109 %) | 42,9 (106 %) | 88,0 (218 %) | 109,6 (271 %) |
+| 6 | P+E | 42,7 | 41,9 | 34,2 (80 %) | 45,4 (106 %) | 42,2 (99 %) | 102,9 (241 %) | 120,7 (283 %) |
+| 7 | P+E | 43,5 | 42,0 | 37,0 (85 %) | 45,7 (105 %) | 43,9 (101 %) | 106,9 (246 %) | 117,0 (269 %) |
+| 8 | P+E | 43,6 | 41,3 | 38,7 (89 %) | 46,9 (108 %) | 46,3 (106 %) | 106,5 (244 %) | 128,0 (294 %) |
+| 9 | P+E | 43,6 | 43,1 | 42,8 (98 %) | 47,8 (110 %) | 49,9 (115 %) | 100,1 (230 %) | 134,4 (308 %) |
+| 10 | P+E | 44,0 | 44,9 | 44,9 (102 %) | 48,0 (109 %) | 51,7 (117 %) | 110,9 (252 %) | 136,0 (309 %) |
+| 11 | P+E | 44,5 | 44,3 | 46,4 (104 %) | 47,2 (106 %) | 53,0 (119 %) | 109,6 (246 %) | 150,0 (337 %) |
+| 12 | P+E | 45,2 | 42,8 | 46,2 (102 %) | 47,3 (105 %) | 53,9 (119 %) | 110,8 (245 %) | 144,0 (319 %) |
+| 13 | P+E+HT | 45,3 | 44,7 | 48,0 (106 %) | 47,5 (105 %) | 54,6 (120 %) | 122,7 (271 %) | 158,9 (351 %) |
+| 14 | P+E+HT | 44,2 | 45,3 | 45,9 (104 %) | 47,3 (107 %) | 55,4 (125 %) | 106,3 (241 %) | 130,2 (295 %) |
+| 15 | P+E+HT | 45,4 | 45,2 | 41,5 (91 %) | 47,7 (105 %) | 53,6 (118 %) | 114,1 (251 %) | 165,9 (365 %) |
+| 16 | P+E+HT | 44,1 | 45,3 | 47,8 (108 %) | 48,2 (110 %) | 55,9 (127 %) | 116,0 (263 %) | 157,0 (356 %) |
 
 ## (h) nprobe: recall@10 naspram QPS-a
 
@@ -237,7 +237,7 @@ Indeksi za veći nlist napravljeni su paralelnim k-meansom (scalar udaljenost, s
 
 | nlist | niti | k-means s | add s | imbalance | isto kao sačuvani indeks |
 |:---|---:|---:|---:|---:|---:|
-| 256 | 16 | 6,32 | 2,393 | 1,095 | da |
+| 256 | 16 | 6,38 | 2,489 | 1,095 | da |
 | 1024 | 16 | 21,85 | 8,680 | 1,161 | - |
 | 4096 | 16 | 100,24 | 41,186 | 1,397 | - |
 
@@ -263,28 +263,28 @@ Pretraga pri nprobe 32:
 
 ## (j, k) k-means i izgradnja listi (add)
 
-*Izvor: `docs/openmp/rezultati/kmeans.txt`; serija kmeans, skup sift, 2026-12-07 02:11; racunar: Energy Saver Disabled, napajanje Adequate, rezim Best performance; pozadina (CPU sekundi u 2 s): Spotify 0.19, Spotify 0.12, stremio 0.09.*
+*Izvor: `docs/openmp/rezultati/kmeans.txt`; serija kmeans, skup sift, 2026-12-07 03:18; racunar: Energy Saver Disabled, napajanje Adequate, rezim Best performance; pozadina (CPU sekundi u 2 s): Spotify 0.12, QtWebEngineProcess 0.08, claude 0.08.*
 
 scalar udaljenost (kao sekvencijalna verzija), sume po niti poravnate na 64 B, static, maska po redoslijedu punjenja. Identičnost: centroidi i liste bit-identični sačuvanom (sekvencijalnom) indeksu.
 
-| niti | jezgra | k-means s | S k-means | add s | S add | identično |
-|:---|---:|---:|---:|---:|---:|---:|
-| 1 | P | 41,603 | 1,00× | 16,1114 | 1,00× | da |
-| 2 | P | 20,922 | 1,99× | 7,9832 | 2,02× | da |
-| 3 | P | 14,055 | 2,96× | 5,3449 | 3,01× | da |
-| 4 | P | 11,075 | 3,76× | 4,1040 | 3,93× | da |
-| 5 | P+E | 13,684 | 3,04× | 4,8600 | 3,32× | da |
-| 6 | P+E | 11,910 | 3,49× | 4,3558 | 3,70× | da |
-| 7 | P+E | 10,434 | 3,99× | 3,7035 | 4,35× | da |
-| 8 | P+E | 9,759 | 4,26× | 3,4119 | 4,72× | da |
-| 9 | P+E | 9,014 | 4,62× | 3,2368 | 4,98× | da |
-| 10 | P+E | 8,329 | 4,99× | 3,0648 | 5,26× | da |
-| 11 | P+E | 7,679 | 5,42× | 2,8155 | 5,72× | da |
-| 12 | P+E | 7,118 | 5,84× | 2,6914 | 5,99× | da |
-| 13 | P+E+HT | 6,747 | 6,17× | 2,7063 | 5,95× | da |
-| 14 | P+E+HT | 6,523 | 6,38× | 2,5927 | 6,21× | da |
-| 15 | P+E+HT | 6,414 | 6,49× | 2,5372 | 6,35× | da |
-| 16 | P+E+HT | 6,319 | 6,58× | 2,3934 | 6,73× | da |
+| niti | jezgra | k-means s | S k-means | add s | S add | identično | recall@10 |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | P | 41,741 | 1,00× | 16,0079 | 1,00× | da | 0,9975 |
+| 2 | P | 21,134 | 1,98× | 8,0144 | 2,00× | da | 0,9975 |
+| 3 | P | 14,205 | 2,94× | 5,6194 | 2,85× | da | 0,9975 |
+| 4 | P | 10,992 | 3,80× | 4,1195 | 3,89× | da | 0,9975 |
+| 5 | P+E | 13,855 | 3,01× | 4,9513 | 3,23× | da | 0,9975 |
+| 6 | P+E | 11,670 | 3,58× | 4,3104 | 3,71× | da | 0,9975 |
+| 7 | P+E | 10,618 | 3,93× | 3,6699 | 4,36× | da | 0,9975 |
+| 8 | P+E | 9,645 | 4,33× | 3,3403 | 4,79× | da | 0,9975 |
+| 9 | P+E | 8,953 | 4,66× | 3,2054 | 4,99× | da | 0,9975 |
+| 10 | P+E | 8,297 | 5,03× | 3,0569 | 5,24× | da | 0,9975 |
+| 11 | P+E | 7,629 | 5,47× | 2,8791 | 5,56× | da | 0,9975 |
+| 12 | P+E | 7,123 | 5,86× | 2,7081 | 5,91× | da | 0,9975 |
+| 13 | P+E+HT | 6,827 | 6,11× | 2,5991 | 6,16× | da | 0,9975 |
+| 14 | P+E+HT | 6,605 | 6,32× | 2,6273 | 6,09× | da | 0,9975 |
+| 15 | P+E+HT | 6,550 | 6,37× | 2,5500 | 6,28× | da | 0,9975 |
+| 16 | P+E+HT | 6,378 | 6,55× | 2,4890 | 6,43× | da | 0,9975 |
 
 **Lažno dijeljenje: raspored suma po niti** (k-means s, medijan)
 
@@ -292,14 +292,14 @@ padded = blok suma svake niti poravnat na 64 B; unpadded = blokovi namjerno pomj
 
 | raspored suma | 8 niti, static (FF) | 16 niti, static (FFFF) | 8 niti, dynamic (FF) | 16 niti, dynamic (FFFF) |
 |:---|---:|---:|---:|---:|
-| padded | 11,656 (da) | 6,381 (da) | 11,621 (da) | 6,044 (da) |
-| unpadded | 11,527 (da) | 6,264 (da) | 11,457 (da) | 6,051 (da) |
-| shared | 11,240 (da) | 6,115 (da) | 11,396 (da) | 5,952 (da) |
-| shared-padded | 11,401 (da) | 5,997 (da) | 11,287 (da) | 5,896 (da) |
+| padded | 11,527 (da) | 6,329 (da) | 11,376 (da) | 6,032 (da) |
+| unpadded | 11,418 (da) | 6,177 (da) | 11,385 (da) | 5,890 (da) |
+| shared | 11,437 (da) | 6,081 (da) | 11,284 (da) | 5,913 (da) |
+| shared-padded | 11,424 (da) | 6,148 (da) | 11,337 (da) | 5,967 (da) |
 
-**k-means sa avx2x4 udaljenošću** (OpenMP + AVX2; može se razlikovati u zadnjim bitima)
+**k-means sa avx2x4 udaljenošću** (OpenMP + AVX2). Drugi redoslijed sabiranja u udaljenosti promijeni poneku dodjelu tačke klasteru, pa Lloydove iteracije odu malo drugim putem: centroidi nisu isti kao kod scalar. recall@10 (nprobe 32) pokazuje koliko to mijenja tačnost.
 
-| niti | k-means s | add s | × scalar k-means | isto kao sačuvani | najveća razlika centroida |
-|:---|---:|---:|---:|---:|---:|
-| 1 | 5,373 | 2,2964 | 7,74× | ne | 3,594 |
-| 16 | 1,006 | 0,4313 | 6,28× | ne | 3,594 |
+| niti | k-means s | add s | × scalar k-means | isto kao sačuvani | najveća razlika centroida | recall@10 | recall@10 scalar |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 5,946 | 2,4932 | 7,02× | ne | 3,594 | 0,9976 | 0,9975 |
+| 16 | 1,017 | 0,4380 | 6,27× | ne | 3,594 | 0,9976 | 0,9975 |

@@ -71,7 +71,7 @@ function Pokreni([string]$izlaz, [string]$maska, [string]$opis, [string[]]$argum
             $ok = if ($f[15] -eq $f[4]) { "identicno" } else { "IDENTICNO $($f[15])/$($f[4])" }
             "  {0:HH:mm:ss} {1,-15} niti {2,2} maska {3,-5} {4,-8} {5,8} s  {6,7} QPS  {7}" -f (Get-Date), $f[0], $f[6], $maska, $f[7], $f[8], $f[10], $ok
         } elseif ($r.StartsWith("BUILD|")) {
-            "  {0:HH:mm:ss} build niti {1,2} maska {2,-5} {3,-13} {4,-7} k-means {5} s, add {6} s, identicno sacuvanom {7}" -f (Get-Date), $f[2], $maska, $f[4], $f[5], $f[6], $f[7], $f[9]
+            "  {0:HH:mm:ss} build niti {1,2} maska {2,-5} {3,-13} {4,-7} k-means {5} s, add {6} s, identicno sacuvanom {7}, recall {8}" -f (Get-Date), $f[2], $maska, $f[4], $f[5], $f[6], $f[7], $f[9], $f[12]
         } else {
             "  {0:HH:mm:ss} mem niti {1,2} maska {2,-5} {3} GB/s" -f (Get-Date), $f[1], $maska, $f[3]
         }

@@ -115,6 +115,11 @@ namespace ann
         ThreadBlocks<double> shared_obj(1, threads * shared_stride, true);
         ThreadBlocks<double> shared_points(1, threads * shared_stride, true);
         std::vector<double> thread_obj(threads * line_doubles); // zbir niti, svaki u svojoj liniji
+        // Stvarna veličina tima zadnje dodjele. Može biti manja od `threads`
+        // (OMP_DYNAMIC, manja maska procesa, opterećenje), a tada blokovi niti
+        // koje nisu ušle u region drže sume prethodne iteracije: sabiraju se
+        // samo blokovi niti 0 .. team-1.
+        std::size_t team = threads;
 
         // Dodjela svih tačaka (paralelno). with_sums: i lokalne sume (ažuriranje
         // centroida); bez njih samo labela i udaljenost (konačna dodjela).
@@ -130,6 +135,8 @@ namespace ann
 #pragma omp parallel
             {
                 const auto t = static_cast<std::size_t>(omp_get_thread_num());
+                if (t == 0)
+                    team = static_cast<std::size_t>(omp_get_num_threads()); // čita se poslije barijere na kraju regiona
                 double* s = local_sums[t];
                 std::size_t* cnt = local_counts[t];
                 if (with_sums)
@@ -167,7 +174,7 @@ namespace ann
             }
             double objective = 0.0;
             double points = 0.0;
-            for (std::size_t t = 0; t < threads; ++t)
+            for (std::size_t t = 0; t < team; ++t)
             {
                 objective += thread_obj[t * line_doubles];
                 if (shared)
@@ -189,7 +196,7 @@ namespace ann
                 std::size_t count = 0;
                 double* sc = sums.data() + c * d;
                 std::fill(sc, sc + d, 0.0);
-                for (std::size_t t = 0; t < threads; ++t)
+                for (std::size_t t = 0; t < team; ++t)
                 {
                     count += local_counts[t][c];
                     const double* lt = local_sums[t] + c * d;

@@ -5,8 +5,11 @@
 #include "ivf_omp.hpp"
 #include "ivf_u8.hpp"
 #include "kmeans_omp.hpp"
+#include "omp_commands.hpp"
 #include "omp_config.hpp"
 
+#include <algorithm>
+#include <atomic>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -15,6 +18,15 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#include <process.h>
+#else
+#include <sys/wait.h>
+#endif
 
 namespace
 {
@@ -141,6 +153,53 @@ namespace
                "parse_layout / layout_name");
         expect(throws([] { ann::parse_layout("nepostoji"); }), "nepoznat raspored baca izuzetak");
     }
+
+#ifdef _WIN32
+    // Ako tim neke iteracije ima manje niti od omp_get_max_threads() (OMP_DYNAMIC
+    // i manja maska procesa; na Linuxu i opterećenje), lokalne sume niti koje ne
+    // uđu u region ne smiju ostati iz prethodne iteracije. Udaljenost na kraju
+    // prve dodjele suzi masku procesa na jedno jezgro, pa dalje iteracije dobiju
+    // tim od jedne niti (libgomp na Windowsu tada broji jezgra iz maske).
+    std::atomic<std::size_t> shrink_calls{ 0 };
+    std::size_t shrink_at = 0;
+
+    float l2_then_shrink_mask(const float* a, const float* b, std::size_t d)
+    {
+        if (shrink_calls.fetch_add(1) + 1 == shrink_at)
+            SetProcessAffinityMask(GetCurrentProcess(), 1);
+        return ann::l2_scalar(a, b, d);
+    }
+
+    void test_kmeans_omp_team_shrinks()
+    {
+        std::puts("OpenMP k-means: tim se smanji izmedju iteracija (OMP_DYNAMIC, manja maska procesa)");
+        DWORD_PTR process_mask = 0, system_mask = 0;
+        GetProcessAffinityMask(GetCurrentProcess(), &process_mask, &system_mask);
+        if (omp_get_num_procs() < 4)
+        {
+            std::puts("  (preskoceno: proces ima manje od 4 procesora)");
+            return;
+        }
+        const ann::FloatMatrix data = random_matrix(1001, 16, 5);
+        ann::KMeansParams p;
+        p.nlist = 20;
+        p.iterations = 4;
+        const ann::KMeansResult ref = ann::kmeans_train_seq(data, p);
+        p.dist = l2_then_shrink_mask;
+        bool same = true;
+        for (const ann::KMeansLayout layout : all_layouts)
+        {
+            shrink_calls = 0;
+            shrink_at = data.n * p.nlist; // zadnja udaljenost prve dodjele
+            omp_set_dynamic(1);
+            const ann::KMeansResult r = ann::kmeans_train_omp(data, p, { 4, ann::Schedule::Static, 0 }, layout);
+            omp_set_dynamic(0);
+            SetProcessAffinityMask(GetCurrentProcess(), process_mask);
+            same = same && same_kmeans(r, ref);
+        }
+        expect(same, "4 niti, pa tim od 1 niti od druge iteracije: centroidi i dalje bit-identicni (4 rasporeda)");
+    }
+#endif
 
     bool same_lists(const ann::IvfLists& a, const ann::IvfLists& b)
     {
@@ -323,7 +382,42 @@ namespace
         expect(throws([&] { ann::imbalance_factor(lists_with({ 0, 0, 0 })); }), "prazan indeks baca izuzetak");
     }
 
-    void test_omp_config()
+    constexpr const char* child_flag = "--dijete-omp-num-threads";
+
+    // Novi proces (ovaj program sa child_flag): mora početi sa 2 niti iz
+    // OMP_NUM_THREADS, a apply_omp sa threads = 3 mora dati tim od 3 niti.
+    int child_omp_num_threads()
+    {
+        const int at_start = omp_get_max_threads();
+        ann::apply_omp({ 3, ann::Schedule::Static, 0 });
+        int team = 0;
+#pragma omp parallel
+        {
+#pragma omp single
+            team = omp_get_num_threads();
+        }
+        std::printf("    novi proces: na pocetku %d niti, poslije apply_omp(3): max %d, tim %d\n", at_start,
+                    omp_get_max_threads(), team);
+        return at_start == 2 && omp_get_max_threads() == 3 && team == 3 ? 0 : 1;
+    }
+
+    int run_child_with_omp_num_threads_2(const char* self)
+    {
+#ifdef _WIN32
+        _putenv("OMP_NUM_THREADS=2");
+        const std::string quoted = "\"" + std::string(self) + "\""; // argv[0] djeteta, i kad putanja ima razmake
+        const intptr_t code = _spawnl(_P_WAIT, self, quoted.c_str(), child_flag, nullptr);
+        _putenv("OMP_NUM_THREADS=");
+        return static_cast<int>(code);
+#else
+        setenv("OMP_NUM_THREADS", "2", 1);
+        const int code = std::system(("\"" + std::string(self) + "\" " + child_flag).c_str());
+        unsetenv("OMP_NUM_THREADS");
+        return code != -1 && WIFEXITED(code) ? WEXITSTATUS(code) : -1;
+#endif
+    }
+
+    void test_omp_config(const char* self)
     {
         std::puts("OpenMP: konfiguracija (raspoređivanje, lista niti, broj niti)");
         expect(ann::parse_schedule("dynamic") == ann::Schedule::Dynamic &&
@@ -339,28 +433,38 @@ namespace
                    throws([] { ann::parse_thread_list("4-2"); }),
                "lista niti: 0, prazno i obrnut opseg bacaju izuzetak");
 
-        // OMP_NUM_THREADS u okruženju ne smije nadjačati izričit broj niti.
-#ifdef _WIN32
-        _putenv("OMP_NUM_THREADS=2");
-#else
-        setenv("OMP_NUM_THREADS", "2", 1);
-#endif
+        // OMP_NUM_THREADS u okruženju ne smije nadjačati izričit broj niti. libgomp
+        // čita okruženje samo pri pokretanju programa, pa se to provjerava u novom
+        // procesu (isti program, sa OMP_NUM_THREADS=2 u okruženju).
+        expect(run_child_with_omp_num_threads_2(self) == 0,
+               "novi proces sa OMP_NUM_THREADS=2: pocinje sa 2 niti, apply_omp(threads = 3) daje tim od 3");
         ann::apply_omp({ 3, ann::Schedule::Static, 0 });
-        expect(omp_get_max_threads() == 3, "apply_omp(threads = 3) ima prednost nad OMP_NUM_THREADS");
         ann::apply_omp({ 0, ann::Schedule::Dynamic, 4 });
         omp_sched_t kind;
         int chunk = 0;
         omp_get_schedule(&kind, &chunk);
         expect(omp_get_max_threads() == 3 && kind == omp_sched_dynamic && chunk == 4,
                "threads = 0 ne mijenja broj niti; raspoređivanje dynamic, komad 4");
+
+        // mem-bench: dynamic sa velikim komadima. Kod static svaka nit dobije isti
+        // dio bafera, pa na hibridnom procesoru najsporija (E) nit određuje vrijeme
+        // i dodavanje E-jezgara može smanjiti izmjerenu propusnost.
+        const ann::OmpConfig mem = ann::cli::mem_bench_config(6);
+        expect(mem.threads == 6 && mem.schedule == ann::Schedule::Dynamic && mem.chunk >= 4096,
+               "mem-bench: dynamic raspoređivanje sa velikim komadima (>= 4096 elemenata)");
     }
 }
 
-int main()
+int main(int argc, char** argv)
 {
-    test_omp_config();
+    if (argc > 1 && std::string(argv[1]) == child_flag)
+        return child_omp_num_threads();
+    test_omp_config(argv[0]);
     test_kmeans_omp_identical();
     test_kmeans_omp_deterministic();
+#ifdef _WIN32
+    test_kmeans_omp_team_shrinks();
+#endif
     test_ivf_omp_add_identical();
     test_imbalance_factor();
     test_ivf_omp_search_identical();

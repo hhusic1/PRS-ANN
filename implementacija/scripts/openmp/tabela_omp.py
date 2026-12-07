@@ -29,7 +29,7 @@ POLJA = {
     "OMP": "varijanta,skup,nlist,nprobe,nq,ponavljanja,niti,raspored,medijan,minimum,qps,skenirano,ns,gbps,"
            "recall,identicno,procesora".split(","),
     "BUILD": "skup,nlist,niti,raspored,raspored_suma,udaljenost,kmeans_s,add_s,imbalance,identicno_sacuvanom,"
-             "max_razlika,procesora".split(","),
+             "max_razlika,procesora,recall".split(","),  # recall: novi redovi (stari ga nemaju, "–")
     "MEM": "mb,niti,medijan_s,gbps,procesora".split(","),
 }
 RASPOREDI_SUMA = ["padded", "unpadded", "shared", "shared-padded"]
@@ -313,7 +313,7 @@ def sekcija_memorija(skup):
             red.append(f"{z(g, 1)} ({z(g / pun[n] * 100, 0, ' %')})" if g else "–")
         rows.append(red)
     out = ["## (f) Propusnost memorije", "", *stanje(s),
-           "`mem-bench`: cjelobrojni zbir bafera od 1024 MB (vektorizovan, static), čisto čitanje iz memorije. Pretraga: GB/s skeniranih vektora iz serije "
+           "`mem-bench`: cjelobrojni zbir bafera od 1024 MB (vektorizovan; dynamic sa komadima od 256 KB, da brža jezgra uzmu više posla), čisto čitanje iz memorije. Pretraga: GB/s skeniranih vektora iz serije "
            "skaliranje i, u zagradi, udio propusnosti platforme pri istom broju niti.", ""]
     return out + tabela(["niti", "jezgra", "mem-bench GB/s", "mem-bench puna maska"] + [f"{v} GB/s" for v in var], rows)
 
@@ -389,8 +389,8 @@ def sekcija_kmeans(skup):
         r = po[n]
         rows.append([n, r["opis"], z(r["kmeans_s"], 3), z(po[1]["kmeans_s"] / r["kmeans_s"] if 1 in po else None, 2, "×"),
                      z(r["add_s"], 4), z(po[1]["add_s"] / r["add_s"] if 1 in po else None, 2, "×"),
-                     r["identicno_sacuvanom"]])
-    out += tabela(["niti", "jezgra", "k-means s", "S k-means", "add s", "S add", "identično"], rows)
+                     r["identicno_sacuvanom"], z(r.get("recall"), 4)])
+    out += tabela(["niti", "jezgra", "k-means s", "S k-means", "add s", "S add", "identično", "recall@10"], rows)
     out += ["**Lažno dijeljenje: raspored suma po niti** (k-means s, medijan)", "",
             "padded = blok suma svake niti poravnat na 64 B; unpadded = blokovi namjerno pomjereni van poravnanja; "
             "shared = brojači i funkcija cilja svih niti jedan do drugog, ažurirani za svaku tačku; shared-padded = "
@@ -411,11 +411,16 @@ def sekcija_kmeans(skup):
     out += tabela(["raspored suma"] + [f"{n} niti, {rsp} ({m})" for m, n, rsp in kolone], rows)
     av = s.svi("BUILD", udaljenost="avx2x4")
     if av:
-        out += ["**k-means sa avx2x4 udaljenošću** (OpenMP + AVX2; može se razlikovati u zadnjim bitima)", ""]
-        out += tabela(["niti", "k-means s", "add s", f"× scalar k-means", "isto kao sačuvani", "najveća razlika centroida"],
+        out += ["**k-means sa avx2x4 udaljenošću** (OpenMP + AVX2). Drugi redoslijed sabiranja u udaljenosti "
+                "promijeni poneku dodjelu tačke klasteru, pa Lloydove iteracije odu malo drugim putem: centroidi "
+                "nisu isti kao kod scalar. recall@10 (nprobe 32) pokazuje koliko to mijenja tačnost.", ""]
+        osnovni_recall = po[max(po)].get("recall") if po else None
+        out += tabela(["niti", "k-means s", "add s", f"× scalar k-means", "isto kao sačuvani", "najveća razlika centroida",
+                       "recall@10", "recall@10 scalar"],
                       [[r["niti"], z(r["kmeans_s"], 3), z(r["add_s"], 4),
                         z(po[r["niti"]]["kmeans_s"] / r["kmeans_s"] if r["niti"] in po else None, 2, "×"),
-                        r["identicno_sacuvanom"], z(r["max_razlika"], 3)] for r in av])
+                        r["identicno_sacuvanom"], z(r["max_razlika"], 3), z(r.get("recall"), 4),
+                        z(osnovni_recall, 4)] for r in av])
     return out
 
 
