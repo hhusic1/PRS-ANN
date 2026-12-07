@@ -1,0 +1,31 @@
+Function,CPU Time,CPU Time:Effective Time,CPU Time:Spin Time,CPU Time:Overhead Time,Wait Time,Wait Time:Idle,Wait Time:Poor,Wait Time:Ok,Wait Time:Ideal,Wait Time:Over,Wait Count,Module,Function (Full),Source File,Start Address
+ann::l2_avx2_fma4,80.574372,80.574372,0.0,0.0,,,,,,,,prs_ann.exe,"ann::l2_avx2_fma4(float const*, float const*, unsigned long long)",l2_avx2.cpp,0x140008de0
+func@0x1400212b0,1.614815,1.614815,0.0,0.0,,,,,,,,prs_ann.exe,func@0x1400212b0,[Unknown],0x1400212b0
+read,1.014333,0.904050,0.110282,0.0,1.314509,0.513639,0.800870,0.0,0.0,0.0,3662,ucrtbase.dll,read,[Unknown],0x180007b70
+memcmp,0.134700,0.134700,0.0,0.0,,,,,,,,ucrtbase.dll,memcmp,[Unknown],0x1800ee1d0
+NtCreateUserProcess,0.105018,0.105018,0.0,0.0,,,,,,,,ntdll.dll,NtCreateUserProcess,[Unknown],0x180167e30
+WaitForMultipleObjects,0.096803,0.0,0.096803,0.0,,,,,,,,KERNELBASE.dll,WaitForMultipleObjects,[Unknown],0x18001aa10
+aligned_free,0.075065,0.075065,0.0,0.0,,,,,,,,ucrtbase.dll,aligned_free,[Unknown],0x18006a800
+ann::better,0.040528,0.040528,0.0,0.0,,,,,,,,prs_ann.exe,"ann::better(ann::Neighbor const&, ann::Neighbor const&)",topk.hpp,0x14006ff90
+ann::select_probes,0.037753,0.037753,0.0,0.0,,,,,,,,prs_ann.exe,"ann::select_probes(float const*, ann::FloatMatrix const&, float (*)(float const*, float const*, unsigned long long), unsigned long long, std::vector<ann::Neighbor, std::allocator<ann::Neighbor>>&)",ivf_seq.cpp,0x14000dab0
+memcpy,0.032456,0.032456,0.0,0.0,,,,,,,,ucrtbase.dll,memcpy,[Unknown],0x1800ee2d0
+func@0x14006a090,0.017536,0.017536,0.0,0.0,,,,,,,,prs_ann.exe,func@0x14006a090,[Unknown],0x14006a090
+NtWaitForSingleObject,0.016547,0.0,0.016547,0.0,,,,,,,,ntdll.dll,NtWaitForSingleObject,[Unknown],0x1801664a0
+func@0x14003c430,0.008833,0.008833,0.0,0.0,,,,,,,,prs_ann.exe,func@0x14003c430,[Unknown],0x14003c430
+func@0x1400ebd40,0.008305,0.008305,0.0,0.0,,,,,,,,prs_ann.exe,func@0x1400ebd40,[Unknown],0x1400ebd40
+read_rows<float>,0.007340,0.007340,0.0,0.0,,,,,,,,prs_ann.exe,read_rows<float>,dataset.cpp,0x1400043b0
+NtAlpcSendWaitReceivePort,0.006534,0.006534,0.0,0.0,,,,,,,,ntdll.dll,NtAlpcSendWaitReceivePort,[Unknown],0x1801675d0
+func@0x180061c88,0.006299,0.006299,0.0,0.0,0.033397,0.033397,0.0,0.0,0.0,0.0,4,ucrtbase.dll,func@0x180061c88,[Unknown],0x180061c88
+func@0x1400681d8,0.003643,0.003643,0.0,0.0,,,,,,,,prs_ann.exe,func@0x1400681d8,[Unknown],0x1400681d8
+LoadLibraryExW,0.003476,0.003476,0.0,0.0,,,,,,,,KERNELBASE.dll,LoadLibraryExW,[Unknown],0x180019530
+[pincrt.dll],0.002088,0.002088,0.0,0.0,,,,,,,,pincrt.dll,[pincrt.dll],[Unknown],0x0
+ann::cli::run_omp_bench,0.000032,0.000032,0.0,0.0,,,,,,,,prs_ann.exe,"ann::cli::run_omp_bench(std::filesystem::__cxx11::path const&, unsigned long long, unsigned long long, unsigned long long, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, bool)",commands.cpp,0x14001b9d0
+WaitForMultipleObjects,0.000012,0.0,0.000012,0.0,,,,,,,,KERNEL32.DLL,WaitForMultipleObjects,[Unknown],0x180057150
+func@0x180044ec4,0.000010,0.000010,0.0,0.0,,,,,,,,Wldp.dll,func@0x180044ec4,[Unknown],0x180044ec4
+[Unknown],,,,,0.101626,0.080674,0.020953,0.0,0.0,0.0,9,[Unknown],[Unknown],[Unknown],[Unknown]
+SetUnhandledExceptionFilter,,,,,0.000355,0.000355,0.0,0.0,0.0,0.0,1,KERNELBASE.dll,SetUnhandledExceptionFilter,[Unknown],0x1800e9da0
+func@0x14000fb18,,,,,13.328528,1.269839,12.058689,0.0,0.0,0.0,1,cmd.exe,func@0x14000fb18,[Unknown],0x14000fb18
+func@0x140068880,,,,,0.827636,0.168374,0.659262,0.0,0.0,0.0,150,prs_ann.exe,func@0x140068880,[Unknown],0x140068880
+func@0x140069ab0,,,,,0.009718,0.0,0.009718,0.0,0.0,0.0,43,prs_ann.exe,func@0x140069ab0,[Unknown],0x140069ab0
+func@0x14006c340,,,,,0.000022,0.000022,0.0,0.0,0.0,0.0,7,prs_ann.exe,func@0x14006c340,[Unknown],0x14006c340
+func@0x180043860,,,,,0.000005,0.000005,0.0,0.0,0.0,0.0,1,bcryptPrimitives.dll,func@0x180043860,[Unknown],0x180043860

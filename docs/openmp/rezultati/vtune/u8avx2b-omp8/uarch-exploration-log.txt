@@ -1,0 +1,594 @@
+﻿vtune: Collection started. To stop the collection, either press CTRL-C or enter from another console window: vtune -r C:\Users\User\AppData\Local\prs-vtune\u8avx2b-omp8-uarch-exploration -command stop.
+Skup:      sift, base = 1000000, upita = 1000, d = 128, procesora dostupno = 8
+Indeks:    ucitan iz data/sift\sift_ivf_nlist256_seed20261107.bin
+
+niti = 8 (dynamic): medijan 0.4042 s, minimum 0.3748 s, QPS 2473.7, 41.41 GB/s, Recall@10 0.9975, identicno 1000 / 1000
+CSV-OMP: u8avx2b,sift,256,32,1000,24,8,dynamic,0.404245,0.374835,2473.7,130769,3.085,41.407,0.9975,1000,8
+vtune: Collection stopped.
+vtune: Using result path `C:\Users\User\AppData\Local\prs-vtune\u8avx2b-omp8-uarch-exploration'
+System.Management.Automation.RemoteException
+vtune: Executing actions  0 %                                                  
+vtune: Executing actions  0 % Finalizing results                               
+vtune: Executing actions  0 % Finalizing the result                            
+vtune: Executing actions  0 % Clearing the database                            
+vtune: Executing actions  7 % Clearing the database                            
+vtune: Executing actions  7 % Loading raw data to the database                 
+vtune: Executing actions  7 % Loading 'systemcollector-12428-DESKTOP-3C81MFD.sc
+vtune: Executing actions 12 % Loading 'systemcollector-12428-DESKTOP-3C81MFD.sc
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Loading 'sep5ee4.20261207T152613.157936.tb7' file
+vtune: Executing actions 12 % Updating precomputed scalar metrics              
+vtune: Executing actions 14 % Updating precomputed scalar metrics              
+vtune: Executing actions 14 % Processing profile metrics and debug information 
+vtune: Executing actions 19 % Processing profile metrics and debug information 
+vtune: Executing actions 19 % Setting data model parameters                    
+vtune: Executing actions 19 % Resolving module symbols                         
+vtune: Executing actions 19 % Resolving information for `kernel32.dll'         
+vtune: Executing actions 19 % Resolving information for `dxgmms2.sys'          
+vtune: Executing actions 19 % Resolving information for `wdfilter.sys'         
+vtune: Executing actions 19 % Resolving information for `kernelbase.dll'       
+vtune: Executing actions 19 % Resolving information for `fileinfo.sys'         
+vtune: Executing actions 19 % Resolving information for `mtkwl6ex.sys'         
+vtune: Executing actions 19 % Resolving information for `faceit_ac.sys'        
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\kernel32.dll'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\dxgmms2.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 19 % Resolving information for `stornvme.sys'         
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\wd\wdfilter.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\fileinfo.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 19 % Resolving information for `wdf01000.sys'         
+vtune: Executing actions 19 % Resolving information for `nvlddmkm.sys'         
+vtune: Executing actions 19 % Resolving information for dangling locations     
+vtune: Executing actions 19 % Resolving information for `cng.sys'              
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\driverstore\filerepository\mtkwl6ex.inf_amd64_f698a1260525f27b\mtkwl6ex.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\kernelbase.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `cng.sys'              
+vtune: Executing actions 20 % Resolving information for `msvcp_win.dll'        
+vtune: Executing actions 20 % Resolving information for `iorate.sys'           
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\stornvme.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `igdkmdn64.sys'        
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\wdf01000.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\cng.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `prs_ann.exe'          
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\msvcp_win.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `msvcrt.dll'           
+vtune: Executing actions 20 % Resolving information for `ucrtbase.dll'         
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\iorate.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\program files\faceit ac\faceit_ac.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `ci.dll'               
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\msvcrt.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `dxgkrnl.sys'          
+vtune: Executing actions 20 % Resolving information for `vgk.sys'              
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\ucrtbase.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `bindflt.sys'          
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\ci.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `wof.sys'              
+vtune: Executing actions 20 % Resolving information for `ndis.sys'             
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\driverstore\filerepository\nvhm.inf_amd64_fc65fff9472a8323\nvlddmkm.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\driverstore\filerepository\41_hp_adl-p_iigd_dch.inf_amd64_ac129e059a032af3\igdkmdn64.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\dxgkrnl.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 21 % Resolving information for `ndis.sys'             
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\bindflt.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 21 % Resolving information for `ntfs.sys'             
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\wof.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 21 % Resolving information for `ntdll.dll'            
+vtune: Executing actions 21 % Resolving information for `storport.sys'         
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\ndis.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 21 % Resolving information for `combase.dll'          
+vtune: Warning: Cannot locate debugging information for file `c:\program files\riot vanguard\vgk.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\ntfs.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\ntdll.dll'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\storport.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\combase.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 21 % Resolving information for `gameflt.sys'          
+vtune: Executing actions 21 % Resolving information for `volume.sys'           
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\driverstore\filerepository\gameflt.inf_amd64_d2c1f8a33143122f\gameflt.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 21 % Resolving information for `partmgr.sys'          
+vtune: Executing actions 21 % Resolving information for `wldp.dll'             
+vtune: Executing actions 21 % Resolving information for `fvevol.sys'           
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\volume.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 21 % Resolving information for `ntoskrnl.exe'         
+vtune: Executing actions 21 % Resolving information for `cldflt.sys'           
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\partmgr.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 22 % Resolving information for `cldflt.sys'           
+vtune: Executing actions 22 % Resolving information for `luafv.sys'            
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\wldp.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 22 % Resolving information for `fltmgr.sys'           
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\fvevol.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\cldflt.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 22 % Resolving information for `wpprecorder.sys'      
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\luafv.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 22 % Resolving information for `intelppm.sys'         
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\ntoskrnl.exe'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\fltmgr.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\wpprecorder.sys'.
+vtune: Warning: Cannot locate debugging information for file `c:\windows\system32\drivers\intelppm.sys'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 23 % Resolving information for `intelppm.sys'         
+vtune: Executing actions 23 % Resolving bottom user stack information          
+vtune: Executing actions 23 % Resolving thread name information                
+vtune: Executing actions 24 % Resolving thread name information                
+vtune: Executing actions 24 % Resolving call target names for dynamic code     
+vtune: Executing actions 25 % Resolving call target names for dynamic code     
+vtune: Executing actions 25 % Resolving interrupt name information             
+vtune: Executing actions 26 % Resolving interrupt name information             
+vtune: Executing actions 26 % Processing profile metrics and debug information 
+vtune: Executing actions 27 % Processing profile metrics and debug information 
+vtune: Executing actions 28 % Processing profile metrics and debug information 
+vtune: Executing actions 29 % Processing profile metrics and debug information 
+vtune: Executing actions 30 % Processing profile metrics and debug information 
+vtune: Executing actions 30 % Setting data model parameters                    
+vtune: Executing actions 30 % Precomputing frequently used data                
+vtune: Executing actions 30 % Precomputing frequently used data                
+vtune: Executing actions 31 % Precomputing frequently used data                
+vtune: Executing actions 32 % Precomputing frequently used data                
+vtune: Executing actions 33 % Precomputing frequently used data                
+vtune: Executing actions 34 % Precomputing frequently used data                
+vtune: Executing actions 35 % Precomputing frequently used data                
+vtune: Executing actions 36 % Precomputing frequently used data                
+vtune: Executing actions 36 % Updating precomputed scalar metrics              
+vtune: Executing actions 37 % Updating precomputed scalar metrics              
+vtune: Executing actions 37 % Discarding redundant overtime data               
+vtune: Executing actions 39 % Discarding redundant overtime data               
+vtune: Executing actions 39 % Saving the result                                
+vtune: Executing actions 41 % Saving the result                                
+vtune: Executing actions 42 % Saving the result                                
+vtune: Executing actions 50 % Saving the result                                
+vtune: Executing actions 50 % Generating a report                              
+vtune: Executing actions 50 % Setting data model parameters                    
+vtune: Executing actions 75 % Setting data model parameters                    
+Elapsed Time: 11.632s
+    Clockticks: 261,451,480,000
+        Performance-core (P-core): 261,016,080,000
+        Efficient-core (E-core): 435,400,000
+    Instructions Retired: 228,149,600,000
+        Performance-core (P-core): 227,533,820,000
+        Efficient-core (E-core): 615,780,000
+    CPI Rate: 1.146
+     | The CPI may be too high. This could be caused by issues such as memory
+     | stalls, instruction starvation, branch misprediction or long latency
+     | instructions. Explore the other hardware-related metrics to identify what
+     | is causing high CPI.
+     |
+        Performance-core (P-core): 1.147
+         | The CPI may be too high. This could be caused by issues such as
+         | memory stalls, instruction starvation, branch misprediction or long
+         | latency instructions. Explore the other hardware-related metrics to
+         | identify what is causing high CPI.
+         |
+        Efficient-core (E-core): 0.707
+         | The CPI may be too high. This could be caused by issues such as
+         | memory stalls, instruction starvation, branch misprediction or long
+         | latency instructions. Explore the other hardware-related metrics to
+         | identify what is causing high CPI.
+         |
+    MUX Reliability: 0.999
+    Performance-core (P-core)
+        Retiring: 32.6% of Pipeline Slots
+            Light Operations: 28.3% of Pipeline Slots
+                FP Arithmetic: 1.2% of uOps
+                    FP x87: 0.0% of uOps
+                    FP Scalar: 1.2% of uOps
+                    FP Vector: 0.0% of uOps
+                        128-bit FP Vector: 0.0% of uOps
+                        256-bit FP Vector: 0.0% of uOps
+                Integer Operations: 31.8% of uOps
+                    128-bit Integer Vector Operations: 0.3% of uOps
+                    256-bit Vector Operations: 31.5% of uOps
+                Memory Operations: 6.2% of Pipeline Slots
+                Fused Instructions: 0.6% of Pipeline Slots
+                Non Fused Branches: 1.5% of Pipeline Slots
+                Other: 0.0% of Pipeline Slots
+                    Nop Instructions: 0.1% of Pipeline Slots
+                    Shuffles_256b: 0.0% of Pipeline Slots
+            Heavy Operations: 4.3% of Pipeline Slots
+                Few Uops Instructions: 4.3% of Pipeline Slots
+                Microcode Sequencer: 0.0% of Pipeline Slots
+                    Assists: 0.0% of Pipeline Slots
+                        Page Faults: 0.0% of Pipeline Slots
+                        FP Assists: 0.0% of Pipeline Slots
+                        AVX Assists: 0.0% of Pipeline Slots
+                    CISC: 0.0% of Pipeline Slots
+        Front-End Bound: 8.6% of Pipeline Slots
+            Front-End Latency: 6.5% of Pipeline Slots
+                ICache Misses: 0.3% of Clockticks
+                    Code L2 Hit: 0.0% of Clockticks
+                    Code L2 Miss: 0.4% of Clockticks
+                ITLB Misses: 0.3% of Clockticks
+                    Code STLB Hit: 0.2% of Clockticks
+                    Code STLB Miss: 0.1% of Clockticks
+                        Code STLB Miss 4K: 0.0% of Clockticks
+                        Code STLB Miss 2M: 0.0% of Clockticks
+                Branch Resteers: 0.2% of Clockticks
+                    Mispredicts Resteers: 0.0% of Clockticks
+                    Clears Resteers: 0.2% of Clockticks
+                    Unknown Branches: 0.0% of Clockticks
+                MS Switches: 0.0% of Clockticks
+                Length Changing Prefixes: 0.0% of Clockticks
+                DSB Switches: 0.2% of Clockticks
+            Front-End Bandwidth: 2.1% of Pipeline Slots
+                Front-End Bandwidth MITE: 0.4% of Pipeline Slots
+                    Decoder-0 Alone: 0.1% of Pipeline Slots
+                Front-End Bandwidth DSB: 4.2% of Pipeline Slots
+                Front-End Bandwidth LSD: 0.5% of Pipeline Slots
+                MS: 0.1% of Pipeline Slots
+                (Info) DSB Coverage: 78.1%
+                (Info) LSD Coverage: 11.7%
+                (Info) DSB Misses: 1.3% of Pipeline Slots
+        Bad Speculation: 1.6% of Pipeline Slots
+            Branch Mispredict: 0.2% of Pipeline Slots
+                Other Mispredicts: 0.2% of Pipeline Slots
+            Machine Clears: 1.4% of Pipeline Slots
+                Other Nukes: 1.4% of Pipeline Slots
+        Back-End Bound: 57.2% of Pipeline Slots
+         | A significant portion of pipeline slots are remaining empty. When
+         | operations take too long in the back-end, they introduce bubbles in
+         | the pipeline that ultimately cause fewer pipeline slots containing
+         | useful work to be retired per cycle than the machine is capable to
+         | support. This opportunity cost results in slower execution. Long-
+         | latency operations like divides and memory operations can cause this,
+         | as can too many operations being directed to a single execution port
+         | (for example, more multiply operations arriving in the back-end per
+         | cycle than the execution unit can support).
+         |
+            Memory Bound: 41.7% of Pipeline Slots
+             | The metric value is high. This can indicate that the significant
+             | fraction of execution pipeline slots could be stalled due to
+             | demand memory load and stores. Use Memory Access analysis to have
+             | the metric breakdown by memory hierarchy, memory bandwidth
+             | information, correlation by memory objects.
+             |
+                L1 Bound: 2.4% of Clockticks
+                    DTLB Overhead: 1.4% of Clockticks
+                        Load STLB Hit: 0.3% of Clockticks
+                        Load STLB Miss: 1.0% of Clockticks
+                            Load STLB Miss 4K: 1.0% of Clockticks
+                            Load STLB Miss 2M: 0.0% of Clockticks
+                            Load STLB Miss 1G: 0.0% of Clockticks
+                    Loads Blocked by Store Forwarding: 0.0% of Clockticks
+                    L1 Latency Dependency: 5.6% of Clockticks
+                    Lock Latency: 0.0% of Clockticks
+                    Split Loads: 0.0% of Clockticks
+                    FB Full: 0.5% of Clockticks
+                L2 Bound: 0.8% of Clockticks
+                    L2 Hit Latency: 14.0% of Clockticks
+                L3 Bound: 23.5% of Clockticks
+                 | This metric shows how often CPU was stalled on L3 cache, or
+                 | contended with a sibling Core. Avoiding cache misses (L2
+                 | misses/L3 hits) improves the latency and increases
+                 | performance.
+                 |
+                    L3 Latency: 2.8% of Clockticks
+                    SQ Full: 21.9% of Clockticks
+                     | This metric measures fraction of cycles where the Super
+                     | Queue (SQ) was full taking into account all request-types
+                     | and both hardware SMT threads. The Super Queue is used
+                     | for requests to access the L2 cache or to go out to the
+                     | Uncore.
+                     |
+                DRAM Bound: 29.9% of Clockticks
+                 | This metric shows how often CPU was stalled on the main
+                 | memory (DRAM). Caching typically improves the latency and
+                 | increases performance.
+                 |
+                    Memory Bandwidth: 83.5% of Clockticks
+                     | Issue: A significant fraction of cycles was stalled due
+                     | to approaching bandwidth limits of the main memory
+                     | (DRAM).
+                     | 
+                     | Tips: Improve data accesses to reduce cacheline transfers
+                     | from/to memory using these possible techniques:
+                     |     - Consume all bytes of each cacheline before it is
+                     |       evicted (for example, reorder structure elements
+                     |       and split non-hot ones).
+                     |     - Merge compute-limited and bandwidth-limited loops.
+                     |     - Use NUMA optimizations on a multi-socket system.
+                     | 
+                     | Note: software prefetches do not help a bandwidth-limited
+                     | application.
+                     |
+                    Memory Latency: 8.9% of Clockticks
+                Store Bound: 0.0% of Clockticks
+                    Store Latency: 0.7% of Clockticks
+                    Split Stores: 0.0%
+                    DTLB Store Overhead: 0.4% of Clockticks
+                        Store STLB Hit: 0.2% of Clockticks
+                        Store STLB Miss: 0.2% of Clockticks
+                            Store STLB Miss 4K: 0.0% of Clockticks
+                            Store STLB Miss 2M: 0.0% of Clockticks
+                            Store STLB Miss 1G: 0.0% of Clockticks
+            Core Bound: 15.5% of Pipeline Slots
+             | This metric represents how much Core non-memory issues were of a
+             | bottleneck. Shortage in hardware compute resources, or
+             | dependencies software's instructions are both categorized under
+             | Core Bound. Hence it may indicate the machine ran out of an OOO
+             | resources, certain execution units are overloaded or dependencies
+             | in program's data- or instruction- flow are limiting the
+             | performance (e.g. FP-chained long-latency arithmetic operations).
+             |
+                Divider: 0.0% of Clockticks
+                    FP Divider: 0.0% of Clockticks
+                    INT Divider: 0.0% of Clockticks
+                Serializing Operations: 0.5% of Clockticks
+                    Slow Pause: 0.0% of Clockticks
+                    C01 Wait: 0.0% of Clockticks
+                    C02 Wait: 0.0% of Clockticks
+                    Memory Fence: 0.0% of Clockticks
+                Port Utilization: 24.6% of Clockticks
+                 | Issue: A significant fraction of cycles was stalled due to
+                 | Core non-divider-related issues.
+                 | 
+                 | Tips: Use vectorization to reduce pressure on the execution
+                 | ports as multiple elements are calculated with same uOp.
+                 |
+                    Cycles of 0 Ports Utilized: 0.0% of Clockticks
+                        Mixing Vectors: 0.0% of Clockticks
+                    Cycles of 1 Port Utilized: 19.0% of Clockticks
+                    Cycles of 2 Ports Utilized: 11.3% of Clockticks
+                    Cycles of 3+ Ports Utilized: 11.8% of Clockticks
+                        ALU Operation Utilization: 25.9% of Clockticks
+                            Port 0: 30.2% of Clockticks
+                            Port 1: 30.1% of Clockticks
+                            Port 6: 19.7% of Clockticks
+                        Load Operation Utilization: 12.3% of Clockticks
+                        Store Operation Utilization: 2.8% of Clockticks
+                    Vector Capacity Usage (FPU): 6.2%
+    Efficient-core (E-core)
+        Retiring: 37.5% of Pipeline Slots
+            Arith Ops: 30.7% of Pipeline Slots
+                Non Divider: 30.7% of Pipeline Slots
+                FP Divide: 0.0% of Pipeline Slots
+                Int Divider: 0.0% of Pipeline Slots
+            Mem Ops: 6.8% of Pipeline Slots
+                Loads: 4.4% of Pipeline Slots
+                Stores: 2.3% of Pipeline Slots
+        Front-End Bound: 24.6% of Pipeline Slots
+         | Issue: A significant portion of Pipeline Slots is remaining empty due
+         | to issues in the Front-End.
+         | 
+         | Tips:  Make sure the code working size is not too large, the code
+         | layout does not require too many memory accesses per cycle to get
+         | enough instructions for filling four pipeline slots, or check for
+         | microcode assists.
+         |
+            IFetch Latency: 13.6% of Pipeline Slots
+                ICache Misses: 8.1% of Pipeline Slots
+                ITLB Misses: 3.3% of Pipeline Slots
+                BACLEARS: 2.6% of Pipeline Slots
+                Branch Resteers: 0.0% of Pipeline Slots
+            IFetch Bandwidth: 11.0% of Pipeline Slots
+             | This metric represents a fraction of slots that were not
+             | delivered by the frontend due to frontend bandwidth restrictions
+             | due to decode, predecode, cisc, and other limitations.
+             |
+                Cisc: 6.2% of Pipeline Slots
+                 | A significant percentage of issue slots were not delivered by
+                 | the frontend due to microcode sequencer (MS).
+                 |
+                Decode: 8.1% of Pipeline Slots
+                 | A significant percentage of issue slots were not delivered by
+                 | the frontend due to decode stall.
+                 |
+                Pre-Decode Wrong: 0.4% of Pipeline Slots
+                Front-End Other: 2.6% of Pipeline Slots
+        Bad Speculation: 0.0% of Pipeline Slots
+            Branch Mispredict: 7.3% of Pipeline Slots
+            Machine Clears: 0.0% of Pipeline Slots
+                Ucode_Assist: 0.0% of Pipeline Slots
+                Machine_Restart: 0.0% of Pipeline Slots
+        Back-End Bound: 41.2% of Pipeline Slots
+         | A significant portion of pipeline slots are remaining empty. When
+         | operations take too long in the back-end, they introduce bubbles in
+         | the pipeline that ultimately cause fewer pipeline slots containing
+         | useful work to be retired per cycle than the machine is capable to
+         | support. This opportunity cost results in slower execution. Long-
+         | latency operations like divides and memory operations can cause this,
+         | as can too many operations being directed to a single execution port
+         | (for example, more multiply operations arriving in the back-end per
+         | cycle than the execution unit can support).
+         |
+            Memory Subsystem Bound: 8.8% of Clockticks
+                L2 Bound: 6.6% of Clockticks
+                L2 Miss: 5.1% of Clockticks
+                    L3 Bound: 1.5% of Clockticks
+                    Memory Bound: 3.7% of Clockticks
+            Core Bound: 32.3% of Pipeline Slots
+             | This metric represents how much Core non-memory issues were of a
+             | bottleneck. Shortage in hardware compute resources, or
+             | dependencies software's instructions are both categorized under
+             | Core Bound. Hence it may indicate the machine ran out of an OOO
+             | resources, certain execution units are overloaded or dependencies
+             | in program's data- or instruction- flow are limiting the
+             | performance (e.g. FP-chained long-latency arithmetic operations).
+             |
+                Serializing Operations: 12.9% of Pipeline Slots
+                 | A significant fraction of cycles was spent handling
+                 | serializing operations. Instructions like CPUID, WRMSR, or
+                 | LFENCE serialize the out-of-order execution, which may limit
+                 | performance.
+                 |
+                    Pause: 0.3% of Pipeline Slots
+                    TPause: 0.0% of Pipeline Slots
+                L1 Bound: 12.9% of Clockticks
+                 | This metric estimates how often the CPU was stalled without
+                 | loads missing the L1 Data (L1D) cache. The L1D cache
+                 | typically has the shortest latency. However, in certain cases
+                 | like loads blocked on older stores, a load might suffer due
+                 | to high latency even though it is being satisfied by the L1D.
+                 | Another example is loads who miss in the TLB. These cases are
+                 | characterized by execution unit stalls, while some non-
+                 | completed demand load live in the machine without having that
+                 | demand load missing the L1 cache.
+                 |
+                RB Bound: 0.0% of Pipeline Slots
+                Store Bound: 0.2% of Pipeline Slots
+                Execution Bound: 6.1% of Pipeline Slots
+                Allocation Bound: 0.4% of Pipeline Slots
+                    Allocation Restriction: 0.4% of Pipeline Slots
+        Info Metrics
+            Stores Bound: 0.002
+            Load Bound: 0.217
+    Average CPU Frequency: 3.388 GHz
+    Total Thread Count: 11
+    Paused Time: 0s
+Effective Physical Core Utilization: 28.4% (3.410 out of 12)
+ | The metric value is low, which may signal a poor physical CPU cores
+ | utilization caused by:
+ |     - load imbalance
+ |     - threading runtime overhead
+ |     - contended synchronization
+ |     - thread/process underutilization
+ |     - incorrect affinity that utilizes logical cores instead of physical
+ |       cores
+ | Explore sub-metrics to estimate the efficiency of MPI and OpenMP parallelism
+ | or run the Locks and Waits analysis to identify parallel bottlenecks for
+ | other parallel runtimes.
+ |
+    Effective Logical Core Utilization: 41.5% (6.634 out of 16)
+     | The metric value is low, which may signal a poor logical CPU cores
+     | utilization. Consider improving physical core utilization as the first
+     | step and then look at opportunities to utilize logical cores, which in
+     | some cases can improve processor throughput and overall performance of
+     | multi-threaded applications.
+     |
+Collection and Platform Info
+    Application Command Line: cmd.exe "/c" "start" "/b" "/wait" "/affinity" "FF" "<repo>\implementacija\build\provjera\prs_ann.exe" "omp-bench" "data/sift" "256" "32" "1000" "24" "u8avx2b" "8" "dynamic" "0" 
+    Operating System: Microsoft Windows 11
+    Computer Name: DESKTOP-3C81MFD
+    Result Size: 120.5 MB 
+    Collection start time: 14:26:14 07/12/2026 UTC
+    Collection stop time: 14:26:25 07/12/2026 UTC
+    Collector Type: Event-based sampling driver
+    CPU
+        Name: Intel(R) microarchitecture code named Alderlake-P
+        Frequency: 3.110 GHz
+        Logical CPU Count: 16
+        Cache Allocation Technology
+            Level 2 capability: not detected
+            Level 3 capability: not detected
+
+If you want to skip descriptions of detected performance issues in the report,
+enter: vtune -report summary -report-knob show-issues=false -r <my_result_dir>.
+Alternatively, you may view the report in the csv format: vtune -report
+<report_name> -format=csv.
+vtune: Executing actions 75 % Generating a report                              
+vtune: Executing actions 100 % Generating a report                             
+vtune: Executing actions 100 % done                                            

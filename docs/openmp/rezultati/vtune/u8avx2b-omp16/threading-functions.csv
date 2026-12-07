@@ -1,0 +1,35 @@
+Function,CPU Time,CPU Time:Effective Time,CPU Time:Spin Time,CPU Time:Overhead Time,Wait Time,Wait Time:Idle,Wait Time:Poor,Wait Time:Ok,Wait Time:Ideal,Wait Time:Over,Wait Count,Module,Function (Full),Source File,Start Address
+ann::l2_u8_batch_avx2,120.888990,120.888990,0.0,0.0,,,,,,,,prs_ann.exe,"ann::l2_u8_batch_avx2(short const*, unsigned char const*, unsigned long long, unsigned long long, unsigned int*)",l2_avx2.cpp,0x140009860
+func@0x140028a70,3.432694,3.432694,0.0,0.0,,,,,,,,prs_ann.exe,func@0x140028a70,[Unknown],0x140028a70
+WaitForMultipleObjects,1.174815,0.0,1.174815,0.0,,,,,,,,KERNELBASE.dll,WaitForMultipleObjects,[Unknown],0x18001aa10
+ann::l2_scalar,0.512865,0.512865,0.0,0.0,,,,,,,,prs_ann.exe,"ann::l2_scalar(float const*, float const*, unsigned long long)",l2_scalar.cpp,0x14000b0d0
+read,0.461559,0.378997,0.082563,0.0,0.216936,0.008277,0.208659,0.0,0.0,0.0,536,ucrtbase.dll,read,[Unknown],0x180007b70
+WaitForSingleObjectEx,0.460647,0.0,0.460647,0.0,,,,,,,,KERNELBASE.dll,WaitForSingleObjectEx,[Unknown],0x1800141d0
+ann::IvfFlatU8::init,0.181256,0.181256,0.0,0.0,,,,,,,,prs_ann.exe,ann::IvfFlatU8::init(ann::IvfLists const&),ivf_u8.cpp,0x14000fc50
+memcmp,0.131678,0.131678,0.0,0.0,,,,,,,,ucrtbase.dll,memcmp,[Unknown],0x1800ee1d0
+NtCreateUserProcess,0.127581,0.127581,0.0,0.0,,,,,,,,ntdll.dll,NtCreateUserProcess,[Unknown],0x180167e30
+ann::select_probes,0.098237,0.098237,0.0,0.0,,,,,,,,prs_ann.exe,"ann::select_probes(float const*, ann::FloatMatrix const&, float (*)(float const*, float const*, unsigned long long), unsigned long long, std::vector<ann::Neighbor, std::allocator<ann::Neighbor>>&)",ivf_seq.cpp,0x14000dab0
+ann::better,0.083322,0.083322,0.0,0.0,,,,,,,,prs_ann.exe,"ann::better(ann::Neighbor const&, ann::Neighbor const&)",topk.hpp,0x14006ff90
+aligned_free,0.055124,0.055124,0.0,0.0,,,,,,,,ucrtbase.dll,aligned_free,[Unknown],0x18006a800
+memcpy,0.050011,0.050011,0.0,0.0,,,,,,,,ucrtbase.dll,memcpy,[Unknown],0x1800ee2d0
+func@0x1400c9710,0.047062,0.047062,0.0,0.0,,,,,,,,prs_ann.exe,func@0x1400c9710,[Unknown],0x1400c9710
+WaitForMultipleObjects,0.038445,0.0,0.038445,0.0,,,,,,,,KERNEL32.DLL,WaitForMultipleObjects,[Unknown],0x180057150
+ann::cli::run_omp_bench,0.037000,0.037000,0.0,0.0,,,,,,,,prs_ann.exe,"ann::cli::run_omp_bench(std::filesystem::__cxx11::path const&, unsigned long long, unsigned long long, unsigned long long, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, bool)",commands.cpp,0x14001b9d0
+SetEvent,0.029565,0.029565,0.0,0.0,,,,,,,,KERNELBASE.dll,SetEvent,[Unknown],0x1800b7b10
+malloc_base,0.022821,0.022821,0.0,0.0,,,,,,,,ucrtbase.dll,malloc_base,[Unknown],0x1800050a0
+[pincrt.dll],0.022765,0.022765,0.0,0.0,,,,,,,,pincrt.dll,[pincrt.dll],[Unknown],0x0
+WaitForSingleObject,0.017432,0.0,0.017432,0.0,,,,,,,,KERNEL32.DLL,WaitForSingleObject,[Unknown],0x180057170
+NtReleaseSemaphore,0.016081,0.0,0.016081,0.0,,,,,,,,ntdll.dll,NtReleaseSemaphore,[Unknown],0x180166560
+func@0x14003c430,0.014731,0.014731,0.0,0.0,,,,,,,,prs_ann.exe,func@0x14003c430,[Unknown],0x14003c430
+NtWaitForSingleObject,0.010594,0.0,0.010594,0.0,,,,,,,,ntdll.dll,NtWaitForSingleObject,[Unknown],0x1801664a0
+[Unknown stack frame(s)],0.002656,0.002656,0.0,0.0,,,,,,,,[Unknown],[Unknown stack frame(s)],[Unknown],0x0
+LoadLibraryExW,0.002049,0.002049,0.0,0.0,,,,,,,,KERNELBASE.dll,LoadLibraryExW,[Unknown],0x180019530
+beginthreadex,0.000874,0.000874,0.0,0.0,,,,,,,,ucrtbase.dll,beginthreadex,[Unknown],0x18007a260
+[Unknown],,,,,0.028155,0.028155,0.0,0.0,0.0,0.0,3,[Unknown],[Unknown],[Unknown],[Unknown]
+func@0x14000fb18,,,,,9.947834,0.483650,1.309015,6.558758,1.596412,0.0,1,cmd.exe,func@0x14000fb18,[Unknown],0x14000fb18
+func@0x140068880,,,,,2.268716,0.555847,1.353543,0.359327,0.0,0.0,2792,prs_ann.exe,func@0x140068880,[Unknown],0x140068880
+func@0x140069ab0,,,,,0.131896,0.003767,0.083611,0.044455,0.000064,0.0,1038,prs_ann.exe,func@0x140069ab0,[Unknown],0x140069ab0
+func@0x14006c340,,,,,0.000035,0.000024,0.000011,0.0,0.0,0.0,15,prs_ann.exe,func@0x14006c340,[Unknown],0x14006c340
+func@0x180043860,,,,,0.000005,0.000005,0.0,0.0,0.0,0.0,1,bcryptPrimitives.dll,func@0x180043860,[Unknown],0x180043860
+func@0x180061c88,,,,,0.000297,0.000080,0.000218,0.0,0.0,0.0,4,ucrtbase.dll,func@0x180061c88,[Unknown],0x180061c88
+func@0x1800ca1ba,,,,,0.001863,0.001863,0.0,0.0,0.0,0.0,1,ntdll.dll,func@0x1800ca1ba,[Unknown],0x1800ca1ba

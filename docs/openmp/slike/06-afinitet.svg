@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="494" viewBox="0 0 780 494" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="780" height="494" rx="8" fill="#fcfcfb"/>
+<text x="24.0" y="34.0" font-size="17" fill="#0b0b0b" text-anchor="start" font-weight="600">Hibridni procesor: koja jezgra (ubrzanje u odnosu na 1 nit na P-jezgru)</text>
+<text x="24.0" y="56.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">broj niti = broj logičkih jezgara u maski; P po jedno = bez hyper-threadinga</text>
+<rect x="24" y="74" width="12" height="12" rx="3" fill="#2a78d6"/>
+<text x="42.0" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">P (8 logičkih)</text>
+<rect x="150.60000000000002" y="74" width="12" height="12" rx="3" fill="#eb6834"/>
+<text x="168.6" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">P po jedno (4)</text>
+<rect x="277.20000000000005" y="74" width="12" height="12" rx="3" fill="#1baf7a"/>
+<text x="295.2" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">samo E (8)</text>
+<rect x="376.20000000000005" y="74" width="12" height="12" rx="3" fill="#eda100"/>
+<text x="394.2" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">sva (16)</text>
+<line x1="196.0" y1="104" x2="196.0" y2="460" stroke="#e4e3df" stroke-width="1"/>
+<text x="196.0" y="478.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">0</text>
+<line x1="322.0" y1="104" x2="322.0" y2="460" stroke="#e4e3df" stroke-width="1"/>
+<text x="322.0" y="478.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">2</text>
+<line x1="448.0" y1="104" x2="448.0" y2="460" stroke="#e4e3df" stroke-width="1"/>
+<text x="448.0" y="478.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">4</text>
+<line x1="574.0" y1="104" x2="574.0" y2="460" stroke="#e4e3df" stroke-width="1"/>
+<text x="574.0" y="478.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">6</text>
+<line x1="700.0" y1="104" x2="700.0" y2="460" stroke="#e4e3df" stroke-width="1"/>
+<text x="700.0" y="478.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">8</text>
+<text x="184.0" y="142.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">scalar</text>
+<path d="M196.0,110.0 H456.6 A4,4 0 0 1 460.6,114.0 V118.0 A4,4 0 0 1 456.6,122.0 H196.0 Z" fill="#2a78d6"><title>scalar, P (8 logičkih): 4,20×</title></path>
+<text x="465.6" y="120.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">4,20×</text>
+<path d="M196.0,124.0 H427.5 A4,4 0 0 1 431.5,128.0 V132.0 A4,4 0 0 1 427.5,136.0 H196.0 Z" fill="#eb6834"><title>scalar, P po jedno (4): 3,74×</title></path>
+<text x="436.5" y="134.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">3,74×</text>
+<path d="M196.0,138.0 H453.0 A4,4 0 0 1 457.0,142.0 V146.0 A4,4 0 0 1 453.0,150.0 H196.0 Z" fill="#1baf7a"><title>scalar, samo E (8): 4,14×</title></path>
+<text x="462.0" y="148.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">4,14×</text>
+<path d="M196.0,152.0 H598.3 A4,4 0 0 1 602.3,156.0 V160.0 A4,4 0 0 1 598.3,164.0 H196.0 Z" fill="#eda100"><title>scalar, sva (16): 6,45×</title></path>
+<text x="607.3" y="162.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">6,45×</text>
+<text x="184.0" y="214.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">avx2x4</text>
+<path d="M196.0,182.0 H328.7 A4,4 0 0 1 332.7,186.0 V190.0 A4,4 0 0 1 328.7,194.0 H196.0 Z" fill="#2a78d6"><title>avx2x4, P (8 logičkih): 2,17×</title></path>
+<text x="337.7" y="192.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">2,17×</text>
+<path d="M196.0,196.0 H331.4 A4,4 0 0 1 335.4,200.0 V204.0 A4,4 0 0 1 331.4,208.0 H196.0 Z" fill="#eb6834"><title>avx2x4, P po jedno (4): 2,21×</title></path>
+<text x="340.4" y="206.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">2,21×</text>
+<path d="M196.0,210.0 H327.2 A4,4 0 0 1 331.2,214.0 V218.0 A4,4 0 0 1 327.2,222.0 H196.0 Z" fill="#1baf7a"><title>avx2x4, samo E (8): 2,15×</title></path>
+<text x="336.2" y="220.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">2,15×</text>
+<path d="M196.0,224.0 H349.0 A4,4 0 0 1 353.0,228.0 V232.0 A4,4 0 0 1 349.0,236.0 H196.0 Z" fill="#eda100"><title>avx2x4, sva (16): 2,49×</title></path>
+<text x="358.0" y="234.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">2,49×</text>
+<text x="184.0" y="286.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">u8avx2b</text>
+<path d="M196.0,254.0 H405.5 A4,4 0 0 1 409.5,258.0 V262.0 A4,4 0 0 1 405.5,266.0 H196.0 Z" fill="#2a78d6"><title>u8avx2b, P (8 logičkih): 3,39×</title></path>
+<text x="414.5" y="264.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">3,39×</text>
+<path d="M196.0,268.0 H372.9 A4,4 0 0 1 376.9,272.0 V276.0 A4,4 0 0 1 372.9,280.0 H196.0 Z" fill="#eb6834"><title>u8avx2b, P po jedno (4): 2,87×</title></path>
+<text x="381.9" y="278.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">2,87×</text>
+<path d="M196.0,282.0 H374.4 A4,4 0 0 1 378.4,286.0 V290.0 A4,4 0 0 1 374.4,294.0 H196.0 Z" fill="#1baf7a"><title>u8avx2b, samo E (8): 2,89×</title></path>
+<text x="383.4" y="292.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">2,89×</text>
+<path d="M196.0,296.0 H443.6 A4,4 0 0 1 447.6,300.0 V304.0 A4,4 0 0 1 443.6,308.0 H196.0 Z" fill="#eda100"><title>u8avx2b, sva (16): 3,99×</title></path>
+<text x="452.6" y="306.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">3,99×</text>
+<text x="184.0" y="358.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">u8avx2bq</text>
+<path d="M196.0,326.0 H425.8 A4,4 0 0 1 429.8,330.0 V334.0 A4,4 0 0 1 425.8,338.0 H196.0 Z" fill="#2a78d6"><title>u8avx2bq, P (8 logičkih): 3,71×</title></path>
+<text x="434.8" y="336.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">3,71×</text>
+<path d="M196.0,340.0 H391.2 A4,4 0 0 1 395.2,344.0 V348.0 A4,4 0 0 1 391.2,352.0 H196.0 Z" fill="#eb6834"><title>u8avx2bq, P po jedno (4): 3,16×</title></path>
+<text x="400.2" y="350.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">3,16×</text>
+<path d="M196.0,354.0 H335.3 A4,4 0 0 1 339.3,358.0 V362.0 A4,4 0 0 1 335.3,366.0 H196.0 Z" fill="#1baf7a"><title>u8avx2bq, samo E (8): 2,27×</title></path>
+<text x="344.3" y="364.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">2,27×</text>
+<path d="M196.0,368.0 H431.1 A4,4 0 0 1 435.1,372.0 V376.0 A4,4 0 0 1 431.1,380.0 H196.0 Z" fill="#eda100"><title>u8avx2bq, sva (16): 3,80×</title></path>
+<text x="440.1" y="378.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">3,80×</text>
+<text x="184.0" y="430.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">u8avx2bq-liste</text>
+<path d="M196.0,398.0 H448.7 A4,4 0 0 1 452.7,402.0 V406.0 A4,4 0 0 1 448.7,410.0 H196.0 Z" fill="#2a78d6"><title>u8avx2bq-liste, P (8 logičkih): 4,07×</title></path>
+<text x="457.7" y="408.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">4,07×</text>
+<path d="M196.0,412.0 H444.8 A4,4 0 0 1 448.8,416.0 V420.0 A4,4 0 0 1 444.8,424.0 H196.0 Z" fill="#eb6834"><title>u8avx2bq-liste, P po jedno (4): 4,01×</title></path>
+<text x="453.8" y="422.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">4,01×</text>
+<path d="M196.0,426.0 H337.2 A4,4 0 0 1 341.2,430.0 V434.0 A4,4 0 0 1 337.2,438.0 H196.0 Z" fill="#1baf7a"><title>u8avx2bq-liste, samo E (8): 2,30×</title></path>
+<text x="346.2" y="436.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">2,30×</text>
+<path d="M196.0,440.0 H525.5 A4,4 0 0 1 529.5,444.0 V448.0 A4,4 0 0 1 525.5,452.0 H196.0 Z" fill="#eda100"><title>u8avx2bq-liste, sva (16): 5,29×</title></path>
+<text x="534.5" y="450.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">5,29×</text>
+</svg>

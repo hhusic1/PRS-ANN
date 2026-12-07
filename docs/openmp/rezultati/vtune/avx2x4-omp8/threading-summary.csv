@@ -1,0 +1,37 @@
+Hierarchy Level,Metric Name,Metric Value
+0,Elapsed Time,13.686711
+1,Paused Time,0.0
+0,Effective CPU Utilization,38.2% (6.107 out of 16 logical CPUs)
+1,Total Thread Count,9
+2,Thread Oversubscription,0s (0.0% of CPU Time)
+1,Wait Time with poor CPU Utilization,15.616s (100.0% of Wait Time)
+2,Top Waiting Objects,
+2,Sync Object,Wait Time with poor CPU Utilization,(% from Object Wait Time)(%),Wait Count
+2,Process 0x1dc11950,13.328528,100.0,1
+2,Multiple Objects,0.753837,100.0,14
+2,Stream data/sift\sift_ivf_nlist256_seed20261107.bin 0xf28425c3,0.674281,100.0,5
+2,Stream data/sift\sift_base.fvecs 0xa1d4acdd,0.648604,100.0,3648
+2,Semaphore 0x28440188,0.127889,100.0,84
+2,[Others],0.082660,100.0,126
+1,Spin and Overhead Time,0.224s (0.3% of CPU Time)
+2,Top Functions with Spin or Overhead Time,
+2,Function,Module,Spin and Overhead Time,(% from CPU Time)(%)
+2,read,ucrtbase.dll,0.110282,0.1
+2,WaitForMultipleObjects,KERNELBASE.dll,0.096803,0.1
+2,NtWaitForSingleObject,ntdll.dll,0.016547,0.0
+2,WaitForMultipleObjects,KERNEL32.DLL,0.000012,0.0
+0,Collection and Platform Info,
+1,Application Command Line,cmd.exe "/c" "start" "/b" "/wait" "/affinity" "FF" "<repo>\implementacija\build\provjera\prs_ann.exe" "omp-bench" "data/sift" "256" "32" "1000" "5" "avx2x4" "8" "dynamic" "0" 
+1,Operating System,Microsoft Windows 11
+1,Computer Name,DESKTOP-3C81MFD
+1,Result Size,7151326
+1,Collection start time,14:16:35 07/12/2026 UTC
+1,Collection stop time,14:16:49 07/12/2026 UTC
+1,Collector Type,User-mode sampling and tracing
+1,CPU,
+2,Name,Intel(R) microarchitecture code named Alderlake-P
+2,Frequency,3110401581
+2,Logical CPU Count,16
+2,Cache Allocation Technology,
+3,Level 2 capability,not detected
+3,Level 3 capability,not detected

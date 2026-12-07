@@ -67,8 +67,37 @@ add_library(ann_core STATIC
   src/seq/kmeans_seq.cpp
   src/seq/ivf_seq.cpp
   src/seq/ivf_u8.cpp
+  # OpenMP faza (docs/openmp/)
+  src/omp/omp_config.cpp
+  src/omp/kmeans_omp.cpp
+  src/omp/ivf_omp.cpp
+  src/omp/imbalance.cpp
+  src/omp/ivf_u8_omp.cpp
+  src/omp/commands.cpp
 )
 target_include_directories(ann_core PUBLIC include)
+
+# OpenMP (GCC: libgomp; macOS: libomp, vidi README). PUBLIC: i program i testovi
+# se linkuju sa OpenMP bibliotekom, jer je ann_core koristi.
+#
+# macOS: Apple clang nema OpenMP, a libomp iz Homebrew-a nije u standardnim
+# putanjama (keg-only), pa FindOpenMP-u treba njegov prefiks. Ako OpenMP_ROOT
+# nije zadat, uzima se `brew --prefix libomp`. Ručno: -DOpenMP_ROOT=<putanja>.
+# Nije provjereno na Macu (vidi README, sekcija OpenMP).
+if(APPLE AND NOT OpenMP_ROOT AND NOT DEFINED ENV{OpenMP_ROOT})
+  find_program(ANN_BREW brew)
+  if(ANN_BREW)
+    execute_process(COMMAND "${ANN_BREW}" --prefix libomp
+                    OUTPUT_VARIABLE ANN_LIBOMP_PREFIX OUTPUT_STRIP_TRAILING_WHITESPACE
+                    RESULT_VARIABLE ANN_BREW_RC ERROR_QUIET)
+    if(ANN_BREW_RC EQUAL 0 AND EXISTS "${ANN_LIBOMP_PREFIX}/include/omp.h")
+      set(OpenMP_ROOT "${ANN_LIBOMP_PREFIX}")
+      message(STATUS "OpenMP: libomp iz Homebrew-a (${OpenMP_ROOT})")
+    endif()
+  endif()
+endif()
+find_package(OpenMP REQUIRED)
+target_link_libraries(ann_core PUBLIC OpenMP::OpenMP_CXX)
 target_compile_options(ann_core PUBLIC
   -Wall -Wextra -Wpedantic
   # Zabrana spajanja a*b + c u FMA kod skalarnog koda. Apple clang to radi po
@@ -110,3 +139,8 @@ enable_testing()
 add_executable(ann_tests tests/test_seq.cpp)
 target_link_libraries(ann_tests PRIVATE ann_core)
 add_test(NAME ann_tests COMMAND ann_tests)
+
+# Testovi OpenMP verzija: paralelni rezultat mora biti isti kao sekvencijalni.
+add_executable(ann_omp_tests tests/test_omp.cpp)
+target_link_libraries(ann_omp_tests PRIVATE ann_core)
+add_test(NAME ann_omp_tests COMMAND ann_omp_tests)

@@ -1,0 +1,151 @@
+﻿vtune: Collection started. To stop the collection, either press CTRL-C or enter from another console window: vtune -r C:\Users\User\AppData\Local\prs-vtune\u8avx2bq-liste-omp16-threading -command stop.
+Skup:      sift, base = 1000000, upita = 1000, d = 128, procesora dostupno = 16
+Indeks:    ucitan iz data/sift\sift_ivf_nlist256_seed20261107.bin
+
+niti = 16 (dynamic): medijan 0.1303 s, minimum 0.1186 s, QPS 7673.5, 128.44 GB/s, Recall@10 0.9975, identicno 1000 / 1000
+CSV-OMP: u8avx2bq-liste,sift,256,32,1000,75,16,dynamic,0.130318,0.118621,7673.5,130769,0.995,128.442,0.9975,1000,16
+vtune: Collection stopped.
+vtune: Using result path `C:\Users\User\AppData\Local\prs-vtune\u8avx2bq-liste-omp16-threading'
+System.Management.Automation.RemoteException
+vtune: Executing actions  0 %                                                  
+vtune: Executing actions  0 % Finalizing results                               
+vtune: Executing actions  0 % Finalizing the result                            
+vtune: Executing actions  0 % Clearing the database                            
+vtune: Executing actions  7 % Clearing the database                            
+vtune: Executing actions  7 % Loading raw data to the database                 
+vtune: Executing actions  7 % Loading 'systemcollector-12832-DESKTOP-3C81MFD.sc
+vtune: Executing actions 12 % Loading 'systemcollector-12832-DESKTOP-3C81MFD.sc
+vtune: Executing actions 12 % Loading '1316-15208.0.trace' file                
+vtune: Executing actions 12 % Loading '15208-2144.0.trace' file                
+vtune: Executing actions 12 % Converting API Events to Waits                   
+vtune: Executing actions 12 % Updating precomputed scalar metrics              
+vtune: Executing actions 14 % Updating precomputed scalar metrics              
+vtune: Executing actions 14 % Processing profile metrics and debug information 
+vtune: Executing actions 19 % Processing profile metrics and debug information 
+vtune: Executing actions 19 % Setting data model parameters                    
+vtune: Executing actions 19 % Resolving module symbols                         
+vtune: Warning: Cannot locate file `pincrt.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 19 % Resolving information for `pincrt.dll'           
+vtune: Executing actions 19 % Resolving information for `cmd.exe'              
+vtune: Executing actions 19 % Resolving information for `msvcp_win.dll'        
+vtune: Executing actions 19 % Resolving information for `KERNEL32.DLL'         
+vtune: Executing actions 19 % Resolving information for `CRYPTBASE.DLL'        
+vtune: Executing actions 19 % Resolving information for `ucrtbase.dll'         
+vtune: Executing actions 19 % Resolving information for `Wldp.dll'             
+vtune: Executing actions 19 % Resolving information for `prs_ann.exe'          
+vtune: Executing actions 19 % Resolving information for `tpsstool.dll'         
+vtune: Warning: Cannot locate debugging information for file `C:\WINDOWS\SYSTEM32\cmd.exe'.
+vtune: Warning: Cannot locate debugging information for file `C:\WINDOWS\System32\msvcp_win.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `tpsstool.dll'         
+vtune: Executing actions 20 % Resolving information for dangling locations     
+vtune: Warning: Cannot locate debugging information for file `C:\WINDOWS\SYSTEM32\CRYPTBASE.DLL'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `bcryptPrimitives.dll' 
+vtune: Executing actions 20 % Resolving information for `ntdll.dll'            
+vtune: Executing actions 20 % Resolving information for `KERNELBASE.dll'       
+vtune: Warning: Cannot locate debugging information for file `C:\WINDOWS\System32\KERNEL32.DLL'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 20 % Resolving information for `combase.dll'          
+vtune: Warning: Cannot locate debugging information for file `C:\WINDOWS\System32\ucrtbase.dll'.
+vtune: Warning: Cannot locate debugging information for file `C:\WINDOWS\SYSTEM32\Wldp.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 21 % Resolving information for `combase.dll'          
+vtune: Warning: Cannot locate debugging information for file `C:\Program Files (x86)\Intel\oneAPI\vtune\latest\bin64\tpsstool.dll'.
+vtune: Warning: Cannot locate debugging information for file `C:\WINDOWS\System32\bcryptPrimitives.dll'.
+vtune: Warning: Cannot locate debugging information for file `C:\WINDOWS\SYSTEM32\ntdll.dll'.
+vtune: Warning: Cannot locate debugging information for file `C:\WINDOWS\System32\KERNELBASE.dll'.
+vtune: Warning: Cannot locate debugging information for file `C:\WINDOWS\System32\combase.dll'.
+System.Management.Automation.RemoteException
+vtune: Executing actions 22 % Resolving information for `combase.dll'          
+vtune: Executing actions 22 % Resolving bottom user stack information          
+vtune: Executing actions 23 % Resolving bottom user stack information          
+vtune: Executing actions 23 % Resolving sync object name information           
+vtune: Executing actions 24 % Resolving sync object name information           
+vtune: Executing actions 24 % Resolving thread name information                
+vtune: Executing actions 24 % Resolving call target names for dynamic code     
+vtune: Executing actions 25 % Resolving call target names for dynamic code     
+vtune: Executing actions 25 % Resolving interrupt name information             
+vtune: Executing actions 26 % Resolving interrupt name information             
+vtune: Executing actions 26 % Processing profile metrics and debug information 
+vtune: Executing actions 27 % Processing profile metrics and debug information 
+vtune: Executing actions 28 % Processing profile metrics and debug information 
+vtune: Executing actions 29 % Processing profile metrics and debug information 
+vtune: Executing actions 30 % Processing profile metrics and debug information 
+vtune: Executing actions 31 % Processing profile metrics and debug information 
+vtune: Executing actions 31 % Setting data model parameters                    
+vtune: Executing actions 32 % Setting data model parameters                    
+vtune: Executing actions 32 % Precomputing frequently used data                
+vtune: Executing actions 32 % Precomputing frequently used data                
+vtune: Executing actions 33 % Precomputing frequently used data                
+vtune: Executing actions 35 % Precomputing frequently used data                
+vtune: Executing actions 36 % Precomputing frequently used data                
+vtune: Executing actions 38 % Precomputing frequently used data                
+vtune: Executing actions 38 % Updating precomputed scalar metrics              
+vtune: Executing actions 39 % Updating precomputed scalar metrics              
+vtune: Executing actions 39 % Discarding redundant overtime data               
+vtune: Executing actions 41 % Discarding redundant overtime data               
+vtune: Executing actions 41 % Saving the result                                
+vtune: Executing actions 42 % Saving the result                                
+vtune: Executing actions 44 % Saving the result                                
+vtune: Executing actions 50 % Saving the result                                
+vtune: Executing actions 50 % Generating a report                              
+vtune: Executing actions 50 % Setting data model parameters                    
+vtune: Executing actions 75 % Setting data model parameters                    
+Elapsed Time: 12.458s
+    Paused Time: 0s
+Effective CPU Utilization: 66.9% (10.712 out of 16 logical CPUs)
+ | The metric value is low, which may signal a poor logical CPU cores
+ | utilization caused by load imbalance, threading runtime overhead, contended
+ | synchronization, or thread/process underutilization. Explore sub-metrics to
+ | estimate the efficiency of MPI and OpenMP parallelism or run the Locks and
+ | Waits analysis to identify parallel bottlenecks for other parallel runtimes.
+ |
+    Total Thread Count: 17
+        Thread Oversubscription: 0s (0.0% of CPU Time)
+    Wait Time with poor CPU Utilization: 21.348s (71.6% of Wait Time)
+
+        Top Waiting Objects
+        Sync Object                                                     Wait Time with poor CPU Utilization  (% from Object Wait Time)(%)  Wait Count
+        --------------------------------------------------------------  -----------------------------------  ----------------------------  ----------
+        Semaphore 0xae3ad069                                                                        14.346s                         97.9%       6,837
+        Process 0x1dc11950                                                                           4.263s                         35.1%           1
+        Multiple Objects                                                                             1.469s                        100.0%          30
+        Semaphore 0xc13ac6ed                                                                         0.772s                         80.8%       2,280
+        Stream data/sift\sift_ivf_nlist256_seed20261107.bin 0xab11cbc6                               0.215s                        100.0%           4
+        [Others]                                                                                     0.282s                         69.5%       3,592
+    Spin and Overhead Time: 8.916s (6.3% of CPU Time)
+
+        Top Functions with Spin or Overhead Time
+        Function                Module          Spin and Overhead Time  (% from CPU Time)(%)
+        ----------------------  --------------  ----------------------  --------------------
+        WaitForMultipleObjects  KERNELBASE.dll                  8.555s                  6.0%
+        read                    ucrtbase.dll                    0.112s                  0.1%
+        WaitForSingleObjectEx   KERNELBASE.dll                  0.104s                  0.1%
+        NtReleaseSemaphore      ntdll.dll                       0.067s                  0.0%
+        WaitForMultipleObjects  KERNEL32.DLL                    0.040s                  0.0%
+        [Others]                N/A                             0.038s                  0.0%
+Collection and Platform Info
+    Application Command Line: cmd.exe "/c" "start" "/b" "/wait" "/affinity" "FFFF" "<repo>\implementacija\build\provjera\prs_ann.exe" "omp-bench" "data/sift" "256" "32" "1000" "75" "u8avx2bq-liste" "16" "dynamic" "0" 
+    Operating System: Microsoft Windows 11
+    Computer Name: DESKTOP-3C81MFD
+    Result Size: 12.3 MB 
+    Collection start time: 14:41:46 07/12/2026 UTC
+    Collection stop time: 14:41:59 07/12/2026 UTC
+    Collector Type: User-mode sampling and tracing
+    CPU
+        Name: Intel(R) microarchitecture code named Alderlake-P
+        Frequency: 3.110 GHz
+        Logical CPU Count: 16
+        Cache Allocation Technology
+            Level 2 capability: not detected
+            Level 3 capability: not detected
+
+If you want to skip descriptions of detected performance issues in the report,
+enter: vtune -report summary -report-knob show-issues=false -r <my_result_dir>.
+Alternatively, you may view the report in the csv format: vtune -report
+<report_name> -format=csv.
+vtune: Executing actions 75 % Generating a report                              
+vtune: Executing actions 100 % Generating a report                             
+vtune: Executing actions 100 % done                                            

@@ -4,6 +4,8 @@ Pratilac uz [`izvjestaj.md`](izvjestaj.md), koji ima sve brojke i detalje. Ovdje
 
 Trajanje: 10–12 minuta, plus pitanja.
 
+**Nastavak, OpenMP faza:** poseban vodič [`../openmp/prezentacija.md`](../openmp/prezentacija.md) (skaliranje na 16 niti, zid memorije, hibridni procesor). Prirodan redoslijed je ovaj vodič pa OpenMP: zaključak ove faze ("sljedeći korak: više jezgara, manje bajtova") je polazna tačka sljedeće.
+
 ## Priča u tri rečenice
 
 1. Izmjerili smo gdje pretraga troši vrijeme. VTune je pokazao da **ne čekamo na memoriju**, nego na **lanac zavisnih sabiranja** i **skalarni kod**.

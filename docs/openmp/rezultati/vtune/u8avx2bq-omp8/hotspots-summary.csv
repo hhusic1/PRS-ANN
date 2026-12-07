@@ -1,0 +1,36 @@
+Hierarchy Level,Metric Name,Metric Value
+0,Elapsed Time,11.289533
+1,CPU Time,68.595143
+2,Effective Time,68.586144
+2,Spin Time,0.008999
+2,Overhead Time,0.0
+1,Instructions Retired,487579580000
+1,Microarchitecture Usage,71.2
+2,CPI Rate,0.496243
+1,Total Thread Count,13
+1,Paused Time,0.0
+0,Top Hotspots,
+0,Function,Module,CPU Time,% of CPU Time(%)
+0,_mm256_cvtepu8_epi16,prs_ann.exe,7.723003,11.3
+0,_mm256_sub_epi16,prs_ann.exe,6.577151,9.6
+0,ann::l2_u8_batch_avx2,prs_ann.exe,6.022222,8.8
+0,_mm256_add_epi32,prs_ann.exe,5.857244,8.5
+0,func@0x140026c50,prs_ann.exe,4.663398,6.8
+0,[Others],N/A,37.752125,55.0
+0,Effective Physical Core Utilization,26.4% (3.166 out of 12)
+1,Effective Logical Core Utilization,38.0% (6.075 out of 16)
+0,Collection and Platform Info,
+1,Application Command Line,cmd.exe "/c" "start" "/b" "/wait" "/affinity" "FF" "<repo>\implementacija\build\provjera\prs_ann.exe" "omp-bench" "data/sift" "256" "32" "1000" "55" "u8avx2bq" "8" "dynamic" "0" 
+1,Operating System,Microsoft Windows 11
+1,Computer Name,DESKTOP-3C81MFD
+1,Result Size,202653290
+1,Collection start time,14:32:15 07/12/2026 UTC
+1,Collection stop time,14:32:27 07/12/2026 UTC
+1,Collector Type,Event-based sampling driver
+1,CPU,
+2,Name,Intel(R) microarchitecture code named Alderlake-P
+2,Frequency,3110401577
+2,Logical CPU Count,16
+2,Cache Allocation Technology,
+3,Level 2 capability,not detected
+3,Level 3 capability,not detected

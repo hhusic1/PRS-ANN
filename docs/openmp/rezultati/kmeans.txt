@@ -1,0 +1,37 @@
+﻿# serija kmeans, skup sift, 2026-12-07 03:18
+# racunar: Energy Saver Disabled, napajanje Adequate, rezim Best performance
+# pozadina (CPU sekundi u 2 s): Spotify 0.12, QtWebEngineProcess 0.08, claude 0.08
+BUILD|1|P|sift,256,1,static,padded,scalar,41.7409,16.0079,1.094546,da,0,1,0.9975
+BUILD|5|P|sift,256,2,static,padded,scalar,21.1340,8.0144,1.094546,da,0,2,0.9975
+BUILD|15|P|sift,256,3,static,padded,scalar,14.2049,5.6194,1.094546,da,0,3,0.9975
+BUILD|55|P|sift,256,4,static,padded,scalar,10.9919,4.1195,1.094546,da,0,4,0.9975
+BUILD|155|P+E|sift,256,5,static,padded,scalar,13.8550,4.9513,1.094546,da,0,5,0.9975
+BUILD|355|P+E|sift,256,6,static,padded,scalar,11.6699,4.3104,1.094546,da,0,6,0.9975
+BUILD|755|P+E|sift,256,7,static,padded,scalar,10.6183,3.6699,1.094546,da,0,7,0.9975
+BUILD|F55|P+E|sift,256,8,static,padded,scalar,9.6446,3.3403,1.094546,da,0,8,0.9975
+BUILD|1F55|P+E|sift,256,9,static,padded,scalar,8.9530,3.2054,1.094546,da,0,9,0.9975
+BUILD|3F55|P+E|sift,256,10,static,padded,scalar,8.2975,3.0569,1.094546,da,0,10,0.9975
+BUILD|7F55|P+E|sift,256,11,static,padded,scalar,7.6294,2.8791,1.094546,da,0,11,0.9975
+BUILD|FF55|P+E|sift,256,12,static,padded,scalar,7.1229,2.7081,1.094546,da,0,12,0.9975
+BUILD|FF57|P+E+HT|sift,256,13,static,padded,scalar,6.8275,2.5991,1.094546,da,0,13,0.9975
+BUILD|FF5F|P+E+HT|sift,256,14,static,padded,scalar,6.6053,2.6273,1.094546,da,0,14,0.9975
+BUILD|FF7F|P+E+HT|sift,256,15,static,padded,scalar,6.5499,2.5500,1.094546,da,0,15,0.9975
+BUILD|FFFF|P+E+HT|sift,256,16,static,padded,scalar,6.3775,2.4890,1.094546,da,0,16,0.9975
+BUILD|FF|P (8 logickih)|sift,256,8,static,padded,scalar,11.5269,4.4348,1.094546,da,0,8,0.9975
+BUILD|FFFF|OS|sift,256,16,static,padded,scalar,6.3291,2.3857,1.094546,da,0,16,0.9975
+BUILD|FF|P (8 logickih)|sift,256,8,dynamic,padded,scalar,11.3761,4.3502,1.094546,da,0,8,0.9975
+BUILD|FFFF|OS|sift,256,16,dynamic,padded,scalar,6.0317,2.3382,1.094546,da,0,16,0.9975
+BUILD|FF|P (8 logickih)|sift,256,8,static,unpadded,scalar,11.4185,4.3697,1.094546,da,0,8,0.9975
+BUILD|FFFF|OS|sift,256,16,static,unpadded,scalar,6.1768,2.4150,1.094546,da,0,16,0.9975
+BUILD|FF|P (8 logickih)|sift,256,8,dynamic,unpadded,scalar,11.3848,4.3024,1.094546,da,0,8,0.9975
+BUILD|FFFF|OS|sift,256,16,dynamic,unpadded,scalar,5.8904,2.3272,1.094546,da,0,16,0.9975
+BUILD|FF|P (8 logickih)|sift,256,8,static,shared,scalar,11.4365,4.3731,1.094546,da,0,8,0.9975
+BUILD|FFFF|OS|sift,256,16,static,shared,scalar,6.0806,2.4165,1.094546,da,0,16,0.9975
+BUILD|FF|P (8 logickih)|sift,256,8,dynamic,shared,scalar,11.2838,4.4481,1.094546,da,0,8,0.9975
+BUILD|FFFF|OS|sift,256,16,dynamic,shared,scalar,5.9129,2.3144,1.094546,da,0,16,0.9975
+BUILD|FF|P (8 logickih)|sift,256,8,static,shared-padded,scalar,11.4239,4.3775,1.094546,da,0,8,0.9975
+BUILD|FFFF|OS|sift,256,16,static,shared-padded,scalar,6.1482,2.4197,1.094546,da,0,16,0.9975
+BUILD|FF|P (8 logickih)|sift,256,8,dynamic,shared-padded,scalar,11.3373,4.3491,1.094546,da,0,8,0.9975
+BUILD|FFFF|OS|sift,256,16,dynamic,shared-padded,scalar,5.9670,2.3156,1.094546,da,0,16,0.9975
+BUILD|FFFF|OS|sift,256,1,static,padded,avx2x4,5.9462,2.4932,1.095041,ne,3.59425,16,0.9976
+BUILD|FFFF|OS|sift,256,16,static,padded,avx2x4,1.0167,0.4380,1.095041,ne,3.59425,16,0.9976

@@ -8,6 +8,7 @@
 //   prs_ann ivf-search <folder_skupa> <nlist> [broj_upita] [k]       korak 4
 //   prs_ann ivf-bench <folder_skupa> <nlist> <nprobe> [broj_upita] [ponavljanja] [udaljenost] [provjera]
 //                                                     mjerenje pretrage (docs/vtune/)
+//   prs_ann omp-bench | build-bench | mem-bench ...   OpenMP faza (docs/openmp/)
 //
 // Primjer (pokrenuti iz foldera implementacija/):
 //   build/Release/prs_ann gt-check data/siftsmall
@@ -27,6 +28,7 @@
 #include "ivf_io.hpp"
 #include "ivf_u8.hpp"
 #include "kmeans.hpp"
+#include "omp_commands.hpp"
 
 #include <algorithm>
 #include <numeric>
@@ -55,6 +57,13 @@ namespace
                   "  prs_ann ivf-bench <folder_skupa> <nlist> <nprobe> [broj_upita] [ponavljanja] [udaljenost] [provjera]\n"
                   "                (podrazumijevano 1000 upita, 5 ponavljanja, udaljenost scalar, provjera 1;\n"
                   "                 provjera 0 preskace poredjenje sa skalarnom referencom, za VTune)\n"
+                  "  prs_ann omp-bench <folder_skupa> <nlist> <nprobe> <broj_upita> <ponavljanja> <varijanta> <niti> <raspored> [provjera]\n"
+                  "                (OpenMP pretraga; varijanta kao kod ivf-bench ili u8avx2bq-liste;\n"
+                  "                 niti npr. 1,2,4 ili 1-16; raspored static|dynamic|guided)\n"
+                  "  prs_ann build-bench <folder_skupa> <nlist> <niti> <raspored> <raspored_suma> [ponavljanja] [udaljenost] [sacuvaj]\n"
+                  "                (OpenMP k-means i punjenje listi; raspored_suma padded|unpadded|shared|shared-padded;\n"
+                  "                 sacuvaj 1 cuva indeks ako ne postoji)\n"
+                  "  prs_ann mem-bench <MB> <niti> [ponavljanja]   (propusnost paralelnog citanja memorije)\n"
                   "\n"
                   "  folder_skupa  npr. data/siftsmall ili data/sift\n"
                   "  broj_upita    koliko prvih upita provjeriti (0 = svi; podrazumijevano 0)\n"
@@ -334,37 +343,17 @@ namespace
         const ann::FloatMatrix base = ann::read_fvecs(dir / (name + "_base.fvecs"));
         const ann::FloatMatrix queries = ann::read_fvecs(dir / (name + "_query.fvecs"), max_queries);
         const ann::IntMatrix gt = ann::read_ivecs(dir / (name + "_groundtruth.ivecs"), max_queries);
-        constexpr std::uint64_t seed = 20261107;
         constexpr std::size_t k = 10;
-        const fs::path index_path =
-            dir / (name + "_ivf_nlist" + std::to_string(nlist) + "_seed" + std::to_string(seed) + ".bin");
 
         std::printf("Skup:      %s, base = %zu, upita = %zu, d = %zu (%s)\n", name.c_str(), base.n, queries.n, base.d,
                     build_name());
-        if (fs::exists(index_path))
-            std::printf("Indeks:    ucitan iz %s\n", index_path.string().c_str());
-        else
-        {
-            const ann::FloatMatrix learn = ann::read_fvecs(dir / (name + "_learn.fvecs"));
-            ann::KMeansParams km;
-            km.seed = seed;
-            ann::IvfFlatSeq builder(ann::l2_scalar, km);
-            const auto t0 = std::chrono::steady_clock::now();
-            builder.train(learn, nlist);
-            builder.add(base);
-            ann::save_ivf_lists(builder.lists(), index_path);
-            std::printf("Indeks:    napravljen skalarnom verzijom za %.1f s i sacuvan u %s\n", seconds_since(t0),
-                        index_path.string().c_str());
-        }
+        // Sačuvani indeks (ili ga napravi skalarnom verzijom); zajedničko sa omp-bench.
+        ann::cli::ensure_ivf_index(dir, nlist, base);
 
         auto load_index = [&](ann::DistFn dist)
         {
-            ann::IvfLists lists = ann::load_ivf_lists(index_path);
-            if (!ann::ivf_lists_match(lists, nlist, base.d, base.n) || !ann::ivf_lists_match_base(lists, base))
-                throw std::runtime_error("indeks " + index_path.string() +
-                                         " ne odgovara nlist-u ili bazi; obrisati ga da se napravi ponovo");
             ann::IvfFlatSeq index(dist);
-            index.set_lists(std::move(lists));
+            index.set_lists(ann::cli::load_ivf_index(dir, nlist, base));
             return index;
         };
 
@@ -549,6 +538,31 @@ int main(int argc, char** argv)
             const std::string dist = argc >= 8 ? argv[7] : "scalar";
             const bool check = argc >= 9 ? parse_size(argv[8], "provjera") != 0 : true;
             return run_ivf_bench(argv[2], nlist, nprobe, max_queries, repeats, dist, check);
+        }
+        // OpenMP faza (docs/openmp/): src/omp/commands.cpp.
+        if (argc >= 10 && std::string(argv[1]) == "omp-bench")
+        {
+            const std::size_t nlist = parse_size(argv[3], "nlist");
+            const std::size_t nprobe = parse_size(argv[4], "nprobe");
+            const std::size_t max_queries = parse_size(argv[5], "broj_upita");
+            const int repeats = static_cast<int>(parse_size(argv[6], "ponavljanja"));
+            const bool check = argc >= 11 ? parse_size(argv[10], "provjera") != 0 : true;
+            return ann::cli::run_omp_bench(argv[2], nlist, nprobe, max_queries, repeats, argv[7], argv[8], argv[9],
+                                           check);
+        }
+        if (argc >= 7 && std::string(argv[1]) == "build-bench")
+        {
+            const std::size_t nlist = parse_size(argv[3], "nlist");
+            const int repeats = argc >= 8 ? static_cast<int>(parse_size(argv[7], "ponavljanja")) : 3;
+            const std::string dist = argc >= 9 ? argv[8] : "scalar";
+            const bool save = argc >= 10 ? parse_size(argv[9], "sacuvaj") != 0 : false;
+            return ann::cli::run_build_bench(argv[2], nlist, argv[4], argv[5], argv[6], repeats, dist, save);
+        }
+        if (argc >= 4 && std::string(argv[1]) == "mem-bench")
+        {
+            const std::size_t mb = parse_size(argv[2], "MB");
+            const int repeats = argc >= 5 ? static_cast<int>(parse_size(argv[4], "ponavljanja")) : 5;
+            return ann::cli::run_mem_bench(mb, argv[3], repeats);
         }
         print_usage();
         return 2;

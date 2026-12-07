@@ -1,0 +1,3 @@
+Process,CPU Time,CPU Time:Effective Time,CPU Time:Spin Time,CPU Time:Overhead Time,Wait Time,Wait Time:Idle,Wait Time:Poor,Wait Time:Ok,Wait Time:Ideal,Wait Time:Over,Wait Count,PID
+prs_ann.exe,121.945367,114.454741,7.490626,0.0,13.604383,1.594681,11.441575,0.568127,0.0,0.0,10492,2144
+cmd.exe,0.009067,0.0,0.009067,0.0,8.914000,0.149457,1.957507,3.512310,3.294726,0.0,1,15208

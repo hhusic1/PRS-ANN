@@ -56,6 +56,12 @@ namespace ann
     void select_probes(const float* query, const FloatMatrix& centroids, DistFn dist,
                        std::size_t nprobe, std::vector<Neighbor>& probes);
 
+    // Imbalance faktor listi, kao u FAISS-u: nlist · Σ|L_i|² / N². Jednak je 1
+    // kad su sve liste iste dužine, a nlist kad su svi vektori u jednoj listi.
+    // Pokazuje koliko se razlikuje cijena upita (docs/openmp/). Prazan indeks
+    // baca std::invalid_argument.
+    double imbalance_factor(const IvfLists& lists);
+
     // Sekvencijalna verzija (referenca). OpenMP verzija će imati isti
     // interfejs: train(learn, nlist), add(base), search(queries, k, nprobe).
     class IvfFlatSeq

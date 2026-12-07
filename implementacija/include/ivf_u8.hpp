@@ -13,6 +13,7 @@
 // je identičan float pretrazi (isti ID-evi i udaljenosti).
 #include "dataset.hpp"
 #include "ivf_index.hpp"
+#include "omp_config.hpp"
 #include "topk.hpp"
 
 #include <cstddef>
@@ -53,6 +54,18 @@ namespace ann
     const std::vector<U8DistanceVariant>& u8_distance_variants();
     const U8DistanceVariant* find_u8_distance(std::string_view name);
 
+    // Strategija OpenMP pretrage za varijante sa upitima grupisanim po listi
+    // (u8avx2bq), docs/openmp/dizajn.md:
+    //  - QueryBlocks: niti dobijaju blokove upita; unutar bloka grupisanje po listama,
+    //  - Lists: niti dobijaju liste; svaka nit ima heap po upitu, a na kraju se
+    //    heapovi niti spoje (top-k ima strogi poredak, pa je rezultat isti).
+    // Za ostale varijante se ne koristi (tamo je pretraga paralelna po upitima).
+    enum class U8GroupStrategy
+    {
+        QueryBlocks,
+        Lists
+    };
+
     // Pretvara n floatova u uint8. Vraća false ako neka vrijednost nije cijeli
     // broj u [0, 255] (tada sadržaj dst nije definisan).
     bool to_u8_exact(const float* src, std::size_t n, std::uint8_t* dst);
@@ -73,6 +86,12 @@ namespace ann
         // strogi poredak (udaljenost, pa ID), pa je rezultat identičan.
         SearchResult search(const FloatMatrix& queries, std::size_t k, std::size_t nprobe,
                             std::size_t* scanned = nullptr) const;
+
+        // OpenMP verzija (src/omp/ivf_u8_omp.cpp): isti rezultat kao search.
+        // Bez grupisanja paralelno po upitima; sa grupisanjem po strategiji.
+        SearchResult search_omp(const FloatMatrix& queries, std::size_t k, std::size_t nprobe, const OmpConfig& omp,
+                                U8GroupStrategy strategy = U8GroupStrategy::QueryBlocks,
+                                std::size_t* scanned = nullptr) const;
 
         std::size_t nlist() const { return _centroids.n; }
 

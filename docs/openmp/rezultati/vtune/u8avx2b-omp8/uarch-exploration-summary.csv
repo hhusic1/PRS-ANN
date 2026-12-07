@@ -1,0 +1,186 @@
+Hierarchy Level,Metric Name,Metric Value
+0,Elapsed Time,11.631814
+1,Clockticks,261451480000
+2,Performance-core (P-core),261016080000
+2,Efficient-core (E-core),435400000
+1,Instructions Retired,228149600000
+2,Performance-core (P-core),227533820000
+2,Efficient-core (E-core),615780000
+1,CPI Rate,1.145965
+2,Performance-core (P-core),1.147153
+2,Efficient-core (E-core),0.707071
+1,MUX Reliability,0.999362
+1,Performance-core (P-core),
+2,Retiring,32.6
+3,Light Operations,28.3
+4,FP Arithmetic,1.2
+5,FP x87,0.0
+5,FP Scalar,1.2
+5,FP Vector,0.0
+6,128-bit FP Vector,0.0
+6,256-bit FP Vector,0.0
+4,Integer Operations,31.8
+5,128-bit Integer Vector Operations,0.3
+5,256-bit Vector Operations,31.5
+4,Memory Operations,6.2
+4,Fused Instructions,0.6
+4,Non Fused Branches,1.5
+4,Other,0.0
+5,Nop Instructions,0.1
+5,Shuffles_256b,0.0
+3,Heavy Operations,4.3
+4,Few Uops Instructions,4.3
+4,Microcode Sequencer,0.0
+5,Assists,0.0
+6,Page Faults,0.0
+6,FP Assists,0.0
+6,AVX Assists,0.0
+5,CISC,0.0
+2,Front-End Bound,8.6
+3,Front-End Latency,6.5
+4,ICache Misses,0.3
+5,Code L2 Hit,0.0
+5,Code L2 Miss,0.4
+4,ITLB Misses,0.3
+5,Code STLB Hit,0.2
+5,Code STLB Miss,0.1
+6,Code STLB Miss 4K,0.0
+6,Code STLB Miss 2M,0.0
+4,Branch Resteers,0.2
+5,Mispredicts Resteers,0.0
+5,Clears Resteers,0.2
+5,Unknown Branches,0.0
+4,MS Switches,0.0
+4,Length Changing Prefixes,0.0
+4,DSB Switches,0.2
+3,Front-End Bandwidth,2.1
+4,Front-End Bandwidth MITE,0.4
+5,Decoder-0 Alone,0.1
+4,Front-End Bandwidth DSB,4.2
+4,Front-End Bandwidth LSD,0.5
+4,MS,0.1
+4,(Info) DSB Coverage,78.1
+4,(Info) LSD Coverage,11.7
+4,(Info) DSB Misses,1.3
+2,Bad Speculation,1.6
+3,Branch Mispredict,0.2
+4,Other Mispredicts,0.2
+3,Machine Clears,1.4
+4,Other Nukes,1.4
+2,Back-End Bound,57.2
+3,Memory Bound,41.7
+4,L1 Bound,2.4
+5,DTLB Overhead,1.4
+6,Load STLB Hit,0.3
+6,Load STLB Miss,1.0
+7,Load STLB Miss 4K,1.0
+7,Load STLB Miss 2M,0.0
+7,Load STLB Miss 1G,0.0
+5,Loads Blocked by Store Forwarding,0.0
+5,L1 Latency Dependency,5.6
+5,Lock Latency,0.0
+5,Split Loads,0.0
+5,FB Full,0.5
+4,L2 Bound,0.8
+5,L2 Hit Latency,14.0
+4,L3 Bound,23.5
+5,L3 Latency,2.8
+5,SQ Full,21.9
+4,DRAM Bound,29.9
+5,Memory Bandwidth,83.5
+5,Memory Latency,8.9
+4,Store Bound,0.0
+5,Store Latency,0.7
+5,Split Stores,0.0
+5,DTLB Store Overhead,0.4
+6,Store STLB Hit,0.2
+6,Store STLB Miss,0.2
+7,Store STLB Miss 4K,0.0
+7,Store STLB Miss 2M,0.0
+7,Store STLB Miss 1G,0.0
+3,Core Bound,15.5
+4,Divider,0.0
+5,FP Divider,0.0
+5,INT Divider,0.0
+4,Serializing Operations,0.5
+5,Slow Pause,0.0
+5,C01 Wait,0.0
+5,C02 Wait,0.0
+5,Memory Fence,0.0
+4,Port Utilization,24.6
+5,Cycles of 0 Ports Utilized,0.0
+6,Mixing Vectors,0.0
+5,Cycles of 1 Port Utilized,19.0
+5,Cycles of 2 Ports Utilized,11.3
+5,Cycles of 3+ Ports Utilized,11.8
+6,ALU Operation Utilization,25.9
+7,Port 0,30.2
+7,Port 1,30.1
+7,Port 6,19.7
+6,Load Operation Utilization,12.3
+6,Store Operation Utilization,2.8
+5,Vector Capacity Usage (FPU),6.2
+1,Efficient-core (E-core),
+2,Retiring,37.5
+3,Arith Ops,30.7
+4,Non Divider,30.7
+4,FP Divide,0.0
+4,Int Divider,0.0
+3,Mem Ops,6.8
+4,Loads,4.4
+4,Stores,2.3
+2,Front-End Bound,24.6
+3,IFetch Latency,13.6
+4,ICache Misses,8.1
+4,ITLB Misses,3.3
+4,BACLEARS,2.6
+4,Branch Resteers,0.0
+3,IFetch Bandwidth,11.0
+4,Cisc,6.2
+4,Decode,8.1
+4,Pre-Decode Wrong,0.4
+4,Front-End Other,2.6
+2,Bad Speculation,0.0
+3,Branch Mispredict,7.3
+3,Machine Clears,0.0
+4,Ucode_Assist,0.0
+4,Machine_Restart,0.0
+2,Back-End Bound,41.2
+3,Memory Subsystem Bound,8.8
+4,L2 Bound,6.6
+4,L2 Miss,5.1
+5,L3 Bound,1.5
+5,Memory Bound,3.7
+3,Core Bound,32.3
+4,Serializing Operations,12.9
+5,Pause,0.3
+5,TPause,0.0
+4,L1 Bound,12.9
+4,RB Bound,0.0
+4,Store Bound,0.2
+4,Execution Bound,6.1
+4,Allocation Bound,0.4
+5,Allocation Restriction,0.4
+2,Info Metrics,
+3,Stores Bound,0.001778
+3,Load Bound,0.216814
+1,Average CPU Frequency,3388036156.849402
+1,Total Thread Count,11
+1,Paused Time,0.0
+0,Effective Physical Core Utilization,28.4% (3.410 out of 12)
+1,Effective Logical Core Utilization,41.5% (6.634 out of 16)
+0,Collection and Platform Info,
+1,Application Command Line,cmd.exe "/c" "start" "/b" "/wait" "/affinity" "FF" "<repo>\implementacija\build\provjera\prs_ann.exe" "omp-bench" "data/sift" "256" "32" "1000" "24" "u8avx2b" "8" "dynamic" "0" 
+1,Operating System,Microsoft Windows 11
+1,Computer Name,DESKTOP-3C81MFD
+1,Result Size,120497699
+1,Collection start time,14:26:14 07/12/2026 UTC
+1,Collection stop time,14:26:25 07/12/2026 UTC
+1,Collector Type,Event-based sampling driver
+1,CPU,
+2,Name,Intel(R) microarchitecture code named Alderlake-P
+2,Frequency,3110401610
+2,Logical CPU Count,16
+2,Cache Allocation Technology,
+3,Level 2 capability,not detected
+3,Level 3 capability,not detected

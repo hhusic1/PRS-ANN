@@ -1,0 +1,2 @@
+Process,CPU Time,CPU Time:Effective Time,CPU Time:Spin Time,CPU Time:Overhead Time,Instructions Retired,Microarchitecture Usage(%),Microarchitecture Usage:Microarchitecture Usage(%),Microarchitecture Usage:CPI Rate,PID
+prs_ann.exe,143.133518,143.132518,0.001000,0.0,106753860000,21.6,21.6,1.464458,31608

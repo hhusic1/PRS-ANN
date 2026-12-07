@@ -9,3 +9,7 @@ data/
 .venv/
 __pycache__/
 *.pyc
+
+# OpenMP: probni rezultati na SIFT10K (mjeri.ps1 -Skup siftsmall), samo za provjeru skripti
+docs/openmp/rezultati/*-siftsmall.*
+docs/openmp/slike/siftsmall/
