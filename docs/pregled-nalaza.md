@@ -7,11 +7,27 @@ Ovaj dokument skuplja na jednom mjestu sve nalaze iz dva posljednja koraka proje
 
 Za svaki nalaz: **šta smo pitali**, **šta smo uradili**, **rezultat**, **grafikon**, **tačan razlog** i **dokaz** (koja metrika ili mjerenje to pokazuje). Gdje je nešto tumačenje, a ne mjerenje, to je napisano.
 
+## Kako se čita ime varijante
+
+Ime se slaže od dijelova. Primjer: **`u8avx2bq-liste`** = `u8` + `avx2` + `b` + `q` + `-liste`.
+
+| dio imena | značenje | gdje je objašnjeno |
+|---|---|---|
+| `scalar` | obična petlja, jedan broj po instrukciji; referenca za tačnost | polazna tačka |
+| `auto` | kompajler sam vektorizuje petlju (`-O3`) | SIMD faza |
+| `omp` | `#pragma omp simd reduction`: kompajleru dozvolimo da preuredi sabiranje. **To je SIMD, ne OpenMP niti** | SIMD faza |
+| `avx2` | ručno pisane AVX2 + FMA instrukcije, 8 floatova odjednom | SIMD faza |
+| broj na kraju (`4`, `8`, `16`) | broj akumulatora, tj. nezavisnih zbirova; bez broja = 1 | sekcija 4 |
+| `u8` | vektori kao `uint8`, 1 bajt po broju umjesto 4; rezultat identičan jer SIFT ima cijele brojeve 0–255 | sekcija 5 |
+| `b` | blok-jezgro: 4 vektora odjednom, jedan poziv po listi | sekcija 6 |
+| `q` | upiti grupisani po listi: lista se pročita jednom za sve upite koji je traže | sekcija 7 |
+| `-liste` | OpenMP strategija: niti dijele liste umjesto blokova upita | sekcija 8 |
+
 Raniji dio (sekvencijalna verzija, prvo VTune snimanje i SIMD faza) je već prezentovan; ovdje je samo polazna tačka.
 
 ## Cijeli put u jednoj slici
 
-![Cijeli put: ubrzanje od sekvencijalnog scalar](openmp/slike/13-pregled.svg)
+![Cijeli put: ubrzanje u odnosu na sekvencijalni scalar](openmp/slike/13-pregled.svg)
 
 ```mermaid
 flowchart LR
@@ -191,6 +207,46 @@ Ovo je važan nalaz za prezentaciju: **manje instrukcija ne pomaže ako se ne sm
 
 # Dio II: OpenMP
 
+## Sve varijante i sva poređenja
+
+![Sve varijante pri 1, 4, 8 i 16 niti](openmp/slike/04-varijante.svg)
+
+**Svih 15 varijanti** (SIFT1M, 1000 upita, `nprobe` 32, upita u sekundi):
+
+| | varijanta | 1 nit | 16 niti | GB/s pri 16 niti |
+|---|---|---:|---:|---:|
+| float | `scalar` | 89 | 722 | 48,3 |
+| | `scalar4` / `scalar8` / `scalar16` | 137 / 133 / 128 | 723 / 727 / 690 | 46–49 |
+| | `auto` | 124 | 720 | 48,2 |
+| | `omp` | 241 | 712 | 47,7 |
+| | `avx2` / `avx2x4` / `avx2x8` / `avx2x16` | 235 / 250 / 264 / 225 | 726 / 727 / 724 / 722 | 48–49 |
+| `uint8` | `u8` | 112 | 1 192 | 20,0 |
+| | `u8avx2` | 550 | 3 424 | 57,3 |
+| | `u8avx2b` | 773 | 3 500 | 58,6 |
+| | `u8avx2bq` | 1 395 | 8 159 | 136,6 |
+| | `u8avx2bq-liste` | 1 454 | **9 207** | 154,1 |
+
+- **Svih 10 float varijanti sa 16 niti daje ~720 QPS**, koliko god bile brze na jednoj niti. **Razlog:** sve čitaju ~48 GB/s, a to je zid memorije (sekcija 10). Brži kod na jednom jezgru samo ranije stigne do zida.
+- **Zid prelaze samo `uint8` i grupisanje.** **Razlog:** `uint8` čita 4× manje bajtova, a grupisanje čita listu iz RAM-a jednom za više upita (GB/s iznad ~48 je logički protok, dio dolazi iz keša).
+- Ovdje jedna nit nije vezana za P-jezgro, pa je `scalar` sa 1 niti sporiji nego u seriji skaliranja (11,25 s naspram 9,05 s). Izvor: [`openmp/rezultati/tabele.md`](openmp/rezultati/tabele.md), (b).
+
+**Sva poređenja u OpenMP fazi.** Osnovno je SIFT1M, `nlist` 256, `nprobe` 32, 1000 upita, `dynamic`; svaka serija mijenja jednu stvar:
+
+| situacija | šta se mijenja | grafikon | glavni rezultat | sekcija |
+|---|---|---|---|---|
+| Jako skaliranje | 1–16 niti, isti posao | 01, 02 | `scalar` 6,46×, `avx2x4` 2,50×, `liste` 5,38× | 10 |
+| Sve varijante | 15 varijanti × 1, 4, 8, 16 niti | 04 | float sve ~720 QPS | ovdje |
+| Propusnost | logički GB/s naspram `mem-bench` | 03 | float staje na ~48 GB/s | 10 |
+| Hibridni procesor | 4 P; 4 P sa HT; 8 E; svih 16; Windows bez maske | 06 | E ≈ 0,5 P skalarno, ≈ 0,3 P za AVX2 | 11 |
+| Raspoređivanje | `static`, `dynamic`, `guided` | 05 | po listama `static` 41 % sporiji | 12 |
+| Slabo skaliranje | 500 upita po niti | 07 | efikasnost 0,36 ≈ jako 0,40 | 13 |
+| `nprobe` | 1, 8, 32, 128 | 08 | recall 0,47 / 0,93 / 0,998 / 0,999; 9 792 QPS pri 32 | 14 |
+| `nlist` | 256, 1024, 4096 | 09 | `avx2x4` ubrzava tačno koliko manje čita | 10 |
+| k-means i punjenje listi | 1–16 niti; k-means i sa `avx2x4` | 10 | 6,55× i 6,43×; peta nit (E) usporava uz `static` | 15 |
+| Lažno dijeljenje | 4 rasporeda suma × `static`/`dynamic` × 8/16 niti | 11 | nema efekta | 15 |
+| VTune | 4 varijante × 8/16 niti × 4 analize | 12 | `avx2x4` čeka RAM, `liste` računa | 17 |
+| Ispravnost | svako mjerenje naspram sekvencijalnog | – | 270/270 identično | 8 |
+
 ## 8. Šta je paralelizovano i kako znamo da je tačno
 
 | Dio | Kako | Zašto baš tako |
@@ -355,6 +411,17 @@ Ovo je nađeno u pregledu koda, kao i greška u k-meansu kad OpenMP pokrene manj
 - **Grupisane varijante nemaju Memory/L3/DRAM Bound zastavicu.** Umjesto toga VTune označava visok Retiring (70–76 %) i savjetuje manje instrukcija. **Memorijski problem iz VTune faze je riješen; sljedeće usko grlo je računanje.**
 
 **Ograničenje:** VTune usporava program (najviše memory-access, npr. `liste` 75 GB/s logički umjesto 157), pa se brojke porede samo unutar istog snimanja; vremena u ostalim sekcijama su bez VTune-a.
+
+## Šta nismo probali
+
+| šta | zašto bi bilo zanimljivo | šta znamo sada |
+|---|---|---|
+| Blok od 2 ili 8 vektora (sada fiksno 4) | 8 vektora dijeli učitani upit na više vektora | rizik: 8 akumulatora + upit traži više od 16 ymm registara, kao kod `avx2x16` (Store Bound 13,3 %, sekcija 4); tumačenje |
+| Blok-jezgro i grupisanje za float | float varijante su najsporije na 16 niti | blok bez grupisanja ne pomaže dok podaci dolaze iz RAM-a (sekcija 6); float lista je u prosjeku 2 MB i ne staje u L2 (1,25 MB) |
+| Druga veličina bloka upita u OpenMP-u (sada nq / (4 · niti)) | veći blok = lista se više puta iskoristi | VTune: sa 16 niti 42 % iz RAM-a umjesto 21 % (sekcija 17); `-liste` to rješava drugačije |
+| Transponovani blokovi od 8 vektora | bez horizontalnog zbira (lanac `vphaddd`, Core Bound 19,4 %) | cilja tačno ono što je ostalo: računanje (sekcija 7) |
+| Snimanje sa 4 niti bez HT (maska 55) | provjera zašto HT daje +17 % za `u8avx2bq` | VTune razlog nije potvrdio (sekcija 17) |
+| Poređenje sa FAISS-om | da li smo blizu biblioteke koja se koristi u praksi | faza 4, nije počela |
 
 ---
 
