@@ -415,7 +415,7 @@ def sekcija_kmeans(skup):
         out += tabela(["niti", "k-means s", "add s", f"× scalar k-means", "isto kao sačuvani", "najveća razlika centroida"],
                       [[r["niti"], z(r["kmeans_s"], 3), z(r["add_s"], 4),
                         z(po[r["niti"]]["kmeans_s"] / r["kmeans_s"] if r["niti"] in po else None, 2, "×"),
-                        r["identicno_sacuvanom"], r["max_razlika"]] for r in av])
+                        r["identicno_sacuvanom"], z(r["max_razlika"], 3)] for r in av])
     return out
 
 

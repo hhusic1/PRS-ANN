@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="468" viewBox="0 0 780 468" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="780" height="468" rx="8" fill="#fcfcfb"/>
+<text x="24.0" y="34.0" font-size="17" fill="#0b0b0b" text-anchor="start" font-weight="600">Ubrzanje pretrage po broju niti (veće je bolje)</text>
+<text x="24.0" y="56.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">S(n) = T(1) / T(n), maska po redoslijedu punjenja: P-jezgra, pa E-jezgra, pa druga nit P-jezgara</text>
+<rect x="24" y="74" width="12" height="12" rx="3" fill="#2a78d6"/>
+<text x="42.0" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">scalar</text>
+<rect x="95.4" y="74" width="12" height="12" rx="3" fill="#eb6834"/>
+<text x="113.4" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">avx2x4</text>
+<rect x="166.8" y="74" width="12" height="12" rx="3" fill="#1baf7a"/>
+<text x="184.8" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">u8avx2b</text>
+<rect x="245.10000000000002" y="74" width="12" height="12" rx="3" fill="#eda100"/>
+<text x="263.1" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">u8avx2bq (blokovi upita)</text>
+<rect x="440.70000000000005" y="74" width="12" height="12" rx="3" fill="#e87ba4"/>
+<text x="458.7" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">u8avx2bq-liste (po listama)</text>
+<line x1="24" y1="98" x2="40" y2="98" stroke="#52514e" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="46.0" y="102.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">idealno (S = n)</text>
+<rect x="64.0" y="136" width="135.0" height="280" fill="#f1f0ec"/>
+<text x="131.5" y="128.0" font-size="11.5" fill="#52514e" text-anchor="middle" font-weight="normal">P-jezgra</text>
+<text x="334.0" y="128.0" font-size="11.5" fill="#52514e" text-anchor="middle" font-weight="normal">+ E-jezgra</text>
+<rect x="469.0" y="136" width="135.0" height="280" fill="#f1f0ec"/>
+<text x="536.5" y="128.0" font-size="11.5" fill="#52514e" text-anchor="middle" font-weight="normal">+ hyper-threading</text>
+<line x1="64" y1="416.0" x2="604" y2="416.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="56.0" y="420.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">0</text>
+<line x1="64" y1="346.0" x2="604" y2="346.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="56.0" y="350.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">2</text>
+<line x1="64" y1="276.0" x2="604" y2="276.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="56.0" y="280.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">4</text>
+<line x1="64" y1="206.0" x2="604" y2="206.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="56.0" y="210.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">6</text>
+<line x1="64" y1="136.0" x2="604" y2="136.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="56.0" y="140.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">8</text>
+<text x="80.9" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">1</text>
+<text x="114.6" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">2</text>
+<text x="148.4" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">3</text>
+<text x="182.1" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">4</text>
+<text x="215.9" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">5</text>
+<text x="249.6" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">6</text>
+<text x="283.4" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">7</text>
+<text x="317.1" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">8</text>
+<text x="350.9" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">9</text>
+<text x="384.6" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">10</text>
+<text x="418.4" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">11</text>
+<text x="452.1" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">12</text>
+<text x="485.9" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">13</text>
+<text x="519.6" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">14</text>
+<text x="553.4" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">15</text>
+<text x="587.1" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<text transform="translate(18,276.0) rotate(-90)" font-size="12" fill="#52514e" text-anchor="middle">ubrzanje (×)</text>
+<text x="334.0" y="454.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">broj niti</text>
+<polyline points="80.9,381.0 114.6,345.8 148.4,312.8 182.1,280.0 215.9,262.3 249.6,253.9 283.4,240.9 317.1,233.0 350.9,213.7 384.6,203.3 418.4,196.4 452.1,197.3 485.9,189.1 519.6,198.9 553.4,219.5 587.1,189.9" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="80.9" cy="381.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 1 niti: 1,00×</title></circle>
+<circle cx="114.6" cy="345.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 2 niti: 2,01×</title></circle>
+<circle cx="148.4" cy="312.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 3 niti: 2,95×</title></circle>
+<circle cx="182.1" cy="280.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 4 niti: 3,88×</title></circle>
+<circle cx="215.9" cy="262.3" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 5 niti: 4,39×</title></circle>
+<circle cx="249.6" cy="253.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 6 niti: 4,63×</title></circle>
+<circle cx="283.4" cy="240.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 7 niti: 5,00×</title></circle>
+<circle cx="317.1" cy="233.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 8 niti: 5,23×</title></circle>
+<circle cx="350.9" cy="213.7" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 9 niti: 5,78×</title></circle>
+<circle cx="384.6" cy="203.3" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 10 niti: 6,08×</title></circle>
+<circle cx="418.4" cy="196.4" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 11 niti: 6,27×</title></circle>
+<circle cx="452.1" cy="197.3" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 12 niti: 6,25×</title></circle>
+<circle cx="485.9" cy="189.1" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 13 niti: 6,48×</title></circle>
+<circle cx="519.6" cy="198.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 14 niti: 6,20×</title></circle>
+<circle cx="553.4" cy="219.5" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 15 niti: 5,61×</title></circle>
+<circle cx="587.1" cy="189.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 16 niti: 6,46×</title></circle>
+<polyline points="80.9,381.0 114.6,355.1 148.4,343.2 182.1,338.5 215.9,336.6 249.6,333.8 283.4,333.3 317.1,331.2 350.9,329.5 384.6,329.1 418.4,330.5 452.1,330.4 485.9,330.0 519.6,330.3 553.4,329.6 587.1,328.7" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="80.9" cy="381.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 1 niti: 1,00×</title></circle>
+<circle cx="114.6" cy="355.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 2 niti: 1,74×</title></circle>
+<circle cx="148.4" cy="343.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 3 niti: 2,08×</title></circle>
+<circle cx="182.1" cy="338.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 4 niti: 2,21×</title></circle>
+<circle cx="215.9" cy="336.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 5 niti: 2,27×</title></circle>
+<circle cx="249.6" cy="333.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 6 niti: 2,35×</title></circle>
+<circle cx="283.4" cy="333.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 7 niti: 2,36×</title></circle>
+<circle cx="317.1" cy="331.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 8 niti: 2,42×</title></circle>
+<circle cx="350.9" cy="329.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 9 niti: 2,47×</title></circle>
+<circle cx="384.6" cy="329.1" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 10 niti: 2,48×</title></circle>
+<circle cx="418.4" cy="330.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 11 niti: 2,44×</title></circle>
+<circle cx="452.1" cy="330.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 12 niti: 2,45×</title></circle>
+<circle cx="485.9" cy="330.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 13 niti: 2,46×</title></circle>
+<circle cx="519.6" cy="330.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 14 niti: 2,45×</title></circle>
+<circle cx="553.4" cy="329.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 15 niti: 2,47×</title></circle>
+<circle cx="587.1" cy="328.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 16 niti: 2,50×</title></circle>
+<polyline points="80.9,381.0 114.6,355.0 148.4,330.9 182.1,314.1 215.9,308.2 249.6,310.1 283.4,305.8 317.1,299.8 350.9,290.6 384.6,286.3 418.4,282.8 452.1,280.7 485.9,278.9 519.6,276.9 553.4,281.4 587.1,275.7" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="80.9" cy="381.0" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 1 niti: 1,00×</title></circle>
+<circle cx="114.6" cy="355.0" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 2 niti: 1,74×</title></circle>
+<circle cx="148.4" cy="330.9" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 3 niti: 2,43×</title></circle>
+<circle cx="182.1" cy="314.1" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 4 niti: 2,91×</title></circle>
+<circle cx="215.9" cy="308.2" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 5 niti: 3,08×</title></circle>
+<circle cx="249.6" cy="310.1" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 6 niti: 3,03×</title></circle>
+<circle cx="283.4" cy="305.8" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 7 niti: 3,15×</title></circle>
+<circle cx="317.1" cy="299.8" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 8 niti: 3,32×</title></circle>
+<circle cx="350.9" cy="290.6" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 9 niti: 3,58×</title></circle>
+<circle cx="384.6" cy="286.3" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 10 niti: 3,71×</title></circle>
+<circle cx="418.4" cy="282.8" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 11 niti: 3,80×</title></circle>
+<circle cx="452.1" cy="280.7" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 12 niti: 3,87×</title></circle>
+<circle cx="485.9" cy="278.9" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 13 niti: 3,92×</title></circle>
+<circle cx="519.6" cy="276.9" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 14 niti: 3,98×</title></circle>
+<circle cx="553.4" cy="281.4" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 15 niti: 3,85×</title></circle>
+<circle cx="587.1" cy="275.7" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 16 niti: 4,01×</title></circle>
+<polyline points="80.9,381.0 114.6,356.1 148.4,329.8 182.1,301.0 215.9,312.0 249.6,294.4 283.4,289.7 317.1,290.2 350.9,297.7 384.6,285.0 418.4,286.5 452.1,285.1 485.9,271.0 519.6,290.4 553.4,281.2 587.1,278.9" fill="none" stroke="#eda100" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="80.9" cy="381.0" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 1 niti: 1,00×</title></circle>
+<circle cx="114.6" cy="356.1" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 2 niti: 1,71×</title></circle>
+<circle cx="148.4" cy="329.8" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 3 niti: 2,46×</title></circle>
+<circle cx="182.1" cy="301.0" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 4 niti: 3,29×</title></circle>
+<circle cx="215.9" cy="312.0" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 5 niti: 2,97×</title></circle>
+<circle cx="249.6" cy="294.4" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 6 niti: 3,48×</title></circle>
+<circle cx="283.4" cy="289.7" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 7 niti: 3,61×</title></circle>
+<circle cx="317.1" cy="290.2" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 8 niti: 3,60×</title></circle>
+<circle cx="350.9" cy="297.7" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 9 niti: 3,38×</title></circle>
+<circle cx="384.6" cy="285.0" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 10 niti: 3,74×</title></circle>
+<circle cx="418.4" cy="286.5" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 11 niti: 3,70×</title></circle>
+<circle cx="452.1" cy="285.1" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 12 niti: 3,74×</title></circle>
+<circle cx="485.9" cy="271.0" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 13 niti: 4,14×</title></circle>
+<circle cx="519.6" cy="290.4" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 14 niti: 3,59×</title></circle>
+<circle cx="553.4" cy="281.2" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 15 niti: 3,85×</title></circle>
+<circle cx="587.1" cy="278.9" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 16 niti: 3,92×</title></circle>
+<polyline points="80.9,381.0 114.6,349.1 148.4,312.9 182.1,280.1 215.9,284.5 249.6,271.2 283.4,275.6 317.1,262.4 350.9,254.7 384.6,252.8 418.4,236.0 452.1,243.3 485.9,225.3 519.6,259.8 553.4,217.0 587.1,227.7" fill="none" stroke="#e87ba4" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="80.9" cy="381.0" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 1 niti: 1,00×</title></circle>
+<circle cx="114.6" cy="349.1" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 2 niti: 1,91×</title></circle>
+<circle cx="148.4" cy="312.9" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 3 niti: 2,95×</title></circle>
+<circle cx="182.1" cy="280.1" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 4 niti: 3,88×</title></circle>
+<circle cx="215.9" cy="284.5" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 5 niti: 3,76×</title></circle>
+<circle cx="249.6" cy="271.2" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 6 niti: 4,14×</title></circle>
+<circle cx="283.4" cy="275.6" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 7 niti: 4,01×</title></circle>
+<circle cx="317.1" cy="262.4" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 8 niti: 4,39×</title></circle>
+<circle cx="350.9" cy="254.7" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 9 niti: 4,61×</title></circle>
+<circle cx="384.6" cy="252.8" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 10 niti: 4,66×</title></circle>
+<circle cx="418.4" cy="236.0" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 11 niti: 5,14×</title></circle>
+<circle cx="452.1" cy="243.3" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 12 niti: 4,94×</title></circle>
+<circle cx="485.9" cy="225.3" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 13 niti: 5,45×</title></circle>
+<circle cx="519.6" cy="259.8" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 14 niti: 4,46×</title></circle>
+<circle cx="553.4" cy="217.0" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 15 niti: 5,69×</title></circle>
+<circle cx="587.1" cy="227.7" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 16 niti: 5,38×</title></circle>
+<polyline points="80.9,381.0 317.1,136.0" fill="none" stroke="#52514e" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="618.0" cy="189.9" r="4" fill="#2a78d6"/>
+<text x="627.0" y="193.9" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">scalar 6,46×</text>
+<circle cx="618.0" cy="227.7" r="4" fill="#e87ba4"/>
+<text x="627.0" y="231.7" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">u8avx2bq-liste 5,38×</text>
+<circle cx="618.0" cy="275.7" r="4" fill="#1baf7a"/>
+<text x="627.0" y="279.7" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">u8avx2b 4,01×</text>
+<circle cx="618.0" cy="290.7" r="4" fill="#eda100"/>
+<text x="627.0" y="294.7" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">u8avx2bq 3,92×</text>
+<circle cx="618.0" cy="328.7" r="4" fill="#eb6834"/>
+<text x="627.0" y="332.7" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">avx2x4 2,50×</text>
+</svg>

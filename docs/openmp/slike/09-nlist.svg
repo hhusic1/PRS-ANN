@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="414" viewBox="0 0 780 414" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="780" height="414" rx="8" fill="#fcfcfb"/>
+<text x="24.0" y="34.0" font-size="17" fill="#0b0b0b" text-anchor="start" font-weight="600">Broj listi (nlist): brzina pretrage pri 16 niti, nprobe 32 (veće je bolje)</text>
+<text x="24.0" y="56.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">više listi = kraće liste i manje skeniranih vektora po upitu, ali niži recall pri istom nprobe</text>
+<rect x="24" y="74" width="12" height="12" rx="3" fill="#2a78d6"/>
+<text x="42.0" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">scalar</text>
+<rect x="95.4" y="74" width="12" height="12" rx="3" fill="#eb6834"/>
+<text x="113.4" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">avx2x4</text>
+<rect x="166.8" y="74" width="12" height="12" rx="3" fill="#1baf7a"/>
+<text x="184.8" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">u8avx2b</text>
+<rect x="245.10000000000002" y="74" width="12" height="12" rx="3" fill="#eda100"/>
+<text x="263.1" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">u8avx2bq (blokovi upita)</text>
+<rect x="440.70000000000005" y="74" width="12" height="12" rx="3" fill="#e87ba4"/>
+<text x="458.7" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">u8avx2bq-liste (po listama)</text>
+<line x1="64" y1="364.0" x2="756" y2="364.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="56.0" y="368.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">0</text>
+<line x1="64" y1="301.5" x2="756" y2="301.5" stroke="#e4e3df" stroke-width="1"/>
+<text x="56.0" y="305.5" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">10k</text>
+<line x1="64" y1="239.0" x2="756" y2="239.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="56.0" y="243.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">20k</text>
+<line x1="64" y1="176.5" x2="756" y2="176.5" stroke="#e4e3df" stroke-width="1"/>
+<text x="56.0" y="180.5" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">30k</text>
+<line x1="64" y1="114.0" x2="756" y2="114.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="56.0" y="118.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">40k</text>
+<text x="56.0" y="102.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="normal">upita u sekundi</text>
+<path d="M100.3,364.0 V363.5 A4,4 0 0 1 104.3,359.5 H126.3 A4,4 0 0 1 130.3,363.5 V364.0 Z" fill="#2a78d6"><title>nlist 256, scalar: 720 QPS</title></path>
+<text x="115.3" y="354.5" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">720</text>
+<path d="M132.3,364.0 V363.4 A4,4 0 0 1 136.3,359.4 H158.3 A4,4 0 0 1 162.3,363.4 V364.0 Z" fill="#eb6834"><title>nlist 256, avx2x4: 729 QPS</title></path>
+<text x="147.3" y="354.4" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">729</text>
+<path d="M164.3,364.0 V346.0 A4,4 0 0 1 168.3,342.0 H190.3 A4,4 0 0 1 194.3,346.0 V364.0 Z" fill="#1baf7a"><title>nlist 256, u8avx2b: 3 524 QPS</title></path>
+<text x="179.3" y="337.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">3,5k</text>
+<path d="M196.3,364.0 V316.3 A4,4 0 0 1 200.3,312.3 H222.3 A4,4 0 0 1 226.3,316.3 V364.0 Z" fill="#eda100"><title>nlist 256, u8avx2bq: 8 268 QPS</title></path>
+<text x="211.3" y="307.3" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">8,3k</text>
+<path d="M228.3,364.0 V316.6 A4,4 0 0 1 232.3,312.6 H254.3 A4,4 0 0 1 258.3,316.6 V364.0 Z" fill="#e87ba4"><title>nlist 256, u8avx2bq-liste: 8 223 QPS</title></path>
+<text x="243.3" y="307.6" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">8,2k</text>
+<text x="179.3" y="382.0" font-size="12.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">nlist 256</text>
+<text x="179.3" y="399.0" font-size="11.5" fill="#52514e" text-anchor="middle" font-weight="normal">recall 0,998 · imbalance 1,09</text>
+<path d="M331.0,364.0 V351.8 A4,4 0 0 1 335.0,347.8 H357.0 A4,4 0 0 1 361.0,351.8 V364.0 Z" fill="#2a78d6"><title>nlist 1024, scalar: 2 598 QPS</title></path>
+<text x="346.0" y="342.8" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">2,6k</text>
+<path d="M363.0,364.0 V350.7 A4,4 0 0 1 367.0,346.7 H389.0 A4,4 0 0 1 393.0,350.7 V364.0 Z" fill="#eb6834"><title>nlist 1024, avx2x4: 2 762 QPS</title></path>
+<text x="378.0" y="341.7" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">2,8k</text>
+<path d="M395.0,364.0 V291.7 A4,4 0 0 1 399.0,287.7 H421.0 A4,4 0 0 1 425.0,291.7 V364.0 Z" fill="#1baf7a"><title>nlist 1024, u8avx2b: 12 200 QPS</title></path>
+<text x="410.0" y="282.7" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">12k</text>
+<path d="M427.0,364.0 V247.6 A4,4 0 0 1 431.0,243.6 H453.0 A4,4 0 0 1 457.0,247.6 V364.0 Z" fill="#eda100"><title>nlist 1024, u8avx2bq: 19 261 QPS</title></path>
+<text x="442.0" y="238.6" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">19k</text>
+<path d="M459.0,364.0 V196.1 A4,4 0 0 1 463.0,192.1 H485.0 A4,4 0 0 1 489.0,196.1 V364.0 Z" fill="#e87ba4"><title>nlist 1024, u8avx2bq-liste: 27 506 QPS</title></path>
+<text x="474.0" y="187.1" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">28k</text>
+<text x="410.0" y="382.0" font-size="12.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">nlist 1024</text>
+<text x="410.0" y="399.0" font-size="11.5" fill="#52514e" text-anchor="middle" font-weight="normal">recall 0,974 · imbalance 1,16</text>
+<path d="M561.7,364.0 V329.1 A4,4 0 0 1 565.7,325.1 H587.7 A4,4 0 0 1 591.7,329.1 V364.0 Z" fill="#2a78d6"><title>nlist 4096, scalar: 6 230 QPS</title></path>
+<text x="576.7" y="320.1" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">6,2k</text>
+<path d="M593.7,364.0 V311.1 A4,4 0 0 1 597.7,307.1 H619.7 A4,4 0 0 1 623.7,311.1 V364.0 Z" fill="#eb6834"><title>nlist 4096, avx2x4: 9 105 QPS</title></path>
+<text x="608.7" y="302.1" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">9,1k</text>
+<path d="M625.7,364.0 V263.6 A4,4 0 0 1 629.7,259.6 H651.7 A4,4 0 0 1 655.7,263.6 V364.0 Z" fill="#1baf7a"><title>nlist 4096, u8avx2b: 16 708 QPS</title></path>
+<text x="640.7" y="254.6" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">17k</text>
+<path d="M657.7,364.0 V254.0 A4,4 0 0 1 661.7,250.0 H683.7 A4,4 0 0 1 687.7,254.0 V364.0 Z" fill="#eda100"><title>nlist 4096, u8avx2bq: 18 240 QPS</title></path>
+<text x="672.7" y="245.0" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">18k</text>
+<path d="M689.7,364.0 V231.1 A4,4 0 0 1 693.7,227.1 H715.7 A4,4 0 0 1 719.7,231.1 V364.0 Z" fill="#e87ba4"><title>nlist 4096, u8avx2bq-liste: 21 911 QPS</title></path>
+<text x="704.7" y="222.1" font-size="11" fill="#0b0b0b" text-anchor="middle" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">22k</text>
+<text x="640.7" y="382.0" font-size="12.5" fill="#0b0b0b" text-anchor="middle" font-weight="600">nlist 4096</text>
+<text x="640.7" y="399.0" font-size="11.5" fill="#52514e" text-anchor="middle" font-weight="normal">recall 0,914 · imbalance 1,40</text>
+</svg>

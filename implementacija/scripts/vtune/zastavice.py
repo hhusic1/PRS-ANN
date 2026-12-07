@@ -2,8 +2,10 @@
 
 Upotreba (iz korijena repoa; VTune instaliran, rezultati u %LOCALAPPDATA%\\prs-vtune):
     python implementacija/scripts/vtune/zastavice.py scalar avx2x4 u8avx2 u8avx2b u8avx2bq
+OpenMP faza (imena <varijanta>-omp<niti>, izlaz u drugi folder):
+    python implementacija/scripts/vtune/zastavice.py --izlaz docs/openmp/rezultati/vtune avx2x4-omp8 avx2x4-omp16
 
-Za svaku varijantu i analizu (hotspots, uarch-exploration, memory-access) pokreće
+Za svaku varijantu i analizu (threading, hotspots, uarch-exploration, memory-access; koje postoje) pokreće
     vtune -report summary -r <rezultat> -report-knob show-issues=true -format text
 i izdvaja označene metrike: to su redovi iza kojih VTune ispisuje opis problema
 (redovi koji počinju sa '|'). Piše:
@@ -21,7 +23,7 @@ from pathlib import Path
 VTUNE = r"C:\Program Files (x86)\Intel\oneAPI\vtune\latest\bin64\vtune.exe"
 SIROVI = Path(os.environ.get("LOCALAPPDATA", "")) / "prs-vtune"
 REZULTATI = Path(__file__).resolve().parents[3] / "docs" / "vtune" / "rezultati"
-ANALIZE = ["hotspots", "uarch-exploration", "memory-access"]
+ANALIZE = ["threading", "hotspots", "uarch-exploration", "memory-access"]   # threading samo u OpenMP fazi
 
 # Grupa metrike po imenu (prvo poklapanje važi). "Back-End Bound" je zbir
 # Memory Bound + Core Bound, pa je posebna grupa. "zauzetost" su zastavice koje
@@ -72,9 +74,15 @@ def zastavice(tekst):
     return out
 
 
-def main(varijante):
+def main(argumenti):
+    folder, varijante = REZULTATI, list(argumenti)
+    if "--izlaz" in varijante:
+        i = varijante.index("--izlaz")
+        folder = Path(varijante[i + 1])
+        del varijante[i:i + 2]
+    varijante = varijante or ["scalar", "avx2x4", "u8avx2", "u8avx2b", "u8avx2bq"]
     tekst = ["Metrike koje VTune oznacava (crvena zastavica), sa VTune-ovim opisom.",
-             "Generisano: python implementacija/scripts/vtune/zastavice.py " + " ".join(varijante),
+             "Generisano: python implementacija/scripts/vtune/zastavice.py " + " ".join(argumenti or varijante),
              "Izvor: vtune -report summary -r %LOCALAPPDATA%\\prs-vtune\\<varijanta>-<analiza> "
              "-report-knob show-issues=true -format text", ""]
     redovi = []
@@ -96,8 +104,9 @@ def main(varijante):
                 tekst.append("  (nema oznacenih metrika)")
             tekst.append("")
             print(f"{v} / {a}: {len(nadjene)}")
-    (REZULTATI / "oznacene-metrike.txt").write_text("\n".join(tekst) + "\n", encoding="utf-8")
-    with open(REZULTATI / "zastavice.csv", "w", encoding="utf-8", newline="") as f:
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "oznacene-metrike.txt").write_text("\n".join(tekst) + "\n", encoding="utf-8")
+    with open(folder / "zastavice.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["varijanta", "analiza", "jezgro", "metrika", "vrijednost", "grupa"])
         w.writerows(redovi)
@@ -105,4 +114,4 @@ def main(varijante):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    main(sys.argv[1:] or ["scalar", "avx2x4", "u8avx2", "u8avx2b", "u8avx2bq"])
+    main(sys.argv[1:])

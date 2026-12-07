@@ -121,5 +121,6 @@ foreach ($dist in $Distances) {
         Copy-Item (Join-Path $ResultRoot "$name-$analysis-functions.csv") (Join-Path $outDir "$analysis-functions.csv") -Force
     }
 }
-Write-Host "Gotovo. CSV izvjestaji su u $repo\docs\vtune\rezultati\"
+$csvFolder = if ($Threads -gt 0) { "docs\openmp\rezultati\vtune" } else { "docs\vtune\rezultati" }
+Write-Host "Gotovo. CSV izvjestaji su u $repo\$csvFolder\"
 Write-Host "Sirovi rezultati (za VTune GUI) su u $ResultRoot"

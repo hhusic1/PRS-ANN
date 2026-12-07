@@ -398,9 +398,15 @@ def g_recall_qps(skup):
     nprobe = sorted(recall)
     oznaka = {math.log2(n): (f"nprobe {n}", f"recall {z(recall[n], 3)}") for n in nprobe}
     lo, hi = log_granice(sve)
+    # Linije koje se poklapaju (razlika ispod 10 % za svaki nprobe) sakrivaju jedna drugu: reći to u podnaslovu.
+    qps = {v: {r["nprobe"]: r["qps"] for r in s.svi("OMP", varijanta=v, niti=nmax)} for v in ("scalar", "avx2x4")}
+    poklapanje = qps["scalar"] and qps["scalar"].keys() == qps["avx2x4"].keys() and all(
+        abs(qps["scalar"][n] / qps["avx2x4"][n] - 1) < 0.1 for n in qps["scalar"])
     return linijski(f"Recall@10 i brzina po nprobe ({nmax} niti; log skala, veće je bolje)",
-                    "veći nprobe = više pregledanih listi: veći recall, manje upita u sekundi; recall je isti za sve "
-                    "varijante", serije, list(oznaka), hi, "upita u sekundi", "nprobe (broj pregledanih listi)",
+                    ("veći nprobe: veći recall, manje upita u sekundi; recall isti za sve varijante; scalar i avx2x4 "
+                     "se poklapaju (memorija)" if poklapanje else "veći nprobe = više pregledanih listi: veći recall, "
+                     "manje upita u sekundi; recall je isti za sve varijante"),
+                    serije, list(oznaka), hi, "upita u sekundi", "nprobe (broj pregledanih listi)",
                     log_y=True, y_min=lo, x_min=math.log2(nprobe[0]) - 0.5, x_max=math.log2(nprobe[-1]) + 0.5,
                     x_tekst=lambda x: oznaka[x], y_tekst=cijeli,
                     kraj=lambda ime, p: f"{'scalar, 1 nit' if 'sekvenc' in ime else ime.split(' ')[0].rstrip(',')} {k(p[1])}")
