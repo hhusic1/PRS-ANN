@@ -4,7 +4,7 @@ IVF-Flat indeks za približnu pretragu najbližih susjeda (Approximate Nearest N
 
 1. sekvencijalna verzija (referenca) – **gotova i provjerena**,
 2. SIMD verzija funkcije udaljenosti – **gotova**: auto-vektorizacija, `omp simd` i ručni AVX2 + FMA (VTune analiza, [sekcija 12](#12-mjerenje-pretrage-i-vtune)),
-3. OpenMP verzija (izgradnja indeksa i pretraga),
+3. OpenMP verzija – **gotova**: paralelni k-means, punjenje listi i pretraga za sve varijante, rezultati identični sekvencijalnim ([sekcija 13](#13-openmp)),
 4. mjerenja i poređenje sa FAISS `IndexIVFFlat` (CPU).
 
 Ovaj dokument opisuje kako projekat postaviti na novom računaru (Windows, macOS, Linux),
@@ -26,6 +26,7 @@ kako ga pokrenuti, šta se provjerava i kako čitati rezultate.
 10. [IDE](#10-ide)
 11. [Česti problemi](#11-česti-problemi)
 12. [Mjerenje pretrage i VTune](#12-mjerenje-pretrage-i-vtune)
+13. [OpenMP](#13-openmp)
 
 ---
 
@@ -90,7 +91,7 @@ Pravila za Windows:
    ```bash
    brew install cmake ninja
    ```
-3. Za OpenMP fazu (kasnije) – Apple clang nema OpenMP biblioteku:
+3. Za OpenMP fazu – Apple clang nema OpenMP biblioteku:
    ```bash
    brew install libomp
    ```
@@ -182,7 +183,15 @@ cmake --build build/Debug
 
 Rezultat (`build/Release/` i `build/Debug/`):
 - `prs_ann` – glavni program sa komandama (na Windowsu `prs_ann.exe`),
-- `ann_tests` – testovi graničnih slučajeva.
+- `ann_tests` – testovi graničnih slučajeva,
+- `ann_omp_tests` – testovi OpenMP verzije (identičnost sa sekvencijalnom za razne brojeve niti i raspoređivanja).
+
+**Bez CMake-a (Windows, MSYS2 UCRT64):** direktan build sa istim zastavicama kao RelWithDebInfo (`-O3 -g`), koji su
+koristila sva mjerenja u `docs/vtune/` i `docs/openmp/`. Iz korijena repoa, u MSYS2 ili Git Bash:
+```bash
+bash implementacija/scripts/build-msys2.sh implementacija build/provjera
+```
+Pravi `implementacija/build/provjera/prs_ann.exe`, `ann_tests.exe` i `ann_omp_tests.exe` (statički linkovano, i libgomp).
 
 Ako se build pokvari (npr. nakon promjene kompajlera), obrisati folder `build/` i ponoviti konfiguraciju.
 
@@ -336,10 +345,12 @@ implementacija/
 │  ├─ common/         čitanje podataka, ocjena kvaliteta, mjerni okvir
 │  ├─ distance/       funkcije udaljenosti (svaka u svom fajlu, sa svojim zastavicama)
 │  ├─ seq/            sekvencijalna verzija: brute-force, k-means, IVF
-│  ├─ omp/            OpenMP verzija (još prazno)
-│  └─ main.cpp        komande gt-check, kmeans-check, ivf-check, ivf-search
+│  ├─ omp/            OpenMP verzija: k-means, IVF (float i uint8), komande omp-bench, build-bench, mem-bench
+│  └─ main.cpp        komande gt-check, kmeans-check, ivf-check, ivf-search, ivf-bench, ...
 ├─ tests/test_seq.cpp testovi graničnih slučajeva (program ann_tests)
-├─ scripts/           vtune/collect.ps1 (VTune snimanje), vtune/tabela.py (tabele); FAISS i grafikoni slijede
+├─ tests/test_omp.cpp testovi OpenMP verzije (program ann_omp_tests)
+├─ scripts/           build-msys2.sh; vtune/ (VTune snimanje, tabele, grafikoni, zastavice);
+│                     openmp/ (topologija, serija mjerenja, VTune, tabele, grafikoni); FAISS slijedi
 ├─ results/           CSV rezultati i grafikoni (još prazno)
 ├─ data/              SIFT podaci (nije na GitHubu)
 ├─ build/             kompajlirani programi (nije na GitHubu)
@@ -361,6 +372,11 @@ Fajlovi, redom kojim podaci prolaze kroz program:
 | `include/ivf_io.hpp`, `src/common/ivf_io.cpp` | Čuvanje i učitavanje indeksa u binarni fajl (magični niz `PRSIVF01`, provjera veličine), da sva mjerenja rade na identičnom indeksu. |
 | `include/eval.hpp`, `src/common/eval.cpp` | `recall_at_k`, poređenje sa groundtruth-om po udaljenostima, provjera strukture listi. |
 | `include/bench.hpp`, `src/common/bench.cpp` | Mjerni okvir iz Lab 1 (`perf::measure`: zagrijavanje, ponavljanja, medijan) – za fazu mjerenja. |
+| `include/omp_config.hpp`, `src/omp/omp_config.cpp` | OpenMP konfiguracija: broj niti, raspoređivanje (`static`/`dynamic`/`guided`, preko `schedule(runtime)`), lista niti iz argumenta ("1-16", "1,4,8"). |
+| `include/kmeans_omp.hpp`, `src/omp/kmeans_omp.cpp` | Paralelni k-means: lokalne sume po niti u `double`, sabrane u fiksnom redoslijedu (bit-identično sekvencijalnom); 4 rasporeda suma za mjerenje lažnog dijeljenja. |
+| `include/ivf_omp.hpp`, `src/omp/ivf_omp.cpp`, `src/omp/imbalance.cpp` | `IvfFlatOmp`: paralelni `train`, `add` (isti raspored listi kao sekvencijalno) i pretraga po upitima; imbalance faktor listi. |
+| `src/omp/ivf_u8_omp.cpp` | Paralelna `uint8` pretraga: po upitima, po blokovima upita (`u8avx2bq`) i po listama (`u8avx2bq-liste`). |
+| `include/omp_commands.hpp`, `src/omp/commands.cpp` | Komande `omp-bench`, `build-bench`, `mem-bench` ([sekcija 13](#13-openmp)). |
 
 Raspored invertovanih listi (CSR):
 ```
@@ -488,3 +504,58 @@ cmd /c start /b /wait /affinity 4 build\Release\prs_ann.exe ivf-bench data/sift 
    ```bash
    python implementacija/scripts/vtune/grafikoni.py
    ```
+
+---
+
+## 13. OpenMP
+
+Rezultati, grafikoni i objašnjenja: [`docs/openmp/izvjestaj.md`](../docs/openmp/izvjestaj.md). Ovdje su komande i
+kako ih ponoviti. Programi iz `build/provjera` (sekcija 5, build bez CMake-a) ili iz CMake builda.
+
+### Komande
+
+```bash
+# pretraga: varijanta sa listom brojeva niti; provjera 1 = poredi sa sekvencijalnom referencom
+./build/provjera/prs_ann omp-bench data/sift 256 32 1000 5 u8avx2bq-liste 1,4,8,16 dynamic 1
+# k-means i punjenje listi: niti, raspoređivanje, raspored suma, ponavljanja, udaljenost, sačuvaj indeks
+./build/provjera/prs_ann build-bench data/sift 256 1-16 static padded 2 scalar
+# propusnost memorije platforme: MB, niti, ponavljanja
+./build/provjera/prs_ann mem-bench 1024 1-16 5
+```
+
+- `omp-bench <skup> <nlist> <nprobe> <upita> <ponavljanja> <varijanta> <niti> <raspored> [provjera]`
+  - `varijanta`: sve iz `ivf-bench` (sekcija 12), plus `u8avx2bq-liste`. Za `u8avx2bq`: `u8avx2bq` dijeli posao po blokovima upita, a `u8avx2bq-liste` po listama, uz spajanje heapova po nitima.
+  - `niti`: lista, npr. `1-16`, `1,4,8,16`.
+  - `raspored`: `static`, `dynamic` ili `guided`.
+  - Ispis i red `CSV-OMP:` za svaki broj niti: vrijeme, QPS, GB/s, recall i broj upita identičnih sekvencijalnoj referenci.
+- `build-bench <skup> <nlist> <niti> <raspored> <raspored_suma> [ponavljanja] [udaljenost] [sacuvaj]`
+  - `raspored_suma`: `padded` (blokovi suma po niti poravnati na 64 B), `unpadded`, `shared` (namjerno lažno dijeljenje) ili `shared-padded`.
+  - Poredi centroide i liste sa sačuvanim indeksom (`identicno sacuvanom`); `sacuvaj` 1 čuva novi indeks ako ga nema.
+  - Ovako su napravljeni indeksi za `nlist` 1024 i 4096.
+- `mem-bench <MB> <niti> [ponavljanja]`: vektorizovan zbir bafera (čisto čitanje), GB/s po broju niti.
+- Na hibridnom procesoru broj niti treba vezati za tačno toliko logičkih jezgara, inače Windows sam bira P- ili E-jezgra:
+  ```powershell
+  cmd /c start /b /wait /affinity 55 build\provjera\prs_ann.exe omp-bench data/sift 256 32 1000 5 avx2x4 4 dynamic
+  ```
+  (55 = logička jezgra 0, 2, 4, 6, tj. po jedno na svakom P-jezgru i5-12500H.)
+
+### Serija mjerenja, tabele, grafikoni, VTune
+
+Iz korijena repoa, PowerShell (ne treba administrator, osim za VTune):
+
+| Korak | Komanda | Rezultat |
+|---|---|---|
+| Topologija i maske | `powershell -ExecutionPolicy Bypass -File implementacija\scripts\openmp\topologija.ps1` | `docs/openmp/rezultati/topologija.txt`, `maske.txt` |
+| Sve serije (SIFT1M, ~1,5 h) | `powershell -ExecutionPolicy Bypass -File implementacija\scripts\openmp\mjeri.ps1 -Serija sve` | `docs/openmp/rezultati/<serija>.txt` |
+| Brza proba (SIFT10K, ~3 min) | `... mjeri.ps1 -Serija sve -Skup siftsmall` | `<serija>-siftsmall.txt` (nije u repou) |
+| Tabele | `python implementacija/scripts/openmp/tabela_omp.py` | `docs/openmp/rezultati/tabele.md` |
+| Grafikoni | `python implementacija/scripts/openmp/grafikoni_omp.py` | `docs/openmp/slike/*.svg` |
+| VTune (administrator) | `powershell -ExecutionPolicy Bypass -File implementacija\scripts\openmp\vtune.ps1` | `docs/openmp/rezultati/vtune/<varijanta>-omp<niti>/` |
+| VTune zastavice | `python implementacija/scripts/vtune/zastavice.py --izlaz docs/openmp/rezultati/vtune avx2x4-omp8 ...` | `oznacene-metrike.txt`, `zastavice.csv` |
+
+`mjeri.ps1` prije svake serije zapisuje režim napajanja i pozadinsko opterećenje. Mjeriti u režimu Best performance,
+na punjaču, bez drugih programa.
+
+**macOS:** Apple clang nema OpenMP, pa treba `libomp` (sekcija 2, macOS). Build na macOS-u nije provjeren u ovoj fazi;
+ako CMake ne nađe OpenMP, dati mu putanju, npr. `-DOpenMP_ROOT=$(brew --prefix libomp)`. AVX2 varijante na Apple
+Silicon ne postoje.

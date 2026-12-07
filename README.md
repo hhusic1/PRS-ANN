@@ -2,6 +2,15 @@
 
 Projekat iz predmeta **Paralelni računarski sistemi**: ANN indeks zasnovan na invertovanim listama (IVF-Flat), implementiran sekvencijalno, a zatim paralelizovan na CPU-u pomoću OpenMP-a i SIMD-a (AVX2).
 
+## Stanje projekta
+
+| Faza | Stanje | Gdje |
+|---|---|---|
+| 1. Sekvencijalna verzija | gotova i provjerena (referenca) | [`implementacija/README.md`](implementacija/README.md) |
+| 2. SIMD i VTune analiza | gotova: AVX2 + FMA, `uint8` vektori, upiti grupisani po listi | [`docs/vtune/izvjestaj.md`](docs/vtune/izvjestaj.md), vodič [`docs/vtune/prezentacija.md`](docs/vtune/prezentacija.md) |
+| 3. OpenMP | gotova: paralelni k-means, punjenje listi i pretraga za sve varijante, rezultati identični sekvencijalnim; mjerenja na SIFT1M | [`docs/openmp/izvjestaj.md`](docs/openmp/izvjestaj.md) |
+| 4. Poređenje sa FAISS-om | nije počela | – |
+
 ## Dokumentacija
 
 U folderu `docs/` nalaze se folderi sa naučno-istraživačkim radovima, linkovima i ostalim dokumentima projekta. Organizacija prati zajednički folder na Google Driveu. Puni navodi, linkovi i kratak opis onoga što iz kojeg rada uzimamo nalaze se u [`docs/literatura.md`](docs/literatura.md).
