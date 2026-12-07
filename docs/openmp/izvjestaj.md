@@ -29,6 +29,11 @@ Dizajn: [`dizajn.md`](dizajn.md). Plan: [`plan-implementacije.md`](plan-implemen
 - **Lažno dijeljenje:**
   - Nema mjerljivog efekta, ni u namjerno naivnoj verziji.
   - Razlog: jedan upis brojača dolazi na ~16,7 µs računanja (256 udaljenosti po tački), pa je cijena dijeljene keš linije ispod 1 %.
+- **VTune (8 i 16 niti, samo pretraga):**
+  - niti rade: 7,3–7,7 od 8 i 13,4–14,8 od 16; grupisane varijante sa 16 niti gube ~1,5–2 niti na čekanje na kraju regije;
+  - `avx2x4` sve čita iz RAM-a (DRAM promet 109–115 % logičkog), a P-jezgra sa 16 niti rade koristan posao u samo 9 % slotova;
+  - `u8avx2bq-liste` iz RAM-a čita samo 7–9 % bajtova, Retiring 76 %: ograničena je računanjem, ne memorijom;
+  - ispravka: float varijante nisu iznad `mem-bench` zbog L3, nego zato što `mem-bench` ne dostiže maksimum platforme (46–47 GB/s).
 
 ## 1. Postavka
 
@@ -127,7 +132,7 @@ Fiksno 1000 upita, maska po redoslijedu punjenja, `dynamic`.
 - **`avx2x4` skoro ne skalira.**
   - Već sa jednom niti čita 19,3 GB/s, a jedno jezgro čisto čita 18,4–19,8 GB/s (`mem-bench`, dva pokretanja). Sa 4 niti je 42,8 GB/s, pa poslije n = 4 vrijeme pada još malo: 1,56 s sa 4 niti, 1,39 s sa 16.
   - Amdahl daje f = 0,228, ali to **nije serijski kod**: dio koji se ne ubrzava je dijeljena propusnost memorije. Amdahlov model pretpostavlja da se paralelni dio ubrzava linearno, a ovdje to ne važi.
-- **`u8avx2b`** čita 4× manje bajtova, pa memorija kasnije postaje granica. Sa 16 niti je na 55,9 GB/s logičkog protoka, tj. i on je blizu zida. Da je dio iznad platforme iz L3, tumačenje je; provjera je VTune Memory Access (sekcija 14).
+- **`u8avx2b`** čita 4× manje bajtova, pa memorija kasnije postaje granica. Sa 16 niti je na 55,9 GB/s logičkog protoka, tj. i on je blizu zida. VTune pokazuje da sa 16 niti ~13 % bajtova dolazi iz keša, a ostalo iz RAM-a (sekcija 14.2).
 - **`u8avx2bq` (po blokovima upita)** skalira slabije nego što bi grupisanje obećavalo.
   - Veličina bloka je nq / (4 · niti): 250 upita sa jednom niti, a samo ~16 sa 16 niti.
   - Sa više niti svaku listu u bloku dijeli manje upita, pa se lista manje puta iskoristi iz keša. To je ugrađena cijena ove strategije.
@@ -153,7 +158,7 @@ Fiksno 1000 upita, maska po redoslijedu punjenja, `dynamic`.
 (U zagradi: udio propusnosti platforme pri istom broju niti.)
 
 - **Platforma:** jedno P-jezgro 18,4 GB/s (u prvom pokretanju 19,8; razlika između pokretanja), četiri 40,7 GB/s, najviše 45,4 GB/s. Poslije 4 P-jezgra raste još samo ~10 %: memorija je skoro zasićena. Sa `dynamic` raspoređivanjem dodavanje E-jezgara ne smanjuje propusnost (prva verzija sa `static` je pokazivala 37,1 GB/s sa 8 niti, sekcija 3).
-- **Float varijante** stižu do ~48 GB/s i tu staju. Malo iznad `mem-bench` su vjerovatno zato što istovremeni upiti često traže iste popularne liste, pa dio dođe iz L3 (tumačenje). Koliko tačno dolazi iz RAM-a pokazuje VTune Memory Access (sekcija 14).
+- **Float varijante** stižu do ~48 GB/s i tu staju. Malo su iznad `mem-bench`, ali ne zbog keša: VTune pokazuje da `avx2x4` sve čita iz RAM-a (DRAM promet 109–115 % logičkog). Razlog je da `mem-bench` ne dostiže maksimum platforme, koji VTune mjeri na 46–47 GB/s (sekcija 14.2).
 - **Grupisane `uint8` varijante** pokazuju 1,6–3,6× više od platforme. Lista se iz RAM-a čita jednom, a koristi za sve upite koji je traže. To je bio cilj poboljšanja iz VTune faze (sekcija 8b), i zato one i sa 16 niti nisu ograničene memorijom.
 
 ## 7. (b) Sve varijante pri 1, 4, 8 i 16 niti
@@ -209,7 +214,7 @@ Broj niti = broj logičkih jezgara u maski; u zagradi ubrzanje prema jednoj niti
   - Za skalarni kod 8 E-jezgara vrijedi koliko 4 P-jezgra sa hyper-threadingom (4,14× naspram 4,20×). Procjena: jedno E-jezgro ≈ 0,5 P-jezgra.
   - Za AVX2 `uint8` (`u8avx2bq`, `liste`) 8 E-jezgara daje samo 2,3×, tj. jedno E-jezgro ≈ 0,3 P-jezgra (procjena). E-jezgra (Gracemont) izvršavaju 256-bitne AVX2 instrukcije kao dvije 128-bitne polovine, pa gube najviše tamo gdje je P-jezgro najjače.
   - `avx2x4` je svuda ~2,2×: ograničava ga memorija, ne jezgra.
-- **Hyper-threading** pomaže kodu koji čeka unutar jezgra (tumačenje, provjera u VTune-u, sekcija 14): `scalar` čeka zavisna sabiranja (+12 %), a `u8avx2b` i `u8avx2bq` vjerovatno keš (+17–18 %). Ne pomaže memorijski ograničenom `avx2x4` (−2 %) ni `liste` (+2 %), koja već drži portove jezgra zauzetim (VTune faza, sekcija 8b: "zauzetost").
+- **Hyper-threading** pomaže kodu koji čeka unutar jezgra: `scalar` čeka zavisna sabiranja (+12 %), `u8avx2b` keš i memoriju (+18 %; VTune: L3 Bound 24 %, DRAM Bound 30 %). Ne pomaže memorijski ograničenom `avx2x4` (−2 %; DRAM Bound 66 %) ni `liste` (+2 %), koja već drži slotove jezgra punim (Retiring 76 %). Za `u8avx2bq` (+17 %) VTune ne potvrđuje razlog: Memory Bound je samo 7 % (sekcija 14.5).
 - **Windows bez maske** (serija `skaliranje-os`, [`rezultati/tabele.md`](rezultati/tabele.md)):
   - Sa malo niti je osjetno sporiji od redoslijeda punjenja, npr. `scalar` sa 4 niti 2,41× naspram 3,88×. Raspoređivač ne zna da prvo treba popuniti P-jezgra po jedno.
   - Sa jednom niti pod punom maskom `scalar` je 0,80× brzine P-jezgra: nit je bar dio vremena bila na E-jezgru.
@@ -314,12 +319,107 @@ Indeksi za 1024 i 4096 listi napravljeni su paralelnim k-meansom (`scalar`, 16 n
 
 ## 14. (m) VTune
 
-Snimanja pri 8 i 16 niti (threading, hotspots, uarch-exploration, memory-access) za `avx2x4`, `u8avx2b`, `u8avx2bq` i `u8avx2bq-liste` pokreće [`vtune.ps1`](../../implementacija/scripts/openmp/vtune.ps1). Rezultati se upisuju ovdje kad snimanje bude gotovo.
+![VTune tokom pretrage: niti u radu, DRAM promet, Memory Bound](slike/12-vtune.svg)
+
+**Kako je snimano.**
+
+- 4 varijante (`avx2x4`, `u8avx2b`, `u8avx2bq`, `u8avx2bq-liste`) × 8 i 16 niti × 4 analize (threading, hotspots, uarch-exploration, memory-access) = 32 snimanja. Pokreće ih [`vtune.ps1`](../../implementacija/scripts/openmp/vtune.ps1) (PowerShell kao administrator). 8 niti = maska FF (4 P-jezgra sa hyper-threadingom), 16 niti = FFFF.
+- **Samo pretraga.** VTune-ov sažetak pokriva cijelo snimanje, a prvih nekoliko sekundi jedna nit učitava podatke i indeks. Zato su njegove brojke iskorištenosti niže od stvarnih. [`vtune_pretraga.py`](../../implementacija/scripts/openmp/vtune_pretraga.py) izdvaja prozor pretrage:
+  - trajanje pretrage T = (ponavljanja + 1) × medijan, iz loga istog snimanja;
+  - prozor = srednjih 90 % pretrage, od E − 0,95·T do E − 0,05·T, gdje je E kraj snimanja;
+  - za prozor čita `-report hotspots -group-by process` i `-report hw-events -group-by package`, oba sa `-time-filter`.
+- **DRAM promet** = (UNC_M_CAS_COUNT_RD + UNC_M_CAS_COUNT_WR) × 64 B, brojači memorijskog kontrolera, tj. sav promet računara. Provjera na cijelom snimanju: 30,6 GB/s iz brojača, 30,5 GB/s u VTune sažetku.
+- Sve brojke: [`rezultati/vtune/pretraga.md`](rezultati/vtune/pretraga.md). Sve zastavice sa VTune-ovim opisom: [`rezultati/vtune/oznacene-metrike.txt`](rezultati/vtune/oznacene-metrike.txt).
+
+### 14.1 Niti rade, ali grupisane varijante čekaju
+
+| varijanta | niti u radu, 8 niti | niti u radu, 16 niti | čekanje (s) u prozoru, 16 niti | prozor (s) |
+|---|---:|---:|---:|---:|
+| `avx2x4` | 7,56 | 14,44 | 0,63 | 9,47 |
+| `u8avx2b` | 7,65 | 14,82 | 1,16 | 7,65 |
+| `u8avx2bq` | 7,31 | 13,40 | 16,22 | 8,22 |
+| `u8avx2bq-liste` | 7,39 | 13,68 | 13,60 | 8,91 |
+
+(Niti u radu = CPU vrijeme programa / trajanje prozora, threading analiza.)
+
+- **Sa 8 niti radi 7,3–7,7, sa 16 niti 13,4–14,8.** Paralelna regija je stvarno paralelna.
+- **Grupisane varijante gube 1,5–2 niti na čekanje.** `u8avx2bq` sa 16 niti: 16,2 s čekanja u 8,2 s prozora, tj. u prosjeku ~2 niti stoje. `liste`: 13,6 s u 8,9 s, ~1,5 niti.
+- **Razlog:** jedinica posla je krupna (blok od ~16 upita ili cijela lista), a na kraju paralelne regije je barijera. Kad posla nestane, brže niti (P-jezgra) čekaju sporije (E-jezgra) i najveću listu. Kod `avx2x4` i `u8avx2b` jedinica je jedan upit od 1000, pa je čekanje ispod 1,2 s.
+- To je dio objašnjenja zašto grupisane varijante sa 16 niti dobiju malo više nego sa 8 (sekcija 5).
+
+### 14.2 Odakle dolaze bajtovi: DRAM naspram logičkog
+
+| varijanta | niti | DRAM čitanje GB/s | logički GB/s | iz DRAM-a |
+|---|---:|---:|---:|---:|
+| `avx2x4` | 8 | 36,5 | 31,9 | 115 % |
+| `avx2x4` | 16 | 41,9 | 38,5 | 109 % |
+| `u8avx2b` | 8 | 38,8 | 37,9 | 102 % |
+| `u8avx2b` | 16 | 36,5 | 42,1 | 87 % |
+| `u8avx2bq` | 8 | 16,9 | 81,6 | 21 % |
+| `u8avx2bq` | 16 | 24,9 | 59,8 | 42 % |
+| `u8avx2bq-liste` | 8 | 8,1 | 93,2 | 9 % |
+| `u8avx2bq-liste` | 16 | 5,5 | 75,0 | 7 % |
+
+(Logički GB/s = bajtovi koje pretraga obradi, u istom snimanju. Pod memory-access analizom programi rade sporije nego bez VTune-a, npr. `liste` sa 16 niti 75 GB/s umjesto 157 GB/s, pa se udio računa samo unutar istog snimanja.)
+
+- **`avx2x4` čita sve iz RAM-a.** DRAM čitanje je 109–115 % logičkog. Višak od ~10 % je ostali promet (prefetch koji se ne iskoristi, sistem). **Ispravka sekcije 6:** float varijante nisu iznad `mem-bench` zbog L3. Razlog je da `mem-bench` ne dostiže maksimum platforme: VTune izmjeri maksimum na početku snimanja (46–47 GB/s), a u snimanju `avx2x4-omp16` uočeni maksimum je 46,5 GB/s.
+- **`u8avx2b`:** sa 8 niti sve iz RAM-a (102 %), sa 16 niti ~13 % iz keša (87 %). Tumačenje iz sekcije 5 je djelimično tačno: mali dio dolazi iz keša, ali je i dalje skoro sve iz RAM-a.
+- **`u8avx2bq`:** iz RAM-a 21 % sa 8 niti, 42 % sa 16. Sa više niti blok je manji (~16 upita), lista se manje puta iskoristi, pa se dvostruko veći udio čita iz RAM-a. Potvrđuje razlog iz sekcije 5.
+- **`liste`:** iz RAM-a samo 7–9 %, 5,5–8 GB/s, daleko ispod zida od ~47 GB/s. Lista se čita jednom za sve upite, pa preko 90 % bajtova dolazi iz keša.
+
+### 14.3 Gdje stoje P-jezgra (uarch-exploration)
+
+| varijanta | niti | Retiring | Memory Bound | L3 Bound | DRAM Bound | CPI P | CPI E |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `avx2x4` | 8 | 16,5 | 60,9 | 8,2 | 65,9 | 2,32 | – |
+| `avx2x4` | 16 | 9,4 | 74,0 | 8,7 | 72,0 | 4,18 | 3,20 |
+| `u8avx2b` | 8 | 32,6 | 42,1 | 23,9 | 30,2 | 1,16 | – |
+| `u8avx2b` | 16 | 29,4 | 47,8 | 25,8 | 33,0 | 1,35 | 1,41 |
+| `u8avx2bq` | 8 | 70,5 | 6,8 | 4,7 | 5,8 | 0,51 | – |
+| `u8avx2bq` | 16 | 62,0 | 14,8 | 11,4 | 11,2 | 0,60 | 0,73 |
+| `u8avx2bq-liste` | 8 | 76,3 | 3,4 | 2,7 | 3,4 | 0,47 | – |
+| `u8avx2bq-liste` | 16 | 76,7 | 1,4 | 1,0 | 2,4 | 0,45 | 0,66 |
+
+(Retiring i Memory Bound su % slotova, L3 i DRAM Bound % ciklusa, zato DRAM Bound može biti veći od Memory Bound.)
+
+- **`avx2x4`:** sa 16 niti P-jezgra rade koristan posao u samo 9,4 % slotova, DRAM Bound je 72 %, CPI raste sa 2,3 na 4,2. Više niti samo duže čeka isti RAM. To je zid iz sekcije 6, viđen iz jezgra.
+- **`u8avx2b`:** čeka i keš (L3 Bound 24–26 %) i RAM (DRAM Bound 30–33 %).
+- **`u8avx2bq`:** Retiring 70 % sa 8 niti, ali Memory Bound se sa 16 niti udvostruči (6,8 → 14,8 %). Isti razlog kao 21 → 42 % iz DRAM-a: manji blokovi.
+- **`liste`:** Retiring 76–77 %, Memory Bound 1–3 %. Ograničena je računanjem, ne memorijom, i to se sa 16 niti ne mijenja.
+
+### 14.4 E-jezgra
+
+- Sa 16 niti E-jezgra daju 42–47 % ciklusa programa.
+- **Koliko vrijedi E-jezgro za AVX2 `uint8`.** CPI je po niti. Na P-jezgru dvije niti (hyper-threading) dijele jezgro, a E-jezgro ima jednu nit. Za `liste` jedno P-jezgro zato izvrši 2 / 0,45 = 4,4 instrukcije po ciklusu, a E-jezgro 1 / 0,66 = 1,5. E ≈ 0,34 P po ciklusu, a P-jezgro ima i viši takt. To potvrđuje procjenu iz sekcije 7 (E ≈ 0,3 P za AVX2 `uint8`): E-jezgro 256-bitne instrukcije izvršava kao dvije 128-bitne. Za `u8avx2bq` isti račun daje 3,3 naspram 1,4, tj. ~0,4.
+- Za `avx2x4` P i E jednako čekaju RAM (CPI 4,2 i 3,2), pa vrsta jezgra nije bitna.
+
+### 14.5 Provjera tumačenja za hyper-threading (sekcija 7)
+
+Snimanja sa 8 niti već imaju po dvije niti na svakom P-jezgru. Zato pokazuju koliko slotova ostaje prazno i kad HT radi:
+
+- **`avx2x4` (HT −2 %):** DRAM Bound 66 %. Memorija je zasićena, druga nit nema šta da sakrije. Potvrđeno.
+- **`u8avx2b` (HT +18 %):** L3 Bound 24 %, DRAM Bound 30 %, Retiring 33 %. Jezgro čeka keš i memoriju, a druga nit puni prazne slotove. Potvrđeno.
+- **`liste` (HT +2 %):** Retiring 76 %. Slotovi su već puni, druga nit nema gdje da radi. Potvrđeno.
+- **`u8avx2bq` (HT +17 %):** Retiring 70 %, Memory Bound samo 7 %, pa prazni slotovi ne objašnjavaju +17 %. **Nije potvrđeno.** Za provjeru bi trebalo snimanje sa 4 niti bez HT (maska 55); nije rađeno.
+
+### 14.6 Zastavice
+
+8 snimanja ima 180 označenih metrika. Najčešće: Effective Physical/Logical Core Utilization (po 16), Back-End Bound (12), Core Bound (11), Memory Bound (10).
+
+- **Iskorištenost (lažni alarm za pretragu), dva razloga:**
+  - ukupni sažetak uključuje učitavanje, koje radi jedna nit;
+  - VTune dijeli sa svih 16 logičkih CPU-a (odnosno 12 fizičkih jezgara) i kad je maska 8 niti. Npr. `u8avx2b-omp8`: "40,6 % (6,5 od 16)", a u prozoru pretrage 7,65 od 8 dodijeljenih niti, tj. 96 %.
+  - "Total Thread Count: 9" kod 8 niti je isti efekat: VTune poredi sa 16 logičkih CPU-a.
+- **Memorijske zastavice su stvarne** za `avx2x4` i `u8avx2b`: Memory Bound, DRAM Bound, SQ Full (red zahtjeva prema memoriji pun), DRAM Bandwidth Bound. To je zid.
+- **Grupisane varijante nemaju zastavicu Memory Bound, L3 Bound ni DRAM Bound.** Jedina memorijska je DRAM Bandwidth Bound kod `u8avx2bq` sa 16 niti (20,8 % vremena), u skladu sa 42 % iz DRAM-a (14.2). Umjesto toga VTune označava visok Retiring (70–76 %) i preporučuje manje instrukcija. Memorijski problem iz VTune faze je riješen, ostalo je računanje.
+- **Core Bound na E-jezgrima** (26–36 % sa 16 niti): tumačenje je da E-jezgro 256-bitne AVX2 instrukcije dijeli na dvije polovine, pa mu izvršne jedinice postanu usko grlo. Zastavice za E-jezgra kod 8 niti (maska FF, bez E-jezgara) dolaze od `cmd.exe` koji pokreće program sa maskom: udio E-ciklusa u pretrazi je 0 %, pa ih treba zanemariti.
+
+**Ograničenje.** VTune usporava program, najviše memory-access analiza. Zato se brojke iz ove sekcije porede samo međusobno, u istom snimanju. Vremena u ostatku izvještaja su iz mjerenja bez VTune-a.
 
 ## 15. Ograničenja
 
 - **Jedan računar, hibridni procesor.** Brojke "po jezgru" (E ≈ 0,5 ili 0,3 P) su procjene iz omjera vremena, ne direktno mjerenje.
-- **Logički GB/s** pretrage nije promet sa RAM-om. Vrijednosti iznad `mem-bench` znače čitanje iz keša. Stvarni DRAM promet daje VTune (sekcija 14).
+- **Logički GB/s** pretrage nije promet sa RAM-om. Stvarni DRAM promet je izmjeren VTune-om samo pri 8 i 16 niti i pod VTune-om, koji usporava program (sekcija 14).
 - **T(1) pod punom maskom** (serije `varijante`, `nprobe`, `nlist`, k-means `avx2x4`) može biti na E-jezgru, pa su S(16) u tim tabelama veći nego prema P-jezgru.
 - **Ponavljanja:** 5 za glavne serije, 3 za `nprobe`/`nlist`, 2 za k-means. Razlike od nekoliko posto su u granici šuma, npr. između rasporeda suma (do 4 % uz 2 ponavljanja) ili pojedinačne tačke na krivama.
 - **Recall indeksa** napravljenog `avx2x4` k-meansom mjeren je samo pri `nprobe` 32 i `nlist` 256 (0,9976 naspram 0,9975 za `scalar`).
@@ -340,6 +440,7 @@ Snimanja pri 8 i 16 niti (threading, hotspots, uarch-exploration, memory-access)
    - `static` raspoređivanje kažnjava E-jezgra, pa je `dynamic` pravi izbor;
    - hyper-threading pomaže samo kodu koji čeka unutar jezgra.
 5. **Lažno dijeljenje nije problem** kad posao po upisu traje mikrosekunde, kao u k-meansu.
+6. **VTune potvrđuje priču iznutra:** `avx2x4` čeka RAM (DRAM Bound 72 %), a `u8avx2bq-liste` računa (Retiring 76 %, iz RAM-a 7–9 % bajtova). Sljedeći korak za brzinu nije memorija, nego manje instrukcija po upitu.
 
 ## Kako ponoviti
 

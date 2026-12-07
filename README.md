@@ -8,8 +8,10 @@ Projekat iz predmeta **Paralelni računarski sistemi**: ANN indeks zasnovan na i
 |---|---|---|
 | 1. Sekvencijalna verzija | gotova i provjerena (referenca) | [`implementacija/README.md`](implementacija/README.md) |
 | 2. SIMD i VTune analiza | gotova: AVX2 + FMA, `uint8` vektori, upiti grupisani po listi | [`docs/vtune/izvjestaj.md`](docs/vtune/izvjestaj.md), vodič [`docs/vtune/prezentacija.md`](docs/vtune/prezentacija.md) |
-| 3. OpenMP | mjerenja gotova, VTune u toku: paralelni k-means, punjenje listi i pretraga za sve varijante, rezultati identični sekvencijalnim; mjerenja na SIFT1M | [`docs/openmp/izvjestaj.md`](docs/openmp/izvjestaj.md) |
+| 3. OpenMP | gotova (mjerenja i VTune pri 8 i 16 niti): paralelni k-means, punjenje listi i pretraga za sve varijante, rezultati identični sekvencijalnim; mjerenja na SIFT1M | [`docs/openmp/izvjestaj.md`](docs/openmp/izvjestaj.md) |
 | 4. Poređenje sa FAISS-om | nije počela | – |
+
+**Pregled nalaza** od označenih VTune vrijednosti do OpenMP-a (faze 2b i 3, sa grafikonima, razlozima i redoslijedom prezentacije): [`docs/pregled-nalaza.md`](docs/pregled-nalaza.md).
 
 ## Dokumentacija
 

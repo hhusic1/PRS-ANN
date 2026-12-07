@@ -1,6 +1,6 @@
 # Vodič za prezentaciju: OpenMP faza
 
-Pratilac uz [`izvjestaj.md`](izvjestaj.md), koji ima sve brojke i detalje, i uz [`rezultati/tabele.md`](rezultati/tabele.md) (sve tabele). Ovdje su redoslijed izlaganja, šta se pokazuje, šta koja brojka znači i odgovori na vjerovatna pitanja. Vodič za VTune i SIMD fazu: [`../vtune/prezentacija.md`](../vtune/prezentacija.md).
+Pratilac uz [`izvjestaj.md`](izvjestaj.md), koji ima sve brojke i detalje, i uz [`rezultati/tabele.md`](rezultati/tabele.md) (sve tabele). Ovdje su redoslijed izlaganja, šta se pokazuje, šta koja brojka znači i odgovori na vjerovatna pitanja. Vodič za VTune i SIMD fazu: [`../vtune/prezentacija.md`](../vtune/prezentacija.md). Sve nalaze od označenih VTune vrijednosti do OpenMP-a na jednom mjestu ima [`../pregled-nalaza.md`](../pregled-nalaza.md).
 
 Trajanje: 10–12 minuta, plus pitanja.
 
@@ -29,7 +29,7 @@ Ako asistent upamti samo jedno, neka bude ovo: *ubrzanje od više jezgara ograni
 | (po potrebi) | Recall i brzina | grafikon 08 | recall isti za sve varijante; `nprobe` 32 = 0,998 recall uz 9 792 QPS | 0,5 min |
 | (po potrebi) | nlist | grafikon 09 | `avx2x4` ubrzava tačno koliko manje čita (dokaz ograničenja memorijom); imbalance raste | 1 min |
 | (po potrebi) | k-means i lažno dijeljenje | grafikoni 10 i 11 | 6,55×; prvo E-jezgro usporava uz `static`; lažnog dijeljenja nema jer je posao po upisu 16,7 µs; `avx2x4` k-means 1,02 s, isti recall | 1,5 min |
-| (po potrebi) | VTune | izvještaj §14 | iskorištenost jezgara i stvarni DRAM promet pri 8 i 16 niti | 1,5 min |
+| (po potrebi) | VTune | grafikon 12, izvještaj §14 | niti rade (13,4–14,8 od 16); `avx2x4` sve iz RAM-a, Retiring 9 %; `liste` 7–9 % iz RAM-a, Retiring 76 %: memorija riješena, ostalo računanje | 1,5 min |
 
 Grafikoni su u [`slike/`](slike/) i ugrađeni u izvještaj. Najlakše je prezentovati direktno iz izvještaja na GitHubu (PR → *Files changed* → `docs/openmp/izvjestaj.md` → *View file*).
 
@@ -57,8 +57,10 @@ Grafikoni su u [`slike/`](slike/) i ugrađeni u izvještaj. Najlakše je prezent
 | **E(n) = S/n** | efikasnost, 1 = idealno | na hibridnom procesoru pada i bez serijskog dijela, jer su jezgra različite snage |
 | **Karp–Flatt e** | eksperimentalni serijski dio iz izmjerenog S | važi za jezgra iste snage; od n = 5 raste zbog E-jezgara, ne zbog koda |
 | **Amdahl f, 1/f** | serijski dio iz n = 2–4 (samo P-jezgra) i granica ubrzanja | kod `avx2x4` f = 0,23 nije serijski kod, nego dijeljena memorija |
-| **GB/s pretrage** | skenirani bajtovi / vrijeme (logički protok) | iznad `mem-bench` znači da dio dolazi iz keša, ne da je RAM brži |
-| **`mem-bench`** | čisto čitanje bafera od 1 GB: 18,4–19,8 GB/s jedno jezgro, ~45 GB/s sva | jedan tok čitanja po niti; stvarni maksimum može biti nešto veći |
+| **GB/s pretrage** | skenirani bajtovi / vrijeme (logički protok) | iznad `mem-bench` znači da dio dolazi iz keša, ne da je RAM brži; stvarni RAM promet je izmjeren VTune-om (§14.2) |
+| **`mem-bench`** | čisto čitanje bafera od 1 GB: 18,4–19,8 GB/s jedno jezgro, ~45 GB/s sva | jedan tok čitanja po niti; VTune mjeri maksimum platforme na 46–47 GB/s |
+| **iz DRAM-a %** (VTune) | DRAM promet (brojači memorijskog kontrolera) / logički protok, isto snimanje | iznad 100 % = sve iz RAM-a plus ostali promet; pod VTune-om program radi sporije, pa se porede samo omjeri |
+| **Retiring / Memory Bound** (VTune) | % slotova jezgra sa korisnim poslom / koji čekaju memoriju | visok Retiring je dobar znak (zastavica savjetuje manje instrukcija), visok Memory Bound znači zid |
 | **maska (npr. 55, FF55)** | koja logička jezgra proces smije koristiti (heks, bit = jezgro) | 55 = jezgra 0, 2, 4, 6 = po jedno na svakom P-jezgru |
 | **imbalance** | nlist · Σ\|Lᵢ\|² / N²; 1 = sve liste jednake | 1,095 za 256 listi, 1,397 za 4096 |
 | **identično** | broj upita (od 1000) sa istim ID-evima i udaljenostima kao sekvencijalno | u slabom skaliranju se ne provjerava (drugi broj upita) |
@@ -69,6 +71,8 @@ Grafikoni su u [`slike/`](slike/) i ugrađeni u izvještaj. Najlakše je prezent
 - **"Zašto ubrzanje nije 16×?"** 16 logičkih jezgara nije 16 jezgara: 4 su druga nit istog P-jezgra, a 8 su E-jezgra (~0,5 P za skalarni kod). U "P-ekvivalentima" mašina ima otprilike 4 + 8 · 0,5 = 8, plus malo od HT (procjena). `scalar` stiže do 6,46×, jer pri 16 niti dođe i do zida memorije (47,8 GB/s); ostale varijante još ranije.
 - **"Kako znaš da je rezultat isti?"** `omp-bench` sa provjerom poredi sa sekvencijalnom referencom svaki upit. 270 od 270 mjerenja identično.
 - **"Zašto nema lažnog dijeljenja?"** Napravljena je i namjerno loša verzija. Jedan upis brojača dolazi na 16,7 µs računanja, a prebacivanje keš linije košta reda 100 ns, ispod 1 %.
+- **"VTune kaže da je iskorištenost 40 %. Zašto?"** Sažetak računa cijelo snimanje, sa učitavanjem koje radi jedna nit, i dijeli sa svih 16 logičkih CPU-a i kad je maska 8 niti. U prozoru same pretrage radi 7,65 od 8 niti (96 %), sekcija 14.1.
+- **"Da li su float varijante iznad `mem-bench` zbog L3?"** Ne. VTune pokazuje da `avx2x4` sve čita iz RAM-a (109–115 % logičkog). `mem-bench` jednostavno ne dostiže maksimum platforme (46–47 GB/s), sekcija 14.2.
 - **"Zašto `static` uopšte postoji ako je `dynamic` bolji?"** Za jednak posao `static` nema troška dijeljenja. Ovdje posao nije jednak (liste, E-jezgra), pa `dynamic` pobjeđuje.
 
 ## Gdje su svi rezultati
@@ -82,7 +86,7 @@ Grafikoni su u [`slike/`](slike/) i ugrađeni u izvještaj. Najlakše je prezent
 | Grafikoni | [`slike/`](slike/) 01–11 |
 | VTune CSV-ovi | [`rezultati/vtune/`](rezultati/vtune/) `<varijanta>-omp<niti>/` |
 | VTune sirovi rezultati (GUI) | `%LOCALAPPDATA%\prs-vtune\<varijanta>-omp<niti>-<analiza>` |
-| Skripte | `implementacija/scripts/openmp/` (`topologija.ps1`, `mjeri.ps1`, `vtune.ps1`, `tabela_omp.py`, `grafikoni_omp.py`) |
+| Skripte | `implementacija/scripts/openmp/` (`topologija.ps1`, `mjeri.ps1`, `vtune.ps1`, `vtune_pretraga.py`, `tabela_omp.py`, `grafikoni_omp.py`) |
 | Kod | `implementacija/src/omp/`, testovi `implementacija/tests/test_omp.cpp` |
 
 ## Ako bude demonstracija uživo

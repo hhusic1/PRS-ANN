@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="328" viewBox="0 0 780 328" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="780" height="328" rx="8" fill="#fcfcfb"/>
+<text x="24.0" y="34.0" font-size="17" fill="#0b0b0b" text-anchor="start" font-weight="600">VTune: šta niti rade tokom pretrage</text>
+<text x="24.0" y="56.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">samo pretraga, bez učitavanja; 8 niti = P-jezgra sa HT (maska FF), 16 niti = sva logička jezgra (FFFF)</text>
+<rect x="24" y="74" width="12" height="12" rx="3" fill="#1b64be"/>
+<text x="42.0" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">8 niti (P-jezgra)</text>
+<rect x="171.3" y="74" width="12" height="12" rx="3" fill="#0e3d7e"/>
+<text x="189.3" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">16 niti (sva jezgra)</text>
+<text x="196.0" y="112.0" font-size="12.5" fill="#0b0b0b" text-anchor="start" font-weight="600">niti u radu (threading)</text>
+<line x1="196.0" y1="122" x2="196.0" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="196.0" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">0</text>
+<line x1="231.8" y1="122" x2="231.8" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="231.8" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">5</text>
+<line x1="267.7" y1="122" x2="267.7" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="267.7" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">10</text>
+<line x1="303.5" y1="122" x2="303.5" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="303.5" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">15</text>
+<line x1="339.3" y1="122" x2="339.3" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="339.3" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">20</text>
+<text x="390.7" y="112.0" font-size="12.5" fill="#0b0b0b" text-anchor="start" font-weight="600">čitanje iz DRAM-a, GB/s</text>
+<line x1="390.7" y1="122" x2="390.7" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="390.7" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">0</text>
+<line x1="413.6" y1="122" x2="413.6" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="413.6" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">10</text>
+<line x1="436.5" y1="122" x2="436.5" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="436.5" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">20</text>
+<line x1="459.5" y1="122" x2="459.5" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="459.5" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">30</text>
+<line x1="482.4" y1="122" x2="482.4" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="482.4" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">40</text>
+<line x1="505.3" y1="122" x2="505.3" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="505.3" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">50</text>
+<text x="585.3" y="112.0" font-size="12.5" fill="#0b0b0b" text-anchor="start" font-weight="600">Memory Bound P-jezgara</text>
+<line x1="585.3" y1="122" x2="585.3" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="585.3" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">0</text>
+<line x1="608.3" y1="122" x2="608.3" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="608.3" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">20</text>
+<line x1="631.2" y1="122" x2="631.2" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="631.2" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">40</text>
+<line x1="654.1" y1="122" x2="654.1" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="654.1" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">60</text>
+<line x1="677.1" y1="122" x2="677.1" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="677.1" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">80</text>
+<line x1="700.0" y1="122" x2="700.0" y2="294" stroke="#e4e3df" stroke-width="1"/>
+<text x="700.0" y="312.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">100</text>
+<text x="184.0" y="146.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">avx2x4</text>
+<path d="M196.0,128.0 H246.2 A4,4 0 0 1 250.2,132.0 V136.0 A4,4 0 0 1 246.2,140.0 H196.0 Z" fill="#1b64be"><title>avx2x4, 8 niti (P-jezgra): 7,6</title></path>
+<text x="255.2" y="138.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">7,6</text>
+<path d="M196.0,142.0 H295.5 A4,4 0 0 1 299.5,146.0 V150.0 A4,4 0 0 1 295.5,154.0 H196.0 Z" fill="#0e3d7e"><title>avx2x4, 16 niti (sva jezgra): 14,4</title></path>
+<text x="304.5" y="152.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">14,4</text>
+<path d="M390.7,128.0 H470.5 A4,4 0 0 1 474.5,132.0 V136.0 A4,4 0 0 1 470.5,140.0 H390.7 Z" fill="#1b64be"><title>avx2x4, 8 niti (P-jezgra): 36,5</title></path>
+<text x="479.5" y="138.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">36,5</text>
+<path d="M390.7,142.0 H482.8 A4,4 0 0 1 486.8,146.0 V150.0 A4,4 0 0 1 482.8,154.0 H390.7 Z" fill="#0e3d7e"><title>avx2x4, 16 niti (sva jezgra): 41,9</title></path>
+<text x="491.8" y="152.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">41,9</text>
+<path d="M585.3,128.0 H651.2 A4,4 0 0 1 655.2,132.0 V136.0 A4,4 0 0 1 651.2,140.0 H585.3 Z" fill="#1b64be"><title>avx2x4, 8 niti (P-jezgra): 61 %</title></path>
+<text x="660.2" y="138.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">61 %</text>
+<path d="M585.3,142.0 H666.2 A4,4 0 0 1 670.2,146.0 V150.0 A4,4 0 0 1 666.2,154.0 H585.3 Z" fill="#0e3d7e"><title>avx2x4, 16 niti (sva jezgra): 74 %</title></path>
+<text x="675.2" y="152.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">74 %</text>
+<text x="184.0" y="190.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">u8avx2b</text>
+<path d="M196.0,172.0 H246.8 A4,4 0 0 1 250.8,176.0 V180.0 A4,4 0 0 1 246.8,184.0 H196.0 Z" fill="#1b64be"><title>u8avx2b, 8 niti (P-jezgra): 7,7</title></path>
+<text x="255.8" y="182.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">7,7</text>
+<path d="M196.0,186.0 H298.2 A4,4 0 0 1 302.2,190.0 V194.0 A4,4 0 0 1 298.2,198.0 H196.0 Z" fill="#0e3d7e"><title>u8avx2b, 16 niti (sva jezgra): 14,8</title></path>
+<text x="307.2" y="196.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">14,8</text>
+<path d="M390.7,172.0 H475.6 A4,4 0 0 1 479.6,176.0 V180.0 A4,4 0 0 1 475.6,184.0 H390.7 Z" fill="#1b64be"><title>u8avx2b, 8 niti (P-jezgra): 38,8</title></path>
+<text x="484.6" y="182.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">38,8</text>
+<path d="M390.7,186.0 H470.4 A4,4 0 0 1 474.4,190.0 V194.0 A4,4 0 0 1 470.4,198.0 H390.7 Z" fill="#0e3d7e"><title>u8avx2b, 16 niti (sva jezgra): 36,5</title></path>
+<text x="479.4" y="196.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">36,5</text>
+<path d="M585.3,172.0 H629.6 A4,4 0 0 1 633.6,176.0 V180.0 A4,4 0 0 1 629.6,184.0 H585.3 Z" fill="#1b64be"><title>u8avx2b, 8 niti (P-jezgra): 42 %</title></path>
+<text x="638.6" y="182.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">42 %</text>
+<path d="M585.3,186.0 H636.1 A4,4 0 0 1 640.1,190.0 V194.0 A4,4 0 0 1 636.1,198.0 H585.3 Z" fill="#0e3d7e"><title>u8avx2b, 16 niti (sva jezgra): 48 %</title></path>
+<text x="645.1" y="196.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">48 %</text>
+<text x="184.0" y="234.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">u8avx2bq</text>
+<path d="M196.0,216.0 H244.4 A4,4 0 0 1 248.4,220.0 V224.0 A4,4 0 0 1 244.4,228.0 H196.0 Z" fill="#1b64be"><title>u8avx2bq, 8 niti (P-jezgra): 7,3</title></path>
+<text x="253.4" y="226.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">7,3</text>
+<path d="M196.0,230.0 H288.0 A4,4 0 0 1 292.0,234.0 V238.0 A4,4 0 0 1 288.0,242.0 H196.0 Z" fill="#0e3d7e"><title>u8avx2bq, 16 niti (sva jezgra): 13,4</title></path>
+<text x="297.0" y="240.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">13,4</text>
+<path d="M390.7,216.0 H425.5 A4,4 0 0 1 429.5,220.0 V224.0 A4,4 0 0 1 425.5,228.0 H390.7 Z" fill="#1b64be"><title>u8avx2bq, 8 niti (P-jezgra): 16,9</title></path>
+<text x="434.5" y="226.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">16,9</text>
+<path d="M390.7,230.0 H443.7 A4,4 0 0 1 447.7,234.0 V238.0 A4,4 0 0 1 443.7,242.0 H390.7 Z" fill="#0e3d7e"><title>u8avx2bq, 16 niti (sva jezgra): 24,9</title></path>
+<text x="452.7" y="240.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">24,9</text>
+<path d="M585.3,216.0 H589.1 A4,4 0 0 1 593.1,220.0 V224.0 A4,4 0 0 1 589.1,228.0 H585.3 Z" fill="#1b64be"><title>u8avx2bq, 8 niti (P-jezgra): 7 %</title></path>
+<text x="598.1" y="226.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">7 %</text>
+<path d="M585.3,230.0 H598.3 A4,4 0 0 1 602.3,234.0 V238.0 A4,4 0 0 1 598.3,242.0 H585.3 Z" fill="#0e3d7e"><title>u8avx2bq, 16 niti (sva jezgra): 15 %</title></path>
+<text x="607.3" y="240.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">15 %</text>
+<text x="184.0" y="278.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">u8avx2bq-liste</text>
+<path d="M196.0,260.0 H245.0 A4,4 0 0 1 249.0,264.0 V268.0 A4,4 0 0 1 245.0,272.0 H196.0 Z" fill="#1b64be"><title>u8avx2bq-liste, 8 niti (P-jezgra): 7,4</title></path>
+<text x="254.0" y="270.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">7,4</text>
+<path d="M196.0,274.0 H290.0 A4,4 0 0 1 294.0,278.0 V282.0 A4,4 0 0 1 290.0,286.0 H196.0 Z" fill="#0e3d7e"><title>u8avx2bq-liste, 16 niti (sva jezgra): 13,7</title></path>
+<text x="299.0" y="284.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">13,7</text>
+<path d="M390.7,260.0 H405.2 A4,4 0 0 1 409.2,264.0 V268.0 A4,4 0 0 1 405.2,272.0 H390.7 Z" fill="#1b64be"><title>u8avx2bq-liste, 8 niti (P-jezgra): 8,1</title></path>
+<text x="414.2" y="270.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">8,1</text>
+<path d="M390.7,274.0 H399.3 A4,4 0 0 1 403.3,278.0 V282.0 A4,4 0 0 1 399.3,286.0 H390.7 Z" fill="#0e3d7e"><title>u8avx2bq-liste, 16 niti (sva jezgra): 5,5</title></path>
+<text x="408.3" y="284.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">5,5</text>
+<rect x="585.3" y="260.0" width="3.9" height="12" fill="#1b64be"><title>u8avx2bq-liste, 8 niti (P-jezgra): 3 %</title></rect>
+<text x="594.2" y="270.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">3 %</text>
+<rect x="585.3" y="274.0" width="1.6" height="12" fill="#0e3d7e"><title>u8avx2bq-liste, 16 niti (sva jezgra): 1 %</title></rect>
+<text x="591.9" y="284.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">1 %</text>
+</svg>

@@ -5,11 +5,13 @@ Upotreba (iz korijena repoa):
     python implementacija/scripts/openmp/grafikoni_omp.py siftsmall    SIFT10K -> docs/openmp/slike/siftsmall/ (proba)
 
 Pravi 01-ubrzanje-niti, 02-efikasnost, 03-propusnost, 04-varijante, 05-raspored, 06-afinitet,
-07-slabo-skaliranje, 08-recall-qps, 09-nlist, 10-kmeans i 11-lazno-dijeljenje (.svg); grafikon
+07-slabo-skaliranje, 08-recall-qps, 09-nlist, 10-kmeans, 11-lazno-dijeljenje, 12-vtune (iz
+rezultati/vtune/pretraga.csv koji pravi vtune_pretraga.py) i 13-pregled (.svg); grafikon
 čija serija nije izmjerena se preskače. SVG pomoćne funkcije i paleta su iz scripts/vtune/grafikoni.py.
 Svaka tačka i traka ima <title> (opis pri prelasku mišem kad se SVG otvori direktno).
 """
 
+import csv
 import math
 import sys
 from pathlib import Path
@@ -511,6 +513,57 @@ def g_lazno(skup):
                  [("", T, osa(tmax * 1.12)[0], lambda x: z(x, 3) + " s")], opis_reda=lambda r: opisi[r])
 
 
+def g_vtune(skup):
+    """VTune samo za vrijeme pretrage (vtune_pretraga.py): jezgra u radu, DRAM propusnost, Memory Bound."""
+    p = REPO / "docs" / "openmp" / "rezultati" / "vtune" / "pretraga.csv"
+    if skup != "sift" or not p.exists():
+        return None
+    with open(p, encoding="utf-8", newline="") as f:
+        po = {(r["varijanta"], int(r["niti"])): r for r in csv.DictReader(f) if r.get("niti")}
+    niti = [8, 16]
+    var = [v for v in VARIJANTE if any((v, n) in po for n in niti)]
+    if not var:
+        return None
+
+    def polje(ime):
+        def vrijednost(v, j):
+            x = po.get((v, niti[j]), {}).get(ime)
+            return float(x) if x not in (None, "") else None
+        return vrijednost
+    dmax = max([polje("dram_citanje_gbs")(v, j) or 0 for v in var for j in range(2)] + [1])
+    return trake("VTune: šta niti rade tokom pretrage",
+                 "samo pretraga, bez učitavanja; 8 niti = P-jezgra sa HT (maska FF), 16 niti = sva logička jezgra (FFFF)",
+                 var, [("8 niti (P-jezgra)", NITI_BOJE[2]), ("16 niti (sva jezgra)", NITI_BOJE[3])],
+                 [("niti u radu (threading)", polje("cpu_threading"), 16, lambda x: z(x, 1)),
+                  ("čitanje iz DRAM-a, GB/s", polje("dram_citanje_gbs"), osa(dmax * 1.15)[0], lambda x: z(x, 1)),
+                  ("Memory Bound P-jezgara", polje("p_memory_bound"), 100, lambda x: z(x, 0) + " %")],
+                 opis_reda=lambda v: v)
+
+
+def g_pregled(skup):
+    """Cijeli put: ubrzanje svake verzije u odnosu na sekvencijalni scalar (1 nit na P-jezgru), sa 1 i sa svim nitima."""
+    s = citaj("skaliranje", skup)
+    if not s:
+        return None
+    po = s.po_nitima()
+    if 1 not in po.get("scalar", {}):
+        return None
+    t0 = po["scalar"][1]["medijan"]
+    var = [v for v in GLAVNE if v in po]
+    nmax = max(max(po[v]) for v in var)
+    niti = [1, nmax]
+
+    def S(v, j):
+        return t0 / po[v][niti[j]]["medijan"] if niti[j] in po[v] else None
+    smax = max(S(v, j) or 0 for v in var for j in range(2))
+    opisi = {"scalar": "scalar", "avx2x4": "avx2x4 (SIMD, float)", "u8avx2b": "u8avx2b (uint8, blok)",
+             "u8avx2bq": "u8avx2bq (grupisano)", "u8avx2bq-liste": "u8avx2bq-liste"}
+    return trake("Cijeli put: ubrzanje u odnosu na sekvencijalni scalar",
+                 f"osnova: scalar, 1 nit na P-jezgru ({z(t0, 2)} s za 1000 upita); svaka verzija sa 1 i {nmax} niti",
+                 var, [("1 nit (P-jezgro)", NITI_BOJE[0]), (f"{nmax} niti (sva jezgra)", NITI_BOJE[3])],
+                 [("", S, osa(smax * 1.12)[0], lambda x: z(x, 1) + "×")], opis_reda=lambda v: opisi.get(v, v))
+
+
 def main(skup="sift"):
     slike = REPO / "docs" / "openmp" / "slike"
     if skup != "sift":
@@ -520,7 +573,8 @@ def main(skup="sift"):
         "01-ubrzanje-niti.svg": g_ubrzanje, "02-efikasnost.svg": g_efikasnost, "03-propusnost.svg": g_propusnost,
         "04-varijante.svg": g_varijante, "05-raspored.svg": g_raspored, "06-afinitet.svg": g_afinitet,
         "07-slabo-skaliranje.svg": g_slabo, "08-recall-qps.svg": g_recall_qps, "09-nlist.svg": g_nlist,
-        "10-kmeans.svg": g_kmeans, "11-lazno-dijeljenje.svg": g_lazno,
+        "10-kmeans.svg": g_kmeans, "11-lazno-dijeljenje.svg": g_lazno, "12-vtune.svg": g_vtune,
+        "13-pregled.svg": g_pregled,
     }
     for ime, fn in grafikoni.items():
         sadrzaj = fn(skup)
