@@ -202,6 +202,8 @@ Puna maska, `dynamic`.
 - **Izbor:** `dynamic` je podrazumijevano.
 - **Napomena:** ova tabela je jedno pokretanje procesa po kombinaciji. Ponovljeno mjerenje (8.1) pokazuje da se `static` i `guided` između pokretanja razlikuju do 11 %, pa su razlike ovdje veće nego u prosjeku.
 
+Detaljan izvještaj sa metodom, praćenjem niti i ograničenjima: [`raspored.md`](raspored.md).
+
 ### 8.1 Koji raspored nam najviše odgovara (ponovljeno mjerenje)
 
 Ključne kombinacije su ponovljene **3 puta, naizmjenično** (serija `ponovljeno`, u svakom pokretanju 5 ponavljanja), jer ista kombinacija u različitim pokretanjima procesa daje do 11 % različito vrijeme: Windows svaki put drugačije rasporedi niti po jezgrima. U tabeli je medijan 3 pokretanja, u zagradi koliko je sporiji od najboljeg za istu varijantu i broj niti. Komad se zadaje kao `dynamic:4`; `guided` uzima komad *preostalo / niti*, ali ne manji od zadanog.

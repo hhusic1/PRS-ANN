@@ -344,6 +344,8 @@ i5-12500H: **4 P-jezgra** sa hyper-threadingom (logička 0–7) + **8 E-jezgara*
 
 ### Koji raspored i zašto (ponovljeno 3 puta, izvještaj sekcija 8.1–8.5)
 
+Poseban izvještaj: [`openmp/raspored.md`](openmp/raspored.md).
+
 ![Šta radi svaka nit](openmp/slike/16-niti.svg)
 
 - **`dynamic` sa komadom 1 je najbrži u svih 6 slučajeva** (3 varijante × 8/16 niti). Tabela gore je jedno pokretanje; između pokretanja `static` i `guided` variraju do 11 %, jer Windows svaki put drugačije rasporedi niti.
@@ -456,7 +458,7 @@ Ovo je nađeno u pregledu koda, kao i greška u k-meansu kad OpenMP pokrene manj
 | 7 | OpenMP i ispravnost | sekcija 8 | po upitima, 270/270 identično, k-means bit-identičan |
 | 8 | Zid memorije | grafikoni 01 i 03 | `avx2x4` 2,50×, `scalar` 6,46×, obje staju na ~48 GB/s; grupisano prelazi zid jer čita iz keša |
 | 9 | Hibridni procesor | grafikon 06 | E ≈ 0,5 P (skalarno), 0,3 P (AVX2); HT pomaže samo kodu koji čeka unutar jezgra |
-| 10 | Raspoređivanje | grafikon 05 | po listama `static` 41 % sporiji: posao po listi vrlo nejednak |
+| 10 | Raspoređivanje | grafikoni 14, 16, 15 | `dynamic` (komad 1) najbrži; `guided` daje E-jezgru prevelik početni komad; 1 blok po niti 18 % brži |
 | 11 | VTune pri 8 i 16 niti | grafikon 12, sekcija 17 | niti rade (13,4–14,8 od 16); `avx2x4` sve iz RAM-a, Retiring 9 %; `liste` 7–9 % iz RAM-a, Retiring 76 %: memorija riješena, ostalo računanje |
 | 12 | Zaključak | grafikon 13 (cijeli put) | 9,05 s → 0,107 s, **85×** |
 
@@ -468,6 +470,7 @@ Ovo je nađeno u pregledu koda, kao i greška u k-meansu kad OpenMP pokrene manj
 |---|---|
 | Svi detalji, Dio I | [`vtune/izvjestaj.md`](vtune/izvjestaj.md) (sekcije 7, 8a, 8b), tabele [`vtune/rezultati/tabele.md`](vtune/rezultati/tabele.md) |
 | Svi detalji, Dio II | [`openmp/izvjestaj.md`](openmp/izvjestaj.md), tabele [`openmp/rezultati/tabele.md`](openmp/rezultati/tabele.md) |
+| Raspoređivanje (detaljno) | [`openmp/raspored.md`](openmp/raspored.md) |
 | Moguća pitanja i odgovori | [`vtune/prezentacija.md`](vtune/prezentacija.md), [`openmp/prezentacija.md`](openmp/prezentacija.md) |
 | Spisak zastavica sa VTune-ovim opisima | [`vtune/rezultati/oznacene-metrike.txt`](vtune/rezultati/oznacene-metrike.txt), OpenMP: [`openmp/rezultati/vtune/oznacene-metrike.txt`](openmp/rezultati/vtune/oznacene-metrike.txt) |
 | VTune OpenMP, samo pretraga (sve brojke) | [`openmp/rezultati/vtune/pretraga.md`](openmp/rezultati/vtune/pretraga.md), skripta [`vtune_pretraga.py`](../implementacija/scripts/openmp/vtune_pretraga.py) |
