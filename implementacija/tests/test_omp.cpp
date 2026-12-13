@@ -360,6 +360,44 @@ namespace
                 edge = edge && same(u8_empty, queries, 10, 4, { 8, ann::Schedule::Static, 0 }, st);
             }
             expect(edge, (std::string(v.name) + ": 1 upit sa 8 niti; prazna lista i 8 niti na 4 liste").c_str());
+
+            // Veličina komada i broj blokova po niti (samo QueryBlocks ih koristi):
+            // 1 blok po niti, 3 i 64 (više blokova nego upita: blok od 1 upita).
+            bool sizes = true;
+            for (const ann::U8GroupStrategy st : { ann::U8GroupStrategy::QueryBlocks, ann::U8GroupStrategy::Lists })
+                for (const ann::OmpConfig& c : { ann::OmpConfig{ 8, ann::Schedule::Dynamic, 64, 4 },
+                                                 ann::OmpConfig{ 3, ann::Schedule::Guided, 2, 4 },
+                                                 ann::OmpConfig{ 4, ann::Schedule::Dynamic, 0, 1 },
+                                                 ann::OmpConfig{ 4, ann::Schedule::Static, 1, 3 },
+                                                 ann::OmpConfig{ 8, ann::Schedule::Dynamic, 1, 64 } })
+                    sizes = sizes && same(u8, queries, 10, 3, c, st);
+            expect(sizes, (std::string(v.name) + ": komad 64/2/1 i 1, 3, 64 bloka po niti").c_str());
+
+            // Praćenje niti: jedan zapis po niti, ukupno onoliko jedinica posla
+            // koliko petlja ima iteracija (upiti, blokovi ili liste), isti rezultat.
+            auto traced = [&](const ann::OmpConfig& c, ann::U8GroupStrategy st, std::size_t iterations)
+            {
+                std::vector<ann::ThreadWork> work;
+                const ann::SearchResult ref = u8.search(queries, 10, 3);
+                const ann::SearchResult got = u8.search_omp(queries, 10, 3, c, st, nullptr, &work);
+                std::size_t units = 0;
+                bool sane = work.size() == static_cast<std::size_t>(c.threads);
+                for (const ann::ThreadWork& w : work)
+                {
+                    units += w.units;
+                    sane = sane && w.units_e <= w.units && w.end_s >= 0.0 && (w.units > 0) == (w.end_s > 0.0);
+                }
+                return sane && units == iterations && got.ids == ref.ids && got.distances == ref.distances;
+            };
+            // 40 upita, 10 listi; blokovi: 4 niti x 2 bloka = 8 blokova po 5 upita.
+            const bool grouped = v.batch != nullptr && v.group_queries;
+            bool trace_ok = traced({ 4, ann::Schedule::Dynamic, 0, 2 }, ann::U8GroupStrategy::QueryBlocks, grouped ? 8 : 40) &&
+                            traced({ 4, ann::Schedule::Dynamic, 0 }, ann::U8GroupStrategy::Lists, grouped ? 10 : 40);
+            // Komad veći od petlje: sav posao uzme jedna nit, ostale ne rade ništa.
+            std::vector<ann::ThreadWork> one;
+            u8.search_omp(queries, 10, 3, { 4, ann::Schedule::Dynamic, 64 }, ann::U8GroupStrategy::Lists, nullptr, &one);
+            trace_ok = trace_ok && std::count_if(one.begin(), one.end(), [](const ann::ThreadWork& w) { return w.units > 0; }) == 1;
+            expect(trace_ok, (std::string(v.name) + ": pracenje niti (jedinice posla po niti, komad 64 = jedna nit)").c_str());
         }
     }
 
@@ -426,6 +464,21 @@ namespace
                "parse_schedule prepoznaje static, dynamic, guided");
         expect(throws([] { ann::parse_schedule("nepostoji"); }), "nepoznato raspoređivanje baca izuzetak");
         expect(std::string(ann::schedule_name(ann::Schedule::Guided)) == "guided", "schedule_name");
+        {
+            const ann::OmpConfig a = ann::parse_omp_spec("dynamic");
+            const ann::OmpConfig b = ann::parse_omp_spec("guided:64");
+            const ann::OmpConfig c = ann::parse_omp_spec("static:2/16");
+            const ann::OmpConfig d = ann::parse_omp_spec("dynamic/8");
+            expect(a.schedule == ann::Schedule::Dynamic && a.chunk == 0 && a.blocks_per_thread == 4 && a.threads == 0 &&
+                       b.schedule == ann::Schedule::Guided && b.chunk == 64 && b.blocks_per_thread == 4 &&
+                       c.schedule == ann::Schedule::Static && c.chunk == 2 && c.blocks_per_thread == 16 &&
+                       d.schedule == ann::Schedule::Dynamic && d.chunk == 0 && d.blocks_per_thread == 8,
+                   "parse_omp_spec: dynamic, guided:64, static:2/16, dynamic/8");
+            bool all_throw = true;
+            for (const char* bad : { "dynamic:0", "dynamic:", "dynamic/0", "dynamic/", "x:4", "dynamic:4x", "dynamic:-1", "/4" })
+                all_throw = all_throw && throws([bad] { ann::parse_omp_spec(bad); });
+            expect(all_throw, "parse_omp_spec: komad/blokovi 0, prazno, negativno, smece i nepoznato bacaju izuzetak");
+        }
         expect(ann::parse_thread_list("1-4") == std::vector<int>{ 1, 2, 3, 4 }, "lista niti \"1-4\"");
         expect(ann::parse_thread_list("1,2,8") == std::vector<int>{ 1, 2, 8 }, "lista niti \"1,2,8\"");
         expect(ann::parse_thread_list("1-2,8") == std::vector<int>{ 1, 2, 8 }, "lista niti \"1-2,8\"");

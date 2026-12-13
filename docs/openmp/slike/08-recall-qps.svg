@@ -50,42 +50,42 @@
 <text x="571.8" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">nprobe 128</text>
 <text transform="translate(18,276.0) rotate(-90)" font-size="12" fill="#52514e" text-anchor="middle">upita u sekundi</text>
 <text x="346.5" y="469.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">nprobe (broj pregledanih listi)</text>
-<polyline points="121.2,218.8 314.3,280.5 443.1,322.7 571.8,362.6" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="121.2" cy="218.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 16 niti, nprobe 1: recall 0,4722, 21 487 QPS</title></circle>
-<circle cx="314.3" cy="280.5" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 16 niti, nprobe 8: recall 0,9324, 2 827 QPS</title></circle>
-<circle cx="443.1" cy="322.7" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 16 niti, nprobe 32: recall 0,9975, 706 QPS</title></circle>
-<circle cx="571.8" cy="362.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 16 niti, nprobe 128: recall 0,9994, 190 QPS</title></circle>
-<polyline points="121.2,217.5 314.3,280.7 443.1,322.3 571.8,362.6" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="121.2" cy="217.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 16 niti, nprobe 1: recall 0,4722, 22 440 QPS</title></circle>
-<circle cx="314.3" cy="280.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 16 niti, nprobe 8: recall 0,9324, 2 809 QPS</title></circle>
-<circle cx="443.1" cy="322.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 16 niti, nprobe 32: recall 0,9975, 715 QPS</title></circle>
-<circle cx="571.8" cy="362.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 16 niti, nprobe 128: recall 0,9994, 190 QPS</title></circle>
-<polyline points="121.2,180.7 314.3,233.7 443.1,274.5 571.8,315.6" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="121.2" cy="180.7" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 16 niti, nprobe 1: recall 0,4722, 75 277 QPS</title></circle>
-<circle cx="314.3" cy="233.7" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 16 niti, nprobe 8: recall 0,9324, 13 166 QPS</title></circle>
-<circle cx="443.1" cy="274.5" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 16 niti, nprobe 32: recall 0,9975, 3 444 QPS</title></circle>
-<circle cx="571.8" cy="315.6" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 16 niti, nprobe 128: recall 0,9994, 890 QPS</title></circle>
-<polyline points="121.2,184.3 314.3,227.5 443.1,250.7 571.8,281.5" fill="none" stroke="#eda100" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="121.2" cy="184.3" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 16 niti, nprobe 1: recall 0,4722, 66 912 QPS</title></circle>
-<circle cx="314.3" cy="227.5" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 16 niti, nprobe 8: recall 0,9324, 16 134 QPS</title></circle>
-<circle cx="443.1" cy="250.7" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 16 niti, nprobe 32: recall 0,9975, 7 533 QPS</title></circle>
-<circle cx="571.8" cy="281.5" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 16 niti, nprobe 128: recall 0,9994, 2 731 QPS</title></circle>
-<polyline points="121.2,168.6 314.3,209.5 443.1,242.7 571.8,280.3" fill="none" stroke="#e87ba4" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="121.2" cy="168.6" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 16 niti, nprobe 1: recall 0,4722, 112 259 QPS</title></circle>
-<circle cx="314.3" cy="209.5" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 16 niti, nprobe 8: recall 0,9324, 29 209 QPS</title></circle>
-<circle cx="443.1" cy="242.7" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 16 niti, nprobe 32: recall 0,9975, 9 792 QPS</title></circle>
-<circle cx="571.8" cy="280.3" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 16 niti, nprobe 128: recall 0,9994, 2 845 QPS</title></circle>
-<polyline points="121.2,281.0 314.3,342.9 443.1,385.6 571.8,425.3" fill="none" stroke="#52514e" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
-<circle cx="618.0" cy="271.0" r="4" fill="#e87ba4"/>
-<text x="627.0" y="275.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">u8avx2bq-liste 2,8k</text>
-<circle cx="618.0" cy="286.0" r="4" fill="#eda100"/>
-<text x="627.0" y="290.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">u8avx2bq 2,7k</text>
-<circle cx="618.0" cy="306.3" r="4" fill="#1baf7a"/>
-<text x="627.0" y="310.3" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">u8avx2b 890</text>
-<circle cx="618.0" cy="353.3" r="4" fill="#eb6834"/>
-<text x="627.0" y="357.3" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">avx2x4 190</text>
-<circle cx="618.0" cy="368.3" r="4" fill="#2a78d6"/>
-<text x="627.0" y="372.3" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">scalar 190</text>
-<circle cx="618.0" cy="416.0" r="4" fill="#52514e"/>
-<text x="627.0" y="420.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">scalar, 1 nit 24</text>
+<polyline points="121.2,203.8 314.3,265.5 443.1,307.7 571.8,347.6" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="121.2" cy="203.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 16 niti, nprobe 1: recall 0,4722, 21 487 QPS</title></circle>
+<circle cx="314.3" cy="265.5" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 16 niti, nprobe 8: recall 0,9324, 2 827 QPS</title></circle>
+<circle cx="443.1" cy="307.7" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 16 niti, nprobe 32: recall 0,9975, 706 QPS</title></circle>
+<circle cx="571.8" cy="347.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>scalar, 16 niti, nprobe 128: recall 0,9994, 190 QPS</title></circle>
+<polyline points="121.2,202.5 314.3,265.7 443.1,307.3 571.8,347.6" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="121.2" cy="202.5" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 16 niti, nprobe 1: recall 0,4722, 22 440 QPS</title></circle>
+<circle cx="314.3" cy="265.7" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 16 niti, nprobe 8: recall 0,9324, 2 809 QPS</title></circle>
+<circle cx="443.1" cy="307.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 16 niti, nprobe 32: recall 0,9975, 715 QPS</title></circle>
+<circle cx="571.8" cy="347.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4, 16 niti, nprobe 128: recall 0,9994, 190 QPS</title></circle>
+<polyline points="121.2,165.7 314.3,218.7 443.1,259.5 571.8,300.6" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="121.2" cy="165.7" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 16 niti, nprobe 1: recall 0,4722, 75 277 QPS</title></circle>
+<circle cx="314.3" cy="218.7" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 16 niti, nprobe 8: recall 0,9324, 13 166 QPS</title></circle>
+<circle cx="443.1" cy="259.5" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 16 niti, nprobe 32: recall 0,9975, 3 444 QPS</title></circle>
+<circle cx="571.8" cy="300.6" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b, 16 niti, nprobe 128: recall 0,9994, 890 QPS</title></circle>
+<polyline points="121.2,169.3 314.3,212.5 443.1,235.7 571.8,266.5" fill="none" stroke="#eda100" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="121.2" cy="169.3" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 16 niti, nprobe 1: recall 0,4722, 66 912 QPS</title></circle>
+<circle cx="314.3" cy="212.5" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 16 niti, nprobe 8: recall 0,9324, 16 134 QPS</title></circle>
+<circle cx="443.1" cy="235.7" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 16 niti, nprobe 32: recall 0,9975, 7 533 QPS</title></circle>
+<circle cx="571.8" cy="266.5" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq, 16 niti, nprobe 128: recall 0,9994, 2 731 QPS</title></circle>
+<polyline points="121.2,153.6 314.3,194.5 443.1,227.7 571.8,265.3" fill="none" stroke="#e87ba4" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="121.2" cy="153.6" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 16 niti, nprobe 1: recall 0,4722, 112 259 QPS</title></circle>
+<circle cx="314.3" cy="194.5" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 16 niti, nprobe 8: recall 0,9324, 29 209 QPS</title></circle>
+<circle cx="443.1" cy="227.7" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 16 niti, nprobe 32: recall 0,9975, 9 792 QPS</title></circle>
+<circle cx="571.8" cy="265.3" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste, 16 niti, nprobe 128: recall 0,9994, 2 845 QPS</title></circle>
+<polyline points="121.2,266.0 314.3,327.9 443.1,370.6 571.8,410.3" fill="none" stroke="#52514e" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="618.0" cy="265.3" r="4" fill="#e87ba4"/>
+<text x="627.0" y="269.3" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">u8avx2bq-liste 2,8k</text>
+<circle cx="618.0" cy="280.3" r="4" fill="#eda100"/>
+<text x="627.0" y="284.3" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">u8avx2bq 2,7k</text>
+<circle cx="618.0" cy="300.6" r="4" fill="#1baf7a"/>
+<text x="627.0" y="304.6" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">u8avx2b 890</text>
+<circle cx="618.0" cy="347.6" r="4" fill="#eb6834"/>
+<text x="627.0" y="351.6" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">avx2x4 190</text>
+<circle cx="618.0" cy="362.6" r="4" fill="#2a78d6"/>
+<text x="627.0" y="366.6" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">scalar 190</text>
+<circle cx="618.0" cy="410.3" r="4" fill="#52514e"/>
+<text x="627.0" y="414.3" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">scalar, 1 nit 24</text>
 </svg>

@@ -6,13 +6,15 @@ Upotreba (iz korijena repoa):
 
 Pravi 01-ubrzanje-niti, 02-efikasnost, 03-propusnost, 04-varijante, 05-raspored, 06-afinitet,
 07-slabo-skaliranje, 08-recall-qps, 09-nlist, 10-kmeans, 11-lazno-dijeljenje, 12-vtune (iz
-rezultati/vtune/pretraga.csv koji pravi vtune_pretraga.py) i 13-pregled (.svg); grafikon
+rezultati/vtune/pretraga.csv koji pravi vtune_pretraga.py), 13-pregled, 14-komad i 16-niti (iz serije
+ponovljeno: 3 pokretanja procesa) i 15-blokovi (.svg); grafikon
 čija serija nije izmjerena se preskače. SVG pomoćne funkcije i paleta su iz scripts/vtune/grafikoni.py.
 Svaka tačka i traka ima <title> (opis pri prelasku mišem kad se SVG otvori direktno).
 """
 
 import csv
 import math
+import statistics
 import sys
 from pathlib import Path
 
@@ -149,9 +151,10 @@ def linijski(naslov_t, podnaslov, serije, x_oznake, y_max, y_naslov, x_naslov, p
         t.append(tekst(sx(x), dno + 18, oz, 12, TEKST2, "middle"))
     t.append(f'<text transform="translate(18,{vrh + vis / 2:.1f}) rotate(-90)" font-size="12" fill="{TEKST2}" '
              f'text-anchor="middle">{y_naslov}</text>')
-    if dva_reda:
-        dno += 15
-    t.append(tekst((lijevo + S - desno) / 2, dno + 38, x_naslov, 12, TEKST2, "middle"))
+    # Drugi red oznaka pomjera samo natpis ose i visinu slike; dno ostaje dno mreže,
+    # jer ga sy koristi i za tačke ispod.
+    dodatak = 15 if dva_reda else 0
+    t.append(tekst((lijevo + S - desno) / 2, dno + dodatak + 38, x_naslov, 12, TEKST2, "middle"))
     natpisi = []
     for ime, boja, tacke, crtkano in serije:
         tacke = [p for p in tacke if p[1] is not None and (not log_y or p[1] > 0)]
@@ -173,7 +176,7 @@ def linijski(naslov_t, podnaslov, serije, x_oznake, y_max, y_naslov, x_naslov, p
     for y, boja, s in razmakni(natpisi, vrh + 8, vrh + vis + 4):
         t.append(f'<circle cx="{xk:.1f}" cy="{y - 4:.1f}" r="4" fill="{boja}"/>')
         t.append(tekst(xk + 9, y, s, 12, TEKST))
-    return svg(S, dno + 52, t)
+    return svg(S, dno + dodatak + 52, t)
 
 
 def trake(naslov_t, podnaslov, redovi, serije, paneli, opis_reda=lambda r: r):
@@ -336,6 +339,150 @@ def g_raspored(skup):
                  "brzina u odnosu na najbolje raspoređivanje za istu varijantu i broj niti (100 % = najbrže)",
                  var, [(r, BOJE[i]) for i, r in enumerate(rasporedi)],
                  [(f"{n} niti", udio(n), 100, lambda x: z(x, 0) + " %") for n in niti])
+
+
+KOMADI = ["static", "static:1", "dynamic", "dynamic:4", "dynamic:16", "dynamic:64", "guided", "guided:4", "guided:16"]
+OPIS_KOMADA = {"static": "static (n/niti)", "static:1": "static:1 (kružno)", "dynamic": "dynamic (komad 1)",
+               "guided": "guided (najmanje 1)", "guided:4": "guided (najmanje 4)", "guided:16": "guided (najmanje 16)"}
+KOMAD_VAR = ["u8avx2b", "u8avx2bq", "u8avx2bq-liste"]
+
+
+def medijani(s, varijanta, niti):
+    """{raspored: medijan medijana svih pokretanja procesa} za varijantu i broj niti."""
+    po = {}
+    for x in s.svi("OMP", varijanta=varijanta, niti=niti):
+        po.setdefault(x["raspored"], []).append(x["medijan"])
+    return {r: statistics.median(v) for r, v in po.items()}
+
+
+def g_komad(skup):
+    s = citaj("ponovljeno", skup)
+    if not s:
+        return None
+    var = [v for v in KOMAD_VAR if s.svi("OMP", varijanta=v)]
+    niti = sorted({r["niti"] for r in s.svi("OMP")})
+    redovi = [r for r in KOMADI if s.svi("OMP", raspored=r)]
+
+    def udio(n):
+        def f(r, j):
+            # samo podrazumijevani broj blokova (raspored bez "/"); blokovi su u grafikonu 15
+            t = {k: x for k, x in medijani(s, var[j], n).items() if "/" not in k}
+            return min(t.values()) / t[r] * 100 if r in t else None
+        return f
+    return trake("Raspoređivanje i veličina komada",
+                 "brzina u odnosu na najbolje za istu varijantu i broj niti (100 % = najbrže); "
+                 "medijan 3 pokretanja; u8avx2bq sa 4 bloka po niti",
+                 redovi, [(OPIS[v], BOJA[v]) for v in var],
+                 [(f"{n} niti", udio(n), 100, lambda x: z(x, 0) + " %") for n in niti],
+                 opis_reda=lambda r: OPIS_KOMADA.get(r, r))
+
+
+def g_blokovi(skup):
+    s = citaj("blokovi", skup)
+    if not s:
+        return None
+    nq = s.svi("OMP")[0]["nq"]
+    serije, sve_b, ymax = [], set(), 0.0
+    for n, crtkano in ((16, False), (8, True)):
+        for i, r in enumerate(["static", "dynamic", "guided"]):
+            tacke = []
+            for x in s.svi("OMP", niti=n):
+                ime, b = x["raspored"].split("/")
+                if ime != r:
+                    continue
+                b = int(b)
+                sve_b.add(b)
+                ms = x["medijan"] * 1e3
+                ymax = max(ymax, ms)
+                blok = math.ceil(nq / (b * n))
+                tacke.append((math.log2(b), ms, f"{r}, {n} niti, {b} blokova po niti ({blok} upita u bloku): "
+                                                f"{z(ms, 0)} ms"))
+            if tacke:
+                serije.append((f"{r}, {n} niti", BOJE[i], sorted(tacke), crtkano))
+    if not serije:
+        return None
+    x_oz = sorted(math.log2(b) for b in sve_b)
+    return linijski("u8avx2bq: broj blokova upita po niti",
+                    "vrijeme pretrage 1000 upita; više blokova = bolja podjela posla, ali manje upita dijeli "
+                    "jednu učitanu listu", serije, x_oz, ymax * 1.05, "vrijeme (ms)",
+                    "blokova po niti (ispod: upita u bloku pri 16 niti)",
+                    x_tekst=lambda x: (str(round(2 ** x)), f"{math.ceil(nq / (round(2 ** x) * 16))} upita"),
+                    y_tekst=lambda v: f"{v:.0f}", kraj=lambda ime, p: ime if "16" in ime else None)
+
+
+JEDINICA = {"u8avx2b": "upita", "u8avx2bq": "blokova", "u8avx2bq-liste": "listi"}
+NITI_REDOVI = ["static", "dynamic", "guided", "dynamic:16"]
+P_BOJA, E_BOJA, PRAZNO = BOJE[0], BOJE[1], "#c9c8c4"
+
+
+def g_niti(skup):
+    """Kraj zadnje iteracije svake niti (praćenje niti iz serije komad), P- i E-jezgra različitom bojom."""
+    s = citaj("ponovljeno", skup)
+    if not s or not s.svi("NIT"):
+        return None
+    nit = s.svi("NIT")
+    n = max(r["niti"] for r in nit)
+    kolone = [v for v in ("u8avx2b", "u8avx2bq-liste") if s.svi("NIT", varijanta=v, niti=n)]
+    redovi = [r for r in NITI_REDOVI if any(s.svi("NIT", varijanta=v, niti=n, raspored=r) for v in kolone)]
+
+    def srednje_pokretanje(v, r):
+        """Od 3 pokretanja ono sa srednjim krajem petlje (najkasnija nit)."""
+        po = {}
+        for x in s.svi("NIT", varijanta=v, niti=n, raspored=r):
+            po.setdefault(x["opis"], []).append(x)
+        if not po:
+            return []
+        p = sorted(po.values(), key=lambda rows: max(x["kraj_ms"] for x in rows))
+        return p[len(p) // 2]
+    S, lijevo, desno, razmak_k = 780, 150, 24, 28
+    vis, razmak_r = 92, 50
+    sirina = (S - lijevo - desno - razmak_k * (len(kolone) - 1)) / len(kolone)
+    t = naslov("Šta radi svaka nit: kada završi svoj dio posla",
+               f"{n} niti, 1000 upita; visina = kraj zadnje iteracije niti, broj ispod = koliko je iteracija "
+               f"uzela; od 3 pokretanja ono srednje")
+    leg, y_leg = legenda2(24, 84, [(P_BOJA, "nit na P-jezgru", False), (E_BOJA, "nit na E-jezgru", False),
+                                   (REF, "kraj petlje (sve niti čekaju najkasniju)", True)])
+    t += leg
+    vrh = y_leg + 44
+    for k_i, v in enumerate(kolone):
+        x0 = lijevo + k_i * (sirina + razmak_k)
+        t.append(tekst(x0, vrh - 22, OPIS[v], 13, TEKST, tezina="600"))
+        vmax = max(x["kraj_ms"] for r in redovi for x in srednje_pokretanje(v, r))
+        vmax, _ = osa(vmax, 4)
+        for r_i, r in enumerate(redovi):
+            yb = vrh + r_i * (vis + razmak_r) + vis
+            niti_r = sorted(srednje_pokretanje(v, r), key=lambda x: x["nit"])
+            if k_i == 0:
+                t.append(tekst(lijevo - 14, yb - vis / 2 + 4, OPIS_KOMADA.get(r, r), 13, TEKST, "end"))
+            if not niti_r:
+                continue
+            t.append(f'<line x1="{x0}" y1="{yb}" x2="{x0 + sirina:.1f}" y2="{yb}" stroke="{MREZA}" stroke-width="1"/>')
+            korak = sirina / len(niti_r)
+            w = max(korak - 4, 3)
+            sy = lambda ms: yb - vis * ms / vmax
+            for x in niti_r:
+                xx = x0 + x["nit"] * korak + (korak - w) / 2
+                if x["jedinica"] == 0:
+                    t.append(sa_naslovom(f'<rect x="{xx:.1f}" y="{yb - 2}" width="{w:.1f}" height="2" fill="{PRAZNO}"/>',
+                                         f"nit {x['nit']}: bez posla"))
+                    continue
+                e = 2 * x["jedinica_e"] >= x["jedinica"]
+                opis = (f"nit {x['nit']} ({'E' if e else 'P'}-jezgro): {x['jedinica']} {JEDINICA[v]}, "
+                        f"kraj {z(x['kraj_ms'], 1)} ms")
+                t.append(sa_naslovom(traka_v(xx, round(w, 1), yb, sy(x["kraj_ms"]), E_BOJA if e else P_BOJA, r=2), opis))
+                t.append(tekst(xx + w / 2, yb + 11, str(x["jedinica"]), 9.5, TEKST2, "middle"))
+            kraj = max(x["kraj_ms"] for x in niti_r)
+            prosjek = sum(x["kraj_ms"] for x in niti_r) / len(niti_r)
+            bez = sum(1 for x in niti_r if x["jedinica"] == 0)
+            yk = sy(kraj)
+            t.append(f'<line x1="{x0}" y1="{yk:.1f}" x2="{x0 + sirina:.1f}" y2="{yk:.1f}" stroke="{REF}" '
+                     f'stroke-width="1.5" stroke-dasharray="5 3"/>')
+            natpis = f"kraj {z(kraj, 0)} ms, niti čekaju {z(100 * (1 - prosjek / kraj), 0)} %"
+            if bez:
+                natpis += f", {bez} bez posla"
+            t.append(tekst(x0, yk - 6, natpis, 11.5, TEKST2, oreol=True))
+    dno = vrh + len(redovi) * (vis + razmak_r) - razmak_r
+    return svg(S, dno + 24, t)
 
 
 def g_afinitet(skup):
@@ -574,7 +721,7 @@ def main(skup="sift"):
         "04-varijante.svg": g_varijante, "05-raspored.svg": g_raspored, "06-afinitet.svg": g_afinitet,
         "07-slabo-skaliranje.svg": g_slabo, "08-recall-qps.svg": g_recall_qps, "09-nlist.svg": g_nlist,
         "10-kmeans.svg": g_kmeans, "11-lazno-dijeljenje.svg": g_lazno, "12-vtune.svg": g_vtune,
-        "13-pregled.svg": g_pregled,
+        "13-pregled.svg": g_pregled, "14-komad.svg": g_komad, "15-blokovi.svg": g_blokovi, "16-niti.svg": g_niti,
     }
     for ime, fn in grafikoni.items():
         sadrzaj = fn(skup)

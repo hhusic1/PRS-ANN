@@ -1,0 +1,297 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="670" viewBox="0 0 780 670" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="780" height="670" rx="8" fill="#fcfcfb"/>
+<text x="24.0" y="34.0" font-size="17" fill="#0b0b0b" text-anchor="start" font-weight="600">Šta radi svaka nit: kada završi svoj dio posla</text>
+<text x="24.0" y="56.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">16 niti, 1000 upita; visina = kraj zadnje iteracije niti, broj ispod = koliko je iteracija uzela; od 3 pokretanja ono srednje</text>
+<rect x="24" y="74" width="12" height="12" rx="3" fill="#2a78d6"/>
+<text x="42.0" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">nit na P-jezgru</text>
+<rect x="157.5" y="74" width="12" height="12" rx="3" fill="#eb6834"/>
+<text x="175.5" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">nit na E-jezgru</text>
+<line x1="291.0" y1="80" x2="307.0" y2="80" stroke="#52514e" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="313.0" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">kraj petlje (sve niti čekaju najkasniju)</text>
+<text x="150.0" y="106.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">u8avx2b</text>
+<text x="136.0" y="178.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">static (n/niti)</text>
+<line x1="150.0" y1="220" x2="439.0" y2="220" stroke="#e4e3df" stroke-width="1"/>
+<path d="M152.0,220.0 V154.2 A2,2 0 0 1 154.0,152.2 H164.1 A2,2 0 0 1 166.1,154.2 V220.0 Z" fill="#2a78d6"><title>nit 0 (P-jezgro): 63 upita, kraj 294,6 ms</title></path>
+<text x="159.0" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">63</text>
+<path d="M170.1,220.0 V152.3 A2,2 0 0 1 172.1,150.3 H182.2 A2,2 0 0 1 184.2,152.3 V220.0 Z" fill="#eb6834"><title>nit 1 (E-jezgro): 63 upita, kraj 303,0 ms</title></path>
+<text x="177.1" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">63</text>
+<path d="M188.1,220.0 V151.5 A2,2 0 0 1 190.1,149.5 H200.2 A2,2 0 0 1 202.2,151.5 V220.0 Z" fill="#eb6834"><title>nit 2 (E-jezgro): 63 upita, kraj 306,4 ms</title></path>
+<text x="195.2" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">63</text>
+<path d="M206.2,220.0 V154.4 A2,2 0 0 1 208.2,152.4 H218.3 A2,2 0 0 1 220.3,154.4 V220.0 Z" fill="#2a78d6"><title>nit 3 (P-jezgro): 63 upita, kraj 294,1 ms</title></path>
+<text x="213.2" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">63</text>
+<path d="M224.2,220.0 V157.8 A2,2 0 0 1 226.2,155.8 H236.3 A2,2 0 0 1 238.3,157.8 V220.0 Z" fill="#2a78d6"><title>nit 4 (P-jezgro): 63 upita, kraj 279,1 ms</title></path>
+<text x="231.3" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">63</text>
+<path d="M242.3,220.0 V152.3 A2,2 0 0 1 244.3,150.3 H254.4 A2,2 0 0 1 256.4,152.3 V220.0 Z" fill="#2a78d6"><title>nit 5 (P-jezgro): 63 upita, kraj 303,0 ms</title></path>
+<text x="249.3" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">63</text>
+<path d="M260.4,220.0 V156.6 A2,2 0 0 1 262.4,154.6 H272.5 A2,2 0 0 1 274.5,156.6 V220.0 Z" fill="#2a78d6"><title>nit 6 (P-jezgro): 63 upita, kraj 284,2 ms</title></path>
+<text x="267.4" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">63</text>
+<path d="M278.4,220.0 V156.4 A2,2 0 0 1 280.4,154.4 H290.5 A2,2 0 0 1 292.5,156.4 V220.0 Z" fill="#2a78d6"><title>nit 7 (P-jezgro): 63 upita, kraj 285,1 ms</title></path>
+<text x="285.5" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">63</text>
+<path d="M296.5,220.0 V151.3 A2,2 0 0 1 298.5,149.3 H308.6 A2,2 0 0 1 310.6,151.3 V220.0 Z" fill="#eb6834"><title>nit 8 (E-jezgro): 62 upita, kraj 307,2 ms</title></path>
+<text x="303.5" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">62</text>
+<path d="M314.6,220.0 V153.6 A2,2 0 0 1 316.6,151.6 H326.7 A2,2 0 0 1 328.7,153.6 V220.0 Z" fill="#eb6834"><title>nit 9 (E-jezgro): 62 upita, kraj 297,4 ms</title></path>
+<text x="321.6" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">62</text>
+<path d="M332.6,220.0 V150.8 A2,2 0 0 1 334.6,148.8 H344.7 A2,2 0 0 1 346.7,150.8 V220.0 Z" fill="#eb6834"><title>nit 10 (E-jezgro): 62 upita, kraj 309,5 ms</title></path>
+<text x="339.7" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">62</text>
+<path d="M350.7,220.0 V158.3 A2,2 0 0 1 352.7,156.3 H362.8 A2,2 0 0 1 364.8,158.3 V220.0 Z" fill="#2a78d6"><title>nit 11 (P-jezgro): 62 upita, kraj 276,9 ms</title></path>
+<text x="357.7" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">62</text>
+<path d="M368.8,220.0 V151.1 A2,2 0 0 1 370.8,149.1 H380.9 A2,2 0 0 1 382.9,151.1 V220.0 Z" fill="#eb6834"><title>nit 12 (E-jezgro): 62 upita, kraj 308,2 ms</title></path>
+<text x="375.8" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">62</text>
+<path d="M386.8,220.0 V151.2 A2,2 0 0 1 388.8,149.2 H398.9 A2,2 0 0 1 400.9,151.2 V220.0 Z" fill="#eb6834"><title>nit 13 (E-jezgro): 62 upita, kraj 307,8 ms</title></path>
+<text x="393.8" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">62</text>
+<path d="M404.9,220.0 V155.7 A2,2 0 0 1 406.9,153.7 H417.0 A2,2 0 0 1 419.0,155.7 V220.0 Z" fill="#2a78d6"><title>nit 14 (P-jezgro): 62 upita, kraj 288,4 ms</title></path>
+<text x="411.9" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">62</text>
+<path d="M422.9,220.0 V152.3 A2,2 0 0 1 424.9,150.3 H435.0 A2,2 0 0 1 437.0,152.3 V220.0 Z" fill="#eb6834"><title>nit 15 (E-jezgro): 62 upita, kraj 303,1 ms</title></path>
+<text x="430.0" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">62</text>
+<line x1="150.0" y1="148.8" x2="439.0" y2="148.8" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="150.0" y="142.8" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">kraj 309 ms, niti čekaju 4 %</text>
+<text x="136.0" y="320.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">dynamic (komad 1)</text>
+<line x1="150.0" y1="362" x2="439.0" y2="362" stroke="#e4e3df" stroke-width="1"/>
+<path d="M152.0,362.0 V294.0 A2,2 0 0 1 154.0,292.0 H164.1 A2,2 0 0 1 166.1,294.0 V362.0 Z" fill="#eb6834"><title>nit 0 (E-jezgro): 58 upita, kraj 304,2 ms</title></path>
+<text x="159.0" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">58</text>
+<path d="M170.1,362.0 V294.4 A2,2 0 0 1 172.1,292.4 H182.2 A2,2 0 0 1 184.2,294.4 V362.0 Z" fill="#eb6834"><title>nit 1 (E-jezgro): 58 upita, kraj 302,6 ms</title></path>
+<text x="177.1" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">58</text>
+<path d="M188.1,362.0 V294.4 A2,2 0 0 1 190.1,292.4 H200.2 A2,2 0 0 1 202.2,294.4 V362.0 Z" fill="#eb6834"><title>nit 2 (E-jezgro): 56 upita, kraj 302,8 ms</title></path>
+<text x="195.2" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">56</text>
+<path d="M206.2,362.0 V294.6 A2,2 0 0 1 208.2,292.6 H218.3 A2,2 0 0 1 220.3,294.6 V362.0 Z" fill="#eb6834"><title>nit 3 (E-jezgro): 55 upita, kraj 301,6 ms</title></path>
+<text x="213.2" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">55</text>
+<path d="M224.2,362.0 V294.1 A2,2 0 0 1 226.2,292.1 H236.3 A2,2 0 0 1 238.3,294.1 V362.0 Z" fill="#2a78d6"><title>nit 4 (P-jezgro): 71 upita, kraj 303,7 ms</title></path>
+<text x="231.3" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">71</text>
+<path d="M242.3,362.0 V294.1 A2,2 0 0 1 244.3,292.1 H254.4 A2,2 0 0 1 256.4,294.1 V362.0 Z" fill="#eb6834"><title>nit 5 (E-jezgro): 55 upita, kraj 304,1 ms</title></path>
+<text x="249.3" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">55</text>
+<path d="M260.4,362.0 V294.0 A2,2 0 0 1 262.4,292.0 H272.5 A2,2 0 0 1 274.5,294.0 V362.0 Z" fill="#eb6834"><title>nit 6 (E-jezgro): 60 upita, kraj 304,5 ms</title></path>
+<text x="267.4" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">60</text>
+<path d="M278.4,362.0 V294.1 A2,2 0 0 1 280.4,292.1 H290.5 A2,2 0 0 1 292.5,294.1 V362.0 Z" fill="#eb6834"><title>nit 7 (E-jezgro): 56 upita, kraj 304,1 ms</title></path>
+<text x="285.5" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">56</text>
+<path d="M296.5,362.0 V294.4 A2,2 0 0 1 298.5,292.4 H308.6 A2,2 0 0 1 310.6,294.4 V362.0 Z" fill="#2a78d6"><title>nit 8 (P-jezgro): 65 upita, kraj 302,4 ms</title></path>
+<text x="303.5" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">65</text>
+<path d="M314.6,362.0 V294.0 A2,2 0 0 1 316.6,292.0 H326.7 A2,2 0 0 1 328.7,294.0 V362.0 Z" fill="#2a78d6"><title>nit 9 (P-jezgro): 68 upita, kraj 304,4 ms</title></path>
+<text x="321.6" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">68</text>
+<path d="M332.6,362.0 V294.6 A2,2 0 0 1 334.6,292.6 H344.7 A2,2 0 0 1 346.7,294.6 V362.0 Z" fill="#2a78d6"><title>nit 10 (P-jezgro): 70 upita, kraj 301,6 ms</title></path>
+<text x="339.7" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">70</text>
+<path d="M350.7,362.0 V294.1 A2,2 0 0 1 352.7,292.1 H362.8 A2,2 0 0 1 364.8,294.1 V362.0 Z" fill="#2a78d6"><title>nit 11 (P-jezgro): 71 upita, kraj 304,0 ms</title></path>
+<text x="357.7" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">71</text>
+<path d="M368.8,362.0 V294.0 A2,2 0 0 1 370.8,292.0 H380.9 A2,2 0 0 1 382.9,294.0 V362.0 Z" fill="#2a78d6"><title>nit 12 (P-jezgro): 69 upita, kraj 304,2 ms</title></path>
+<text x="375.8" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">69</text>
+<path d="M386.8,362.0 V294.6 A2,2 0 0 1 388.8,292.6 H398.9 A2,2 0 0 1 400.9,294.6 V362.0 Z" fill="#eb6834"><title>nit 13 (E-jezgro): 57 upita, kraj 301,7 ms</title></path>
+<text x="393.8" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">57</text>
+<path d="M404.9,362.0 V294.3 A2,2 0 0 1 406.9,292.3 H417.0 A2,2 0 0 1 419.0,294.3 V362.0 Z" fill="#2a78d6"><title>nit 14 (P-jezgro): 60 upita, kraj 303,1 ms</title></path>
+<text x="411.9" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">60</text>
+<path d="M422.9,362.0 V293.9 A2,2 0 0 1 424.9,291.9 H435.0 A2,2 0 0 1 437.0,293.9 V362.0 Z" fill="#2a78d6"><title>nit 15 (P-jezgro): 71 upita, kraj 304,7 ms</title></path>
+<text x="430.0" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">71</text>
+<line x1="150.0" y1="291.9" x2="439.0" y2="291.9" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="150.0" y="285.9" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">kraj 305 ms, niti čekaju 0 %</text>
+<text x="136.0" y="462.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">guided (najmanje 1)</text>
+<line x1="150.0" y1="504" x2="439.0" y2="504" stroke="#e4e3df" stroke-width="1"/>
+<path d="M152.0,504.0 V434.4 A2,2 0 0 1 154.0,432.4 H164.1 A2,2 0 0 1 166.1,434.4 V504.0 Z" fill="#eb6834"><title>nit 0 (E-jezgro): 58 upita, kraj 311,3 ms</title></path>
+<text x="159.0" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">58</text>
+<path d="M170.1,504.0 V434.4 A2,2 0 0 1 172.1,432.4 H182.2 A2,2 0 0 1 184.2,434.4 V504.0 Z" fill="#2a78d6"><title>nit 1 (P-jezgro): 66 upita, kraj 311,2 ms</title></path>
+<text x="177.1" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">66</text>
+<path d="M188.1,504.0 V434.2 A2,2 0 0 1 190.1,432.2 H200.2 A2,2 0 0 1 202.2,434.2 V504.0 Z" fill="#2a78d6"><title>nit 2 (P-jezgro): 68 upita, kraj 312,0 ms</title></path>
+<text x="195.2" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">68</text>
+<path d="M206.2,504.0 V434.9 A2,2 0 0 1 208.2,432.9 H218.3 A2,2 0 0 1 220.3,434.9 V504.0 Z" fill="#eb6834"><title>nit 3 (E-jezgro): 57 upita, kraj 309,1 ms</title></path>
+<text x="213.2" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">57</text>
+<path d="M224.2,504.0 V434.7 A2,2 0 0 1 226.2,432.7 H236.3 A2,2 0 0 1 238.3,434.7 V504.0 Z" fill="#eb6834"><title>nit 4 (E-jezgro): 59 upita, kraj 309,9 ms</title></path>
+<text x="231.3" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">59</text>
+<path d="M242.3,504.0 V434.2 A2,2 0 0 1 244.3,432.2 H254.4 A2,2 0 0 1 256.4,434.2 V504.0 Z" fill="#2a78d6"><title>nit 5 (P-jezgro): 66 upita, kraj 312,1 ms</title></path>
+<text x="249.3" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">66</text>
+<path d="M260.4,504.0 V434.1 A2,2 0 0 1 262.4,432.1 H272.5 A2,2 0 0 1 274.5,434.1 V504.0 Z" fill="#eb6834"><title>nit 6 (E-jezgro): 60 upita, kraj 312,5 ms</title></path>
+<text x="267.4" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">60</text>
+<path d="M278.4,504.0 V434.5 A2,2 0 0 1 280.4,432.5 H290.5 A2,2 0 0 1 292.5,434.5 V504.0 Z" fill="#2a78d6"><title>nit 7 (P-jezgro): 68 upita, kraj 310,8 ms</title></path>
+<text x="285.5" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">68</text>
+<path d="M296.5,504.0 V434.2 A2,2 0 0 1 298.5,432.2 H308.6 A2,2 0 0 1 310.6,434.2 V504.0 Z" fill="#eb6834"><title>nit 8 (E-jezgro): 57 upita, kraj 312,2 ms</title></path>
+<text x="303.5" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">57</text>
+<path d="M314.6,504.0 V434.2 A2,2 0 0 1 316.6,432.2 H326.7 A2,2 0 0 1 328.7,434.2 V504.0 Z" fill="#eb6834"><title>nit 9 (E-jezgro): 63 upita, kraj 312,3 ms</title></path>
+<text x="321.6" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">63</text>
+<path d="M332.6,504.0 V434.4 A2,2 0 0 1 334.6,432.4 H344.7 A2,2 0 0 1 346.7,434.4 V504.0 Z" fill="#eb6834"><title>nit 10 (E-jezgro): 60 upita, kraj 311,3 ms</title></path>
+<text x="339.7" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">60</text>
+<path d="M350.7,504.0 V434.8 A2,2 0 0 1 352.7,432.8 H362.8 A2,2 0 0 1 364.8,434.8 V504.0 Z" fill="#2a78d6"><title>nit 11 (P-jezgro): 62 upita, kraj 309,4 ms</title></path>
+<text x="357.7" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">62</text>
+<path d="M368.8,504.0 V434.6 A2,2 0 0 1 370.8,432.6 H380.9 A2,2 0 0 1 382.9,434.6 V504.0 Z" fill="#2a78d6"><title>nit 12 (P-jezgro): 63 upita, kraj 310,5 ms</title></path>
+<text x="375.8" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">63</text>
+<path d="M386.8,504.0 V434.6 A2,2 0 0 1 388.8,432.6 H398.9 A2,2 0 0 1 400.9,434.6 V504.0 Z" fill="#2a78d6"><title>nit 13 (P-jezgro): 62 upita, kraj 310,6 ms</title></path>
+<text x="393.8" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">62</text>
+<path d="M404.9,504.0 V434.2 A2,2 0 0 1 406.9,432.2 H417.0 A2,2 0 0 1 419.0,434.2 V504.0 Z" fill="#2a78d6"><title>nit 14 (P-jezgro): 70 upita, kraj 312,0 ms</title></path>
+<text x="411.9" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">70</text>
+<path d="M422.9,504.0 V434.7 A2,2 0 0 1 424.9,432.7 H435.0 A2,2 0 0 1 437.0,434.7 V504.0 Z" fill="#eb6834"><title>nit 15 (E-jezgro): 61 upita, kraj 310,1 ms</title></path>
+<text x="430.0" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">61</text>
+<line x1="150.0" y1="432.1" x2="439.0" y2="432.1" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="150.0" y="426.1" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">kraj 313 ms, niti čekaju 0 %</text>
+<text x="136.0" y="604.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">dynamic:16</text>
+<line x1="150.0" y1="646" x2="439.0" y2="646" stroke="#e4e3df" stroke-width="1"/>
+<path d="M152.0,646.0 V578.1 A2,2 0 0 1 154.0,576.1 H164.1 A2,2 0 0 1 166.1,578.1 V646.0 Z" fill="#eb6834"><title>nit 0 (E-jezgro): 64 upita, kraj 303,9 ms</title></path>
+<text x="159.0" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">64</text>
+<path d="M170.1,646.0 V576.5 A2,2 0 0 1 172.1,574.5 H182.2 A2,2 0 0 1 184.2,576.5 V646.0 Z" fill="#2a78d6"><title>nit 1 (P-jezgro): 64 upita, kraj 310,7 ms</title></path>
+<text x="177.1" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">64</text>
+<path d="M188.1,646.0 V582.8 A2,2 0 0 1 190.1,580.8 H200.2 A2,2 0 0 1 202.2,582.8 V646.0 Z" fill="#eb6834"><title>nit 2 (E-jezgro): 56 upita, kraj 283,5 ms</title></path>
+<text x="195.2" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">56</text>
+<path d="M206.2,646.0 V582.3 A2,2 0 0 1 208.2,580.3 H218.3 A2,2 0 0 1 220.3,582.3 V646.0 Z" fill="#2a78d6"><title>nit 3 (P-jezgro): 64 upita, kraj 285,9 ms</title></path>
+<text x="213.2" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">64</text>
+<path d="M224.2,646.0 V578.1 A2,2 0 0 1 226.2,576.1 H236.3 A2,2 0 0 1 238.3,578.1 V646.0 Z" fill="#2a78d6"><title>nit 4 (P-jezgro): 64 upita, kraj 303,7 ms</title></path>
+<text x="231.3" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">64</text>
+<path d="M242.3,646.0 V577.6 A2,2 0 0 1 244.3,575.6 H254.4 A2,2 0 0 1 256.4,577.6 V646.0 Z" fill="#eb6834"><title>nit 5 (E-jezgro): 64 upita, kraj 306,3 ms</title></path>
+<text x="249.3" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">64</text>
+<path d="M260.4,646.0 V577.9 A2,2 0 0 1 262.4,575.9 H272.5 A2,2 0 0 1 274.5,577.9 V646.0 Z" fill="#eb6834"><title>nit 6 (E-jezgro): 64 upita, kraj 305,0 ms</title></path>
+<text x="267.4" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">64</text>
+<path d="M278.4,646.0 V588.1 A2,2 0 0 1 280.4,586.1 H290.5 A2,2 0 0 1 292.5,588.1 V646.0 Z" fill="#2a78d6"><title>nit 7 (P-jezgro): 48 upita, kraj 260,6 ms</title></path>
+<text x="285.5" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">48</text>
+<path d="M296.5,646.0 V578.8 A2,2 0 0 1 298.5,576.8 H308.6 A2,2 0 0 1 310.6,578.8 V646.0 Z" fill="#eb6834"><title>nit 8 (E-jezgro): 64 upita, kraj 301,1 ms</title></path>
+<text x="303.5" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">64</text>
+<path d="M314.6,646.0 V584.8 A2,2 0 0 1 316.6,582.8 H326.7 A2,2 0 0 1 328.7,584.8 V646.0 Z" fill="#2a78d6"><title>nit 9 (P-jezgro): 64 upita, kraj 274,8 ms</title></path>
+<text x="321.6" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">64</text>
+<path d="M332.6,646.0 V578.5 A2,2 0 0 1 334.6,576.5 H344.7 A2,2 0 0 1 346.7,578.5 V646.0 Z" fill="#2a78d6"><title>nit 10 (P-jezgro): 64 upita, kraj 302,0 ms</title></path>
+<text x="339.7" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">64</text>
+<path d="M350.7,646.0 V577.8 A2,2 0 0 1 352.7,575.8 H362.8 A2,2 0 0 1 364.8,577.8 V646.0 Z" fill="#eb6834"><title>nit 11 (E-jezgro): 64 upita, kraj 305,1 ms</title></path>
+<text x="357.7" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">64</text>
+<path d="M368.8,646.0 V577.5 A2,2 0 0 1 370.8,575.5 H380.9 A2,2 0 0 1 382.9,577.5 V646.0 Z" fill="#eb6834"><title>nit 12 (E-jezgro): 64 upita, kraj 306,6 ms</title></path>
+<text x="375.8" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">64</text>
+<path d="M386.8,646.0 V578.5 A2,2 0 0 1 388.8,576.5 H398.9 A2,2 0 0 1 400.9,578.5 V646.0 Z" fill="#2a78d6"><title>nit 13 (P-jezgro): 64 upita, kraj 302,0 ms</title></path>
+<text x="393.8" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">64</text>
+<path d="M404.9,646.0 V579.6 A2,2 0 0 1 406.9,577.6 H417.0 A2,2 0 0 1 419.0,579.6 V646.0 Z" fill="#2a78d6"><title>nit 14 (P-jezgro): 64 upita, kraj 297,2 ms</title></path>
+<text x="411.9" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">64</text>
+<path d="M422.9,646.0 V578.3 A2,2 0 0 1 424.9,576.3 H435.0 A2,2 0 0 1 437.0,578.3 V646.0 Z" fill="#2a78d6"><title>nit 15 (P-jezgro): 64 upita, kraj 303,0 ms</title></path>
+<text x="430.0" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">64</text>
+<line x1="150.0" y1="574.5" x2="439.0" y2="574.5" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="150.0" y="568.5" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">kraj 311 ms, niti čekaju 4 %</text>
+<text x="467.0" y="106.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">u8avx2bq-liste (po listama)</text>
+<line x1="467.0" y1="220" x2="756.0" y2="220" stroke="#e4e3df" stroke-width="1"/>
+<path d="M469.0,220.0 V170.7 A2,2 0 0 1 471.0,168.7 H481.1 A2,2 0 0 1 483.1,170.7 V220.0 Z" fill="#2a78d6"><title>nit 0 (P-jezgro): 16 listi, kraj 83,7 ms</title></path>
+<text x="476.0" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M487.1,220.0 V166.6 A2,2 0 0 1 489.1,164.6 H499.2 A2,2 0 0 1 501.2,166.6 V220.0 Z" fill="#2a78d6"><title>nit 1 (P-jezgro): 16 listi, kraj 90,3 ms</title></path>
+<text x="494.1" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M505.1,220.0 V152.1 A2,2 0 0 1 507.1,150.1 H517.2 A2,2 0 0 1 519.2,152.1 V220.0 Z" fill="#eb6834"><title>nit 2 (E-jezgro): 16 listi, kraj 114,0 ms</title></path>
+<text x="512.2" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M523.2,220.0 V155.0 A2,2 0 0 1 525.2,153.0 H535.3 A2,2 0 0 1 537.3,155.0 V220.0 Z" fill="#eb6834"><title>nit 3 (E-jezgro): 16 listi, kraj 109,3 ms</title></path>
+<text x="530.2" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M541.2,220.0 V145.6 A2,2 0 0 1 543.2,143.6 H553.4 A2,2 0 0 1 555.4,145.6 V220.0 Z" fill="#eb6834"><title>nit 4 (E-jezgro): 16 listi, kraj 124,6 ms</title></path>
+<text x="548.3" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M559.3,220.0 V158.3 A2,2 0 0 1 561.3,156.3 H571.4 A2,2 0 0 1 573.4,158.3 V220.0 Z" fill="#eb6834"><title>nit 5 (E-jezgro): 16 listi, kraj 103,8 ms</title></path>
+<text x="566.3" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M577.4,220.0 V155.3 A2,2 0 0 1 579.4,153.3 H589.5 A2,2 0 0 1 591.5,155.3 V220.0 Z" fill="#eb6834"><title>nit 6 (E-jezgro): 16 listi, kraj 108,7 ms</title></path>
+<text x="584.4" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M595.4,220.0 V171.4 A2,2 0 0 1 597.4,169.4 H607.5 A2,2 0 0 1 609.5,171.4 V220.0 Z" fill="#2a78d6"><title>nit 7 (P-jezgro): 16 listi, kraj 82,5 ms</title></path>
+<text x="602.5" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M613.5,220.0 V168.4 A2,2 0 0 1 615.5,166.4 H625.6 A2,2 0 0 1 627.6,168.4 V220.0 Z" fill="#2a78d6"><title>nit 8 (P-jezgro): 16 listi, kraj 87,3 ms</title></path>
+<text x="620.5" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M631.6,220.0 V148.0 A2,2 0 0 1 633.6,146.0 H643.7 A2,2 0 0 1 645.7,148.0 V220.0 Z" fill="#eb6834"><title>nit 9 (E-jezgro): 16 listi, kraj 120,6 ms</title></path>
+<text x="638.6" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M649.6,220.0 V172.1 A2,2 0 0 1 651.6,170.1 H661.7 A2,2 0 0 1 663.7,172.1 V220.0 Z" fill="#2a78d6"><title>nit 10 (P-jezgro): 16 listi, kraj 81,4 ms</title></path>
+<text x="656.7" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M667.7,220.0 V161.6 A2,2 0 0 1 669.7,159.6 H679.8 A2,2 0 0 1 681.8,161.6 V220.0 Z" fill="#2a78d6"><title>nit 11 (P-jezgro): 16 listi, kraj 98,4 ms</title></path>
+<text x="674.7" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M685.8,220.0 V159.4 A2,2 0 0 1 687.8,157.4 H697.9 A2,2 0 0 1 699.9,159.4 V220.0 Z" fill="#eb6834"><title>nit 12 (E-jezgro): 16 listi, kraj 102,0 ms</title></path>
+<text x="692.8" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M703.8,220.0 V168.1 A2,2 0 0 1 705.8,166.1 H715.9 A2,2 0 0 1 717.9,168.1 V220.0 Z" fill="#2a78d6"><title>nit 13 (P-jezgro): 16 listi, kraj 87,9 ms</title></path>
+<text x="710.8" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M721.9,220.0 V157.2 A2,2 0 0 1 723.9,155.2 H734.0 A2,2 0 0 1 736.0,157.2 V220.0 Z" fill="#eb6834"><title>nit 14 (E-jezgro): 16 listi, kraj 105,7 ms</title></path>
+<text x="728.9" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M739.9,220.0 V168.4 A2,2 0 0 1 741.9,166.4 H752.0 A2,2 0 0 1 754.0,168.4 V220.0 Z" fill="#2a78d6"><title>nit 15 (P-jezgro): 16 listi, kraj 87,4 ms</title></path>
+<text x="747.0" y="231.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<line x1="467.0" y1="143.6" x2="756.0" y2="143.6" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="467.0" y="137.6" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">kraj 125 ms, niti čekaju 20 %</text>
+<line x1="467.0" y1="362" x2="756.0" y2="362" stroke="#e4e3df" stroke-width="1"/>
+<path d="M469.0,362.0 V294.7 A2,2 0 0 1 471.0,292.7 H481.1 A2,2 0 0 1 483.1,294.7 V362.0 Z" fill="#2a78d6"><title>nit 0 (P-jezgro): 22 listi, kraj 113,0 ms</title></path>
+<text x="476.0" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">22</text>
+<path d="M487.1,362.0 V298.1 A2,2 0 0 1 489.1,296.1 H499.2 A2,2 0 0 1 501.2,298.1 V362.0 Z" fill="#2a78d6"><title>nit 1 (P-jezgro): 19 listi, kraj 107,5 ms</title></path>
+<text x="494.1" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">19</text>
+<path d="M505.1,362.0 V294.3 A2,2 0 0 1 507.1,292.3 H517.2 A2,2 0 0 1 519.2,294.3 V362.0 Z" fill="#2a78d6"><title>nit 2 (P-jezgro): 19 listi, kraj 113,6 ms</title></path>
+<text x="512.2" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">19</text>
+<path d="M523.2,362.0 V296.3 A2,2 0 0 1 525.2,294.3 H535.3 A2,2 0 0 1 537.3,296.3 V362.0 Z" fill="#2a78d6"><title>nit 3 (P-jezgro): 22 listi, kraj 110,4 ms</title></path>
+<text x="530.2" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">22</text>
+<path d="M541.2,362.0 V297.3 A2,2 0 0 1 543.2,295.3 H553.4 A2,2 0 0 1 555.4,297.3 V362.0 Z" fill="#2a78d6"><title>nit 4 (P-jezgro): 19 listi, kraj 108,8 ms</title></path>
+<text x="548.3" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">19</text>
+<path d="M559.3,362.0 V296.6 A2,2 0 0 1 561.3,294.6 H571.4 A2,2 0 0 1 573.4,296.6 V362.0 Z" fill="#2a78d6"><title>nit 5 (P-jezgro): 23 listi, kraj 109,9 ms</title></path>
+<text x="566.3" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">23</text>
+<path d="M577.4,362.0 V295.8 A2,2 0 0 1 579.4,293.8 H589.5 A2,2 0 0 1 591.5,295.8 V362.0 Z" fill="#eb6834"><title>nit 6 (E-jezgro): 8 listi, kraj 111,2 ms</title></path>
+<text x="584.4" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">8</text>
+<path d="M595.4,362.0 V296.8 A2,2 0 0 1 597.4,294.8 H607.5 A2,2 0 0 1 609.5,296.8 V362.0 Z" fill="#eb6834"><title>nit 7 (E-jezgro): 16 listi, kraj 109,6 ms</title></path>
+<text x="602.5" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M613.5,362.0 V294.5 A2,2 0 0 1 615.5,292.5 H625.6 A2,2 0 0 1 627.6,294.5 V362.0 Z" fill="#eb6834"><title>nit 8 (E-jezgro): 10 listi, kraj 113,3 ms</title></path>
+<text x="620.5" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">10</text>
+<path d="M631.6,362.0 V295.8 A2,2 0 0 1 633.6,293.8 H643.7 A2,2 0 0 1 645.7,295.8 V362.0 Z" fill="#eb6834"><title>nit 9 (E-jezgro): 13 listi, kraj 111,1 ms</title></path>
+<text x="638.6" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">13</text>
+<path d="M649.6,362.0 V297.1 A2,2 0 0 1 651.6,295.1 H661.7 A2,2 0 0 1 663.7,297.1 V362.0 Z" fill="#2a78d6"><title>nit 10 (P-jezgro): 19 listi, kraj 109,0 ms</title></path>
+<text x="656.7" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">19</text>
+<path d="M667.7,362.0 V296.0 A2,2 0 0 1 669.7,294.0 H679.8 A2,2 0 0 1 681.8,296.0 V362.0 Z" fill="#eb6834"><title>nit 11 (E-jezgro): 13 listi, kraj 110,9 ms</title></path>
+<text x="674.7" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">13</text>
+<path d="M685.8,362.0 V295.5 A2,2 0 0 1 687.8,293.5 H697.9 A2,2 0 0 1 699.9,295.5 V362.0 Z" fill="#eb6834"><title>nit 12 (E-jezgro): 10 listi, kraj 111,6 ms</title></path>
+<text x="692.8" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">10</text>
+<path d="M703.8,362.0 V296.3 A2,2 0 0 1 705.8,294.3 H715.9 A2,2 0 0 1 717.9,296.3 V362.0 Z" fill="#eb6834"><title>nit 13 (E-jezgro): 10 listi, kraj 110,4 ms</title></path>
+<text x="710.8" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">10</text>
+<path d="M721.9,362.0 V297.7 A2,2 0 0 1 723.9,295.7 H734.0 A2,2 0 0 1 736.0,297.7 V362.0 Z" fill="#eb6834"><title>nit 14 (E-jezgro): 13 listi, kraj 108,2 ms</title></path>
+<text x="728.9" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">13</text>
+<path d="M739.9,362.0 V298.1 A2,2 0 0 1 741.9,296.1 H752.0 A2,2 0 0 1 754.0,298.1 V362.0 Z" fill="#2a78d6"><title>nit 15 (P-jezgro): 20 listi, kraj 107,5 ms</title></path>
+<text x="747.0" y="373.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">20</text>
+<line x1="467.0" y1="292.3" x2="756.0" y2="292.3" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="467.0" y="286.3" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">kraj 114 ms, niti čekaju 3 %</text>
+<line x1="467.0" y1="504" x2="756.0" y2="504" stroke="#e4e3df" stroke-width="1"/>
+<path d="M469.0,504.0 V443.4 A2,2 0 0 1 471.0,441.4 H481.1 A2,2 0 0 1 483.1,443.4 V504.0 Z" fill="#2a78d6"><title>nit 0 (P-jezgro): 14 listi, kraj 102,1 ms</title></path>
+<text x="476.0" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">14</text>
+<path d="M487.1,504.0 V435.2 A2,2 0 0 1 489.1,433.2 H499.2 A2,2 0 0 1 501.2,435.2 V504.0 Z" fill="#eb6834"><title>nit 1 (E-jezgro): 12 listi, kraj 115,5 ms</title></path>
+<text x="494.1" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">12</text>
+<path d="M505.1,504.0 V439.4 A2,2 0 0 1 507.1,437.4 H517.2 A2,2 0 0 1 519.2,439.4 V504.0 Z" fill="#eb6834"><title>nit 2 (E-jezgro): 16 listi, kraj 108,7 ms</title></path>
+<text x="512.2" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M523.2,504.0 V441.1 A2,2 0 0 1 525.2,439.1 H535.3 A2,2 0 0 1 537.3,441.1 V504.0 Z" fill="#eb6834"><title>nit 3 (E-jezgro): 11 listi, kraj 105,8 ms</title></path>
+<text x="530.2" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">11</text>
+<path d="M541.2,504.0 V443.8 A2,2 0 0 1 543.2,441.8 H553.4 A2,2 0 0 1 555.4,443.8 V504.0 Z" fill="#2a78d6"><title>nit 4 (P-jezgro): 18 listi, kraj 101,3 ms</title></path>
+<text x="548.3" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">18</text>
+<path d="M559.3,504.0 V439.9 A2,2 0 0 1 561.3,437.9 H571.4 A2,2 0 0 1 573.4,439.9 V504.0 Z" fill="#eb6834"><title>nit 5 (E-jezgro): 11 listi, kraj 107,8 ms</title></path>
+<text x="566.3" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">11</text>
+<path d="M577.4,504.0 V441.2 A2,2 0 0 1 579.4,439.2 H589.5 A2,2 0 0 1 591.5,441.2 V504.0 Z" fill="#2a78d6"><title>nit 6 (P-jezgro): 21 listi, kraj 105,7 ms</title></path>
+<text x="584.4" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">21</text>
+<path d="M595.4,504.0 V441.9 A2,2 0 0 1 597.4,439.9 H607.5 A2,2 0 0 1 609.5,441.9 V504.0 Z" fill="#2a78d6"><title>nit 7 (P-jezgro): 20 listi, kraj 104,6 ms</title></path>
+<text x="602.5" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">20</text>
+<path d="M613.5,504.0 V433.1 A2,2 0 0 1 615.5,431.1 H625.6 A2,2 0 0 1 627.6,433.1 V504.0 Z" fill="#eb6834"><title>nit 8 (E-jezgro): 15 listi, kraj 118,9 ms</title></path>
+<text x="620.5" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">15</text>
+<path d="M631.6,504.0 V440.4 A2,2 0 0 1 633.6,438.4 H643.7 A2,2 0 0 1 645.7,440.4 V504.0 Z" fill="#eb6834"><title>nit 9 (E-jezgro): 12 listi, kraj 107,0 ms</title></path>
+<text x="638.6" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">12</text>
+<path d="M649.6,504.0 V443.1 A2,2 0 0 1 651.6,441.1 H661.7 A2,2 0 0 1 663.7,443.1 V504.0 Z" fill="#2a78d6"><title>nit 10 (P-jezgro): 15 listi, kraj 102,6 ms</title></path>
+<text x="656.7" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">15</text>
+<path d="M667.7,504.0 V441.5 A2,2 0 0 1 669.7,439.5 H679.8 A2,2 0 0 1 681.8,441.5 V504.0 Z" fill="#eb6834"><title>nit 11 (E-jezgro): 15 listi, kraj 105,2 ms</title></path>
+<text x="674.7" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">15</text>
+<path d="M685.8,504.0 V442.6 A2,2 0 0 1 687.8,440.6 H697.9 A2,2 0 0 1 699.9,442.6 V504.0 Z" fill="#eb6834"><title>nit 12 (E-jezgro): 17 listi, kraj 103,4 ms</title></path>
+<text x="692.8" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">17</text>
+<path d="M703.8,504.0 V442.7 A2,2 0 0 1 705.8,440.7 H715.9 A2,2 0 0 1 717.9,442.7 V504.0 Z" fill="#2a78d6"><title>nit 13 (P-jezgro): 16 listi, kraj 103,2 ms</title></path>
+<text x="710.8" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M721.9,504.0 V440.9 A2,2 0 0 1 723.9,438.9 H734.0 A2,2 0 0 1 736.0,440.9 V504.0 Z" fill="#2a78d6"><title>nit 14 (P-jezgro): 22 listi, kraj 106,1 ms</title></path>
+<text x="728.9" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">22</text>
+<path d="M739.9,504.0 V441.1 A2,2 0 0 1 741.9,439.1 H752.0 A2,2 0 0 1 754.0,441.1 V504.0 Z" fill="#2a78d6"><title>nit 15 (P-jezgro): 21 listi, kraj 105,9 ms</title></path>
+<text x="747.0" y="515.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">21</text>
+<line x1="467.0" y1="431.1" x2="756.0" y2="431.1" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="467.0" y="425.1" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">kraj 119 ms, niti čekaju 10 %</text>
+<line x1="467.0" y1="646" x2="756.0" y2="646" stroke="#e4e3df" stroke-width="1"/>
+<path d="M469.0,646.0 V602.5 A2,2 0 0 1 471.0,600.5 H481.1 A2,2 0 0 1 483.1,602.5 V646.0 Z" fill="#2a78d6"><title>nit 0 (P-jezgro): 16 listi, kraj 74,1 ms</title></path>
+<text x="476.0" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M487.1,646.0 V579.5 A2,2 0 0 1 489.1,577.5 H499.2 A2,2 0 0 1 501.2,579.5 V646.0 Z" fill="#eb6834"><title>nit 1 (E-jezgro): 16 listi, kraj 111,6 ms</title></path>
+<text x="494.1" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M505.1,646.0 V597.2 A2,2 0 0 1 507.1,595.2 H517.2 A2,2 0 0 1 519.2,597.2 V646.0 Z" fill="#2a78d6"><title>nit 2 (P-jezgro): 16 listi, kraj 82,9 ms</title></path>
+<text x="512.2" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M523.2,646.0 V580.5 A2,2 0 0 1 525.2,578.5 H535.3 A2,2 0 0 1 537.3,580.5 V646.0 Z" fill="#eb6834"><title>nit 3 (E-jezgro): 16 listi, kraj 110,0 ms</title></path>
+<text x="530.2" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M541.2,646.0 V584.0 A2,2 0 0 1 543.2,582.0 H553.4 A2,2 0 0 1 555.4,584.0 V646.0 Z" fill="#2a78d6"><title>nit 4 (P-jezgro): 16 listi, kraj 104,3 ms</title></path>
+<text x="548.3" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M559.3,646.0 V579.5 A2,2 0 0 1 561.3,577.5 H571.4 A2,2 0 0 1 573.4,579.5 V646.0 Z" fill="#eb6834"><title>nit 5 (E-jezgro): 16 listi, kraj 111,7 ms</title></path>
+<text x="566.3" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M577.4,646.0 V578.2 A2,2 0 0 1 579.4,576.2 H589.5 A2,2 0 0 1 591.5,578.2 V646.0 Z" fill="#eb6834"><title>nit 6 (E-jezgro): 16 listi, kraj 113,8 ms</title></path>
+<text x="584.4" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M595.4,646.0 V574.5 A2,2 0 0 1 597.4,572.5 H607.5 A2,2 0 0 1 609.5,574.5 V646.0 Z" fill="#2a78d6"><title>nit 7 (P-jezgro): 16 listi, kraj 119,8 ms</title></path>
+<text x="602.5" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M613.5,646.0 V583.0 A2,2 0 0 1 615.5,581.0 H625.6 A2,2 0 0 1 627.6,583.0 V646.0 Z" fill="#2a78d6"><title>nit 8 (P-jezgro): 16 listi, kraj 106,0 ms</title></path>
+<text x="620.5" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M631.6,646.0 V584.1 A2,2 0 0 1 633.6,582.1 H643.7 A2,2 0 0 1 645.7,584.1 V646.0 Z" fill="#eb6834"><title>nit 9 (E-jezgro): 16 listi, kraj 104,2 ms</title></path>
+<text x="638.6" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M649.6,646.0 V592.6 A2,2 0 0 1 651.6,590.6 H661.7 A2,2 0 0 1 663.7,592.6 V646.0 Z" fill="#2a78d6"><title>nit 10 (P-jezgro): 16 listi, kraj 90,4 ms</title></path>
+<text x="656.7" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M667.7,646.0 V597.8 A2,2 0 0 1 669.7,595.8 H679.8 A2,2 0 0 1 681.8,597.8 V646.0 Z" fill="#2a78d6"><title>nit 11 (P-jezgro): 16 listi, kraj 81,9 ms</title></path>
+<text x="674.7" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M685.8,646.0 V575.2 A2,2 0 0 1 687.8,573.2 H697.9 A2,2 0 0 1 699.9,575.2 V646.0 Z" fill="#eb6834"><title>nit 12 (E-jezgro): 16 listi, kraj 118,6 ms</title></path>
+<text x="692.8" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M703.8,646.0 V598.5 A2,2 0 0 1 705.8,596.5 H715.9 A2,2 0 0 1 717.9,598.5 V646.0 Z" fill="#2a78d6"><title>nit 13 (P-jezgro): 16 listi, kraj 80,8 ms</title></path>
+<text x="710.8" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M721.9,646.0 V590.4 A2,2 0 0 1 723.9,588.4 H734.0 A2,2 0 0 1 736.0,590.4 V646.0 Z" fill="#2a78d6"><title>nit 14 (P-jezgro): 16 listi, kraj 94,0 ms</title></path>
+<text x="728.9" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<path d="M739.9,646.0 V588.5 A2,2 0 0 1 741.9,586.5 H752.0 A2,2 0 0 1 754.0,588.5 V646.0 Z" fill="#2a78d6"><title>nit 15 (P-jezgro): 16 listi, kraj 97,0 ms</title></path>
+<text x="747.0" y="657.0" font-size="9.5" fill="#52514e" text-anchor="middle" font-weight="normal">16</text>
+<line x1="467.0" y1="572.5" x2="756.0" y2="572.5" stroke="#52514e" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="467.0" y="566.5" font-size="11.5" fill="#52514e" text-anchor="start" font-weight="normal" stroke="#fcfcfb" stroke-width="4" paint-order="stroke">kraj 120 ms, niti čekaju 16 %</text>
+</svg>

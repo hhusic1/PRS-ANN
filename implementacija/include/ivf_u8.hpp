@@ -88,10 +88,12 @@ namespace ann
                             std::size_t* scanned = nullptr) const;
 
         // OpenMP verzija (src/omp/ivf_u8_omp.cpp): isti rezultat kao search.
-        // Bez grupisanja paralelno po upitima; sa grupisanjem po strategiji.
+        // Bez grupisanja paralelno po upitima; sa grupisanjem po strategiji
+        // (QueryBlocks pravi omp.blocks_per_thread x niti blokova). trace != nullptr:
+        // za svaku nit, šta je uradila u glavnoj petlji (objašnjenje raspoređivanja).
         SearchResult search_omp(const FloatMatrix& queries, std::size_t k, std::size_t nprobe, const OmpConfig& omp,
                                 U8GroupStrategy strategy = U8GroupStrategy::QueryBlocks,
-                                std::size_t* scanned = nullptr) const;
+                                std::size_t* scanned = nullptr, std::vector<ThreadWork>* trace = nullptr) const;
 
         std::size_t nlist() const { return _centroids.n; }
 

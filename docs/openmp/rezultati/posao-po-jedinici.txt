@@ -1,0 +1,28 @@
+SIFT1M, nlist 256, nprobe 32, 1000 upita
+1. po upitu (u8avx2b): 1000 iteracija, posao (vektora) prosjek 130,769, min 99,614, max 153,632, max/prosjek 1.17, CV 0.08
+   po listi (u8avx2bq-liste): 256 iteracija, posao (vektora) prosjek 510,815, min 21,140, max 1,278,343, max/prosjek 2.50, CV 0.58
+   najvecih 10 listi nosi 9.4 % posla; liste bez upita: 0
+2. static bez komada, posao najopterećenije niti / prosjek:
+   8 niti: po upitu 1.012, po listi 1.100
+   16 niti: po upitu 1.025, po listi 1.285
+3. guided komadi (min 1):
+   po upitu, 8 niti: 41 komada; prvih 8: [125, 110, 96, 84, 74, 64, 56, 49] (= 66 % iteracija u prvom krugu)
+   po upitu, 16 niti: 74 komada; prvih 16: [63, 59, 55, 52, 49, 46, 43, 40, 38, 35, 33, 31, 29, 27, 25, 24] (= 65 % iteracija u prvom krugu)
+   po listi, 8 niti: 31 komada; prvih 8: [32, 28, 25, 22, 19, 17, 15, 13] (= 67 % iteracija u prvom krugu)
+   po listi, 16 niti: 53 komada; prvih 16: [16, 15, 15, 14, 13, 12, 11, 10, 10, 9, 9, 8, 8, 7, 7, 6] (= 66 % iteracija u prvom krugu)
+4. u8avx2bq po blokovima upita: ucitano listi i upita po učitanoj listi
+   niti  blokova/nit  blokova  upita/blok  ucitano listi  GB iz listi  upita po ucitanoj listi
+      8            1        8         125           2035         1.02                    15.72
+      8            2       16          63           3976         2.01                     8.05
+      8            4       32          32           7323         3.72                     4.37
+      8            8       63          16          12613         6.46                     2.54
+      8           16      125           8          18981         9.79                     1.69
+      8           32      250           4          24621        12.78                     1.30
+      8           64      500           2          29063        15.16                     1.10
+     16            1       16          63           3976         2.01                     8.05
+     16            2       32          32           7323         3.72                     4.37
+     16            4       63          16          12613         6.46                     2.54
+     16            8      125           8          18981         9.79                     1.69
+     16           16      250           4          24621        12.78                     1.30
+     16           32      500           2          29063        15.16                     1.10
+     16           64     1000           1          32000        16.74                     1.00
