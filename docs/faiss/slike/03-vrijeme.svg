@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="332" viewBox="0 0 780 332" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="780" height="332" rx="8" fill="#fcfcfb"/>
+<text x="24.0" y="34.0" font-size="17" fill="#0b0b0b" text-anchor="start" font-weight="600">Vrijeme za 1000 upita (nprobe 32)</text>
+<text x="24.0" y="56.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">lijevo jedna nit na P-jezgru, desno 16 niti (sva jezgra); kraće je bolje</text>
+<rect x="24" y="74" width="12" height="12" rx="3" fill="#1b64be"/>
+<text x="42.0" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">vrijeme</text>
+<text x="196.0" y="112.0" font-size="12.5" fill="#0b0b0b" text-anchor="start" font-weight="600">1 nit (P-jezgro)</text>
+<line x1="196.0" y1="122" x2="196.0" y2="298" stroke="#e4e3df" stroke-width="1"/>
+<text x="196.0" y="316.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">0</text>
+<line x1="246.8" y1="122" x2="246.8" y2="298" stroke="#e4e3df" stroke-width="1"/>
+<text x="246.8" y="316.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">2,5</text>
+<line x1="297.7" y1="122" x2="297.7" y2="298" stroke="#e4e3df" stroke-width="1"/>
+<text x="297.7" y="316.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">5</text>
+<line x1="348.5" y1="122" x2="348.5" y2="298" stroke="#e4e3df" stroke-width="1"/>
+<text x="348.5" y="316.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">7,5</text>
+<line x1="399.4" y1="122" x2="399.4" y2="298" stroke="#e4e3df" stroke-width="1"/>
+<text x="399.4" y="316.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">10</text>
+<line x1="450.2" y1="122" x2="450.2" y2="298" stroke="#e4e3df" stroke-width="1"/>
+<text x="450.2" y="316.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">12,5</text>
+<text x="488.0" y="112.0" font-size="12.5" fill="#0b0b0b" text-anchor="start" font-weight="600">16 niti</text>
+<line x1="488.0" y1="122" x2="488.0" y2="298" stroke="#e4e3df" stroke-width="1"/>
+<text x="488.0" y="316.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">0</text>
+<line x1="533.5" y1="122" x2="533.5" y2="298" stroke="#e4e3df" stroke-width="1"/>
+<text x="533.5" y="316.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">0,5</text>
+<line x1="579.0" y1="122" x2="579.0" y2="298" stroke="#e4e3df" stroke-width="1"/>
+<text x="579.0" y="316.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">1</text>
+<line x1="624.6" y1="122" x2="624.6" y2="298" stroke="#e4e3df" stroke-width="1"/>
+<text x="624.6" y="316.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">1,5</text>
+<line x1="670.1" y1="122" x2="670.1" y2="298" stroke="#e4e3df" stroke-width="1"/>
+<text x="670.1" y="316.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">2</text>
+<line x1="715.6" y1="122" x2="715.6" y2="298" stroke="#e4e3df" stroke-width="1"/>
+<text x="715.6" y="316.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">2,5</text>
+<text x="184.0" y="139.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">FAISS IVFFlat (svoj k-means)</text>
+<path d="M196.0,128.0 H282.3 A4,4 0 0 1 286.3,132.0 V136.0 A4,4 0 0 1 282.3,140.0 H196.0 Z" fill="#1b64be"><title>FAISS IVFFlat (svoj k-means), vrijeme: 4,44 s</title></path>
+<text x="291.3" y="138.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">4,44 s</text>
+<path d="M488.0,128.0 H634.3 A4,4 0 0 1 638.3,132.0 V136.0 A4,4 0 0 1 634.3,140.0 H488.0 Z" fill="#1b64be"><title>FAISS IVFFlat (svoj k-means), vrijeme: 1,651 s</title></path>
+<text x="643.3" y="138.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">1,651 s</text>
+<text x="184.0" y="169.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">FAISS IVFFlat (naše liste)</text>
+<path d="M196.0,158.0 H283.4 A4,4 0 0 1 287.4,162.0 V166.0 A4,4 0 0 1 283.4,170.0 H196.0 Z" fill="#1b64be"><title>FAISS IVFFlat (naše liste), vrijeme: 4,50 s</title></path>
+<text x="292.4" y="168.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">4,50 s</text>
+<path d="M488.0,158.0 H637.1 A4,4 0 0 1 641.1,162.0 V166.0 A4,4 0 0 1 637.1,170.0 H488.0 Z" fill="#1b64be"><title>FAISS IVFFlat (naše liste), vrijeme: 1,681 s</title></path>
+<text x="646.1" y="168.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">1,681 s</text>
+<text x="184.0" y="199.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">FAISS SQ8 direct (naše liste)</text>
+<path d="M196.0,188.0 H371.7 A4,4 0 0 1 375.7,192.0 V196.0 A4,4 0 0 1 371.7,200.0 H196.0 Z" fill="#1b64be"><title>FAISS SQ8 direct (naše liste), vrijeme: 8,83 s</title></path>
+<text x="380.7" y="198.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">8,83 s</text>
+<path d="M488.0,188.0 H653.6 A4,4 0 0 1 657.6,192.0 V196.0 A4,4 0 0 1 653.6,200.0 H488.0 Z" fill="#1b64be"><title>FAISS SQ8 direct (naše liste), vrijeme: 1,863 s</title></path>
+<text x="662.6" y="198.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">1,863 s</text>
+<text x="184.0" y="229.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">avx2x4 (float)</text>
+<path d="M196.0,218.0 H295.3 A4,4 0 0 1 299.3,222.0 V226.0 A4,4 0 0 1 295.3,230.0 H196.0 Z" fill="#1b64be"><title>avx2x4 (float), vrijeme: 5,08 s</title></path>
+<text x="304.3" y="228.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">5,08 s</text>
+<path d="M488.0,218.0 H617.7 A4,4 0 0 1 621.7,222.0 V226.0 A4,4 0 0 1 617.7,230.0 H488.0 Z" fill="#1b64be"><title>avx2x4 (float), vrijeme: 1,469 s</title></path>
+<text x="626.7" y="228.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">1,469 s</text>
+<text x="184.0" y="259.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">u8avx2b (uint8)</text>
+<path d="M196.0,248.0 H222.6 A4,4 0 0 1 226.6,252.0 V256.0 A4,4 0 0 1 222.6,260.0 H196.0 Z" fill="#1b64be"><title>u8avx2b (uint8), vrijeme: 1,51 s</title></path>
+<text x="231.6" y="258.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">1,51 s</text>
+<path d="M488.0,248.0 H512.6 A4,4 0 0 1 516.6,252.0 V256.0 A4,4 0 0 1 512.6,260.0 H488.0 Z" fill="#1b64be"><title>u8avx2b (uint8), vrijeme: 0,314 s</title></path>
+<text x="521.6" y="258.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">0,314 s</text>
+<text x="184.0" y="289.0" font-size="13" fill="#0b0b0b" text-anchor="end" font-weight="normal">u8avx2bq-liste (uint8, po listama)</text>
+<path d="M196.0,278.0 H203.2 A4,4 0 0 1 207.2,282.0 V286.0 A4,4 0 0 1 203.2,290.0 H196.0 Z" fill="#1b64be"><title>u8avx2bq-liste (uint8, po listama), vrijeme: 0,55 s</title></path>
+<text x="212.2" y="288.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">0,55 s</text>
+<path d="M488.0,278.0 H494.9 A4,4 0 0 1 498.9,282.0 V286.0 A4,4 0 0 1 494.9,290.0 H488.0 Z" fill="#1b64be"><title>u8avx2bq-liste (uint8, po listama), vrijeme: 0,120 s</title></path>
+<text x="503.9" y="288.0" font-size="11.5" fill="#0b0b0b" text-anchor="start" font-weight="normal">0,120 s</text>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="468" viewBox="0 0 780 468" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="780" height="468" rx="8" fill="#fcfcfb"/>
+<text x="24.0" y="34.0" font-size="17" fill="#0b0b0b" text-anchor="start" font-weight="600">Recall@10 i brzina po nprobe, 16 niti</text>
+<text x="24.0" y="56.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">ispod nprobe: recall@10 naših listi (isti za faiss-nasi, faiss-sq8 i naše varijante); crtkano: FAISS sa svojim k-meansom</text>
+<line x1="24" y1="80" x2="40" y2="80" stroke="#2a78d6" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="46.0" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">FAISS IVFFlat (svoj k-means)</text>
+<rect x="253.20000000000002" y="74" width="12" height="12" rx="3" fill="#2a78d6"/>
+<text x="271.2" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">FAISS IVFFlat (naše liste)</text>
+<rect x="462.6" y="74" width="12" height="12" rx="3" fill="#0e3d7e"/>
+<text x="480.6" y="84.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">FAISS SQ8 direct (naše liste)</text>
+<rect x="24" y="92" width="12" height="12" rx="3" fill="#eb6834"/>
+<text x="42.0" y="102.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">avx2x4 (float)</text>
+<rect x="150.60000000000002" y="92" width="12" height="12" rx="3" fill="#1baf7a"/>
+<text x="168.6" y="102.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">u8avx2b (uint8)</text>
+<rect x="284.1" y="92" width="12" height="12" rx="3" fill="#e87ba4"/>
+<text x="302.1" y="102.0" font-size="12.5" fill="#52514e" text-anchor="start" font-weight="normal">u8avx2bq-liste (uint8, po listama)</text>
+<line x1="82" y1="416.0" x2="604" y2="416.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="74.0" y="420.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">100</text>
+<line x1="82" y1="387.9" x2="604" y2="387.9" stroke="#e4e3df" stroke-width="1"/>
+<text x="74.0" y="391.9" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">200</text>
+<line x1="82" y1="350.8" x2="604" y2="350.8" stroke="#e4e3df" stroke-width="1"/>
+<text x="74.0" y="354.8" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">500</text>
+<line x1="82" y1="322.7" x2="604" y2="322.7" stroke="#e4e3df" stroke-width="1"/>
+<text x="74.0" y="326.7" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">1000</text>
+<line x1="82" y1="294.6" x2="604" y2="294.6" stroke="#e4e3df" stroke-width="1"/>
+<text x="74.0" y="298.6" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">2000</text>
+<line x1="82" y1="257.4" x2="604" y2="257.4" stroke="#e4e3df" stroke-width="1"/>
+<text x="74.0" y="261.4" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">5000</text>
+<line x1="82" y1="229.3" x2="604" y2="229.3" stroke="#e4e3df" stroke-width="1"/>
+<text x="74.0" y="233.3" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">10000</text>
+<line x1="82" y1="201.2" x2="604" y2="201.2" stroke="#e4e3df" stroke-width="1"/>
+<text x="74.0" y="205.2" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">20000</text>
+<line x1="82" y1="164.1" x2="604" y2="164.1" stroke="#e4e3df" stroke-width="1"/>
+<text x="74.0" y="168.1" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">50000</text>
+<line x1="82" y1="136.0" x2="604" y2="136.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="74.0" y="140.0" font-size="12" fill="#52514e" text-anchor="end" font-weight="normal">100000</text>
+<text x="82.0" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">1 (recall 0,472)</text>
+<text x="305.7" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">8 (recall 0,932)</text>
+<text x="454.9" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">32 (recall 0,998)</text>
+<text x="604.0" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">128 (recall 0,999)</text>
+<text transform="translate(18,276.0) rotate(-90)" font-size="12" fill="#52514e" text-anchor="middle">upita u sekundi (QPS, log)</text>
+<text x="343.0" y="454.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">nprobe (recall@10)</text>
+<polyline points="82.0,204.8 305.7,286.8 454.9,343.0 604.0,396.2" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="82.0,205.7 305.7,288.6 454.9,343.7 604.0,398.3" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="82.0" cy="205.7" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>FAISS IVFFlat (naše liste), 16 niti, nprobe 1: 0,056 s, 17 919 QPS, recall 0,4722</title></circle>
+<circle cx="305.7" cy="288.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>FAISS IVFFlat (naše liste), 16 niti, nprobe 8: 0,431 s, 2 319 QPS, recall 0,9324</title></circle>
+<circle cx="454.9" cy="343.7" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>FAISS IVFFlat (naše liste), 16 niti, nprobe 32: 1,681 s, 595 QPS, recall 0,9975</title></circle>
+<circle cx="604.0" cy="398.3" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>FAISS IVFFlat (naše liste), 16 niti, nprobe 128: 6,468 s, 155 QPS, recall 0,9994</title></circle>
+<polyline points="82.0,210.7 305.7,292.5 454.9,347.9 604.0,399.7" fill="none" stroke="#0e3d7e" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="82.0" cy="210.7" r="4" fill="#0e3d7e" stroke="#fcfcfb" stroke-width="2"><title>FAISS SQ8 direct (naše liste), 16 niti, nprobe 1: 0,063 s, 15 818 QPS, recall 0,4722</title></circle>
+<circle cx="305.7" cy="292.5" r="4" fill="#0e3d7e" stroke="#fcfcfb" stroke-width="2"><title>FAISS SQ8 direct (naše liste), 16 niti, nprobe 8: 0,475 s, 2 104 QPS, recall 0,9324</title></circle>
+<circle cx="454.9" cy="347.9" r="4" fill="#0e3d7e" stroke="#fcfcfb" stroke-width="2"><title>FAISS SQ8 direct (naše liste), 16 niti, nprobe 32: 1,863 s, 537 QPS, recall 0,9975</title></circle>
+<circle cx="604.0" cy="399.7" r="4" fill="#0e3d7e" stroke="#fcfcfb" stroke-width="2"><title>FAISS SQ8 direct (naše liste), 16 niti, nprobe 128: 6,688 s, 150 QPS, recall 0,9994</title></circle>
+<polyline points="82.0,199.2 305.7,284.4 454.9,338.3 604.0,392.6" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="82.0" cy="199.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4 (float), 16 niti, nprobe 1: 0,048 s, 21 037 QPS, recall 0,4722</title></circle>
+<circle cx="305.7" cy="284.4" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4 (float), 16 niti, nprobe 8: 0,389 s, 2 572 QPS, recall 0,9324</title></circle>
+<circle cx="454.9" cy="338.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4 (float), 16 niti, nprobe 32: 1,469 s, 681 QPS, recall 0,9975</title></circle>
+<circle cx="604.0" cy="392.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>avx2x4 (float), 16 niti, nprobe 128: 5,616 s, 178 QPS, recall 0,9994</title></circle>
+<polyline points="82.0,150.4 305.7,220.8 454.9,275.7 604.0,332.8" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="82.0" cy="150.4" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b (uint8), 16 niti, nprobe 1: 0,014 s, 70 077 QPS, recall 0,4722</title></circle>
+<circle cx="305.7" cy="220.8" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b (uint8), 16 niti, nprobe 8: 0,081 s, 12 345 QPS, recall 0,9324</title></circle>
+<circle cx="454.9" cy="275.7" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b (uint8), 16 niti, nprobe 32: 0,314 s, 3 182 QPS, recall 0,9975</title></circle>
+<circle cx="604.0" cy="332.8" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>u8avx2b (uint8), 16 niti, nprobe 128: 1,285 s, 778 QPS, recall 0,9994</title></circle>
+<polyline points="82.0,138.4 305.7,188.0 454.9,236.6 604.0,286.8" fill="none" stroke="#e87ba4" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="82.0" cy="138.4" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste (uint8, po listama), 16 niti, nprobe 1: 0,011 s, 94 182 QPS, recall 0,4722</title></circle>
+<circle cx="305.7" cy="188.0" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste (uint8, po listama), 16 niti, nprobe 8: 0,036 s, 27 704 QPS, recall 0,9324</title></circle>
+<circle cx="454.9" cy="236.6" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste (uint8, po listama), 16 niti, nprobe 32: 0,120 s, 8 358 QPS, recall 0,9975</title></circle>
+<circle cx="604.0" cy="286.8" r="4" fill="#e87ba4" stroke="#fcfcfb" stroke-width="2"><title>u8avx2bq-liste (uint8, po listama), 16 niti, nprobe 128: 0,413 s, 2 424 QPS, recall 0,9994</title></circle>
+<circle cx="618.0" cy="265.2" r="4" fill="#e87ba4"/>
+<text x="627.0" y="269.2" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">2 424</text>
+<circle cx="618.0" cy="311.2" r="4" fill="#1baf7a"/>
+<text x="627.0" y="315.2" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">778</text>
+<circle cx="618.0" cy="371.0" r="4" fill="#eb6834"/>
+<text x="627.0" y="375.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">178</text>
+<circle cx="618.0" cy="386.0" r="4" fill="#2a78d6"/>
+<text x="627.0" y="390.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">163</text>
+<circle cx="618.0" cy="401.0" r="4" fill="#2a78d6"/>
+<text x="627.0" y="405.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">155</text>
+<circle cx="618.0" cy="416.0" r="4" fill="#0e3d7e"/>
+<text x="627.0" y="420.0" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">150</text>
+</svg>

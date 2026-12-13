@@ -5,7 +5,7 @@ IVF-Flat indeks za približnu pretragu najbližih susjeda (Approximate Nearest N
 1. sekvencijalna verzija (referenca) – **gotova i provjerena**,
 2. SIMD verzija funkcije udaljenosti – **gotova**: auto-vektorizacija, `omp simd` i ručni AVX2 + FMA (VTune analiza, [sekcija 12](#12-mjerenje-pretrage-i-vtune)),
 3. OpenMP verzija – **gotova**: paralelni k-means, punjenje listi i pretraga za sve varijante, rezultati identični sekvencijalnim ([sekcija 13](#13-openmp)),
-4. mjerenja i poređenje sa FAISS `IndexIVFFlat` (CPU).
+4. poređenje sa FAISS `IndexIVFFlat` (CPU) – **gotovo**: [`docs/faiss/izvjestaj.md`](../docs/faiss/izvjestaj.md), skripte u `scripts/faiss/`.
 
 Ovaj dokument opisuje kako projekat postaviti na novom računaru (Windows, macOS, Linux),
 kako ga pokrenuti, šta se provjerava i kako čitati rezultate.
@@ -350,7 +350,8 @@ implementacija/
 ├─ tests/test_seq.cpp testovi graničnih slučajeva (program ann_tests)
 ├─ tests/test_omp.cpp testovi OpenMP verzije (program ann_omp_tests)
 ├─ scripts/           build-msys2.sh; vtune/ (VTune snimanje, tabele, grafikoni, zastavice);
-│                     openmp/ (topologija, serija mjerenja, VTune, tabele, grafikoni); FAISS slijedi
+│                     openmp/ (topologija, serija mjerenja, VTune, tabele, grafikoni);
+│                     faiss/ (FAISS mjerenje i kontrola, tabele, grafikoni)
 ├─ results/           CSV rezultati i grafikoni (još prazno)
 ├─ data/              SIFT podaci (nije na GitHubu)
 ├─ build/             kompajlirani programi (nije na GitHubu)
@@ -412,6 +413,17 @@ py -3.12 -m venv .venv
 ```
 Python pokretati direktno kao `.venv\Scripts\python.exe skripta.py` (aktivacija okruženja u
 PowerShellu može biti blokirana execution policy-jem).
+
+Ako `pip` javi `No such file or directory` uz napomenu o „Windows Long Path support“, putanja do
+repoa je preduga (ograničenje od 260 znakova). Tada repo premjestiti na kraću putanju ili napraviti
+okruženje izvan repoa (npr. `py -3.13 -m venv C:\venv\prs-ann`). Skripte ne zavise od mjesta okruženja.
+
+FAISS mjerenje (faza 4, ~25 min, računar miran, na punjaču):
+```powershell
+.venv\Scripts\python.exe scripts\faiss\faiss_mjeri.py --brzo   # proba: 16 niti, nprobe 32
+.venv\Scripts\python.exe scripts\faiss\faiss_mjeri.py          # sve -> docs/faiss/rezultati/faiss.txt
+python scripts\faiss\grafikoni_faiss.py                          # tabele i grafikoni (bez faiss-a)
+```
 
 macOS / Linux:
 ```bash
