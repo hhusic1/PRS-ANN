@@ -40,37 +40,37 @@
 <text x="604.0" y="434.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">64</text>
 <text transform="translate(18,276.0) rotate(-90)" font-size="12" fill="#52514e" text-anchor="middle">vrijeme (ms)</text>
 <text x="334.0" y="469.0" font-size="12" fill="#52514e" text-anchor="middle" font-weight="normal">blokova po niti (ispod: upita u bloku pri 16 niti)</text>
-<polyline points="64.0,350.1 154.0,345.3 244.0,326.9 334.0,295.0 424.0,261.6 514.0,236.9 604.0,223.6" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="64.0" cy="350.1" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>static, 16 niti, 1 blokova po niti (63 upita u bloku): 116 ms</title></circle>
-<circle cx="154.0" cy="345.3" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>static, 16 niti, 2 blokova po niti (32 upita u bloku): 122 ms</title></circle>
-<circle cx="244.0" cy="326.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>static, 16 niti, 4 blokova po niti (16 upita u bloku): 149 ms</title></circle>
-<circle cx="334.0" cy="295.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>static, 16 niti, 8 blokova po niti (8 upita u bloku): 194 ms</title></circle>
-<circle cx="424.0" cy="261.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>static, 16 niti, 16 blokova po niti (4 upita u bloku): 242 ms</title></circle>
-<circle cx="514.0" cy="236.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>static, 16 niti, 32 blokova po niti (2 upita u bloku): 277 ms</title></circle>
-<circle cx="604.0" cy="223.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>static, 16 niti, 64 blokova po niti (1 upita u bloku): 296 ms</title></circle>
-<polyline points="64.0,347.9 154.0,344.9 244.0,323.6 334.0,303.8 424.0,274.0 514.0,250.3 604.0,230.2" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="64.0" cy="347.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>dynamic, 16 niti, 1 blokova po niti (63 upita u bloku): 119 ms</title></circle>
-<circle cx="154.0" cy="344.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>dynamic, 16 niti, 2 blokova po niti (32 upita u bloku): 123 ms</title></circle>
-<circle cx="244.0" cy="323.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>dynamic, 16 niti, 4 blokova po niti (16 upita u bloku): 153 ms</title></circle>
-<circle cx="334.0" cy="303.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>dynamic, 16 niti, 8 blokova po niti (8 upita u bloku): 182 ms</title></circle>
-<circle cx="424.0" cy="274.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>dynamic, 16 niti, 16 blokova po niti (4 upita u bloku): 224 ms</title></circle>
-<circle cx="514.0" cy="250.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>dynamic, 16 niti, 32 blokova po niti (2 upita u bloku): 258 ms</title></circle>
-<circle cx="604.0" cy="230.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>dynamic, 16 niti, 64 blokova po niti (1 upita u bloku): 287 ms</title></circle>
-<polyline points="64.0,338.3 154.0,343.3 244.0,329.5 334.0,301.3 424.0,265.4 514.0,242.2 604.0,219.8" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="64.0" cy="338.3" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>guided, 16 niti, 1 blokova po niti (63 upita u bloku): 132 ms</title></circle>
-<circle cx="154.0" cy="343.3" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>guided, 16 niti, 2 blokova po niti (32 upita u bloku): 125 ms</title></circle>
-<circle cx="244.0" cy="329.5" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>guided, 16 niti, 4 blokova po niti (16 upita u bloku): 145 ms</title></circle>
-<circle cx="334.0" cy="301.3" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>guided, 16 niti, 8 blokova po niti (8 upita u bloku): 185 ms</title></circle>
-<circle cx="424.0" cy="265.4" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>guided, 16 niti, 16 blokova po niti (4 upita u bloku): 237 ms</title></circle>
-<circle cx="514.0" cy="242.2" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>guided, 16 niti, 32 blokova po niti (2 upita u bloku): 270 ms</title></circle>
-<circle cx="604.0" cy="219.8" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>guided, 16 niti, 64 blokova po niti (1 upita u bloku): 302 ms</title></circle>
-<polyline points="64.0,324.6 154.0,323.0 244.0,309.9 334.0,270.5 424.0,262.2 514.0,230.6 604.0,201.7" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
-<polyline points="64.0,323.5 154.0,323.7 244.0,311.6 334.0,299.4 424.0,269.1 514.0,238.9 604.0,210.7" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
-<polyline points="64.0,281.3 154.0,319.6 244.0,312.9 334.0,298.4 424.0,267.5 514.0,229.9 604.0,203.3" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
-<circle cx="618.0" cy="219.8" r="4" fill="#1baf7a"/>
-<text x="627.0" y="223.8" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">guided, 16 niti</text>
-<circle cx="618.0" cy="234.8" r="4" fill="#2a78d6"/>
-<text x="627.0" y="238.8" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">static, 16 niti</text>
-<circle cx="618.0" cy="249.8" r="4" fill="#eb6834"/>
-<text x="627.0" y="253.8" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">dynamic, 16 niti</text>
+<polyline points="64.0,335.1 154.0,330.3 244.0,311.9 334.0,280.0 424.0,246.6 514.0,221.9 604.0,208.6" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="64.0" cy="335.1" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>static, 16 niti, 1 blokova po niti (63 upita u bloku): 116 ms</title></circle>
+<circle cx="154.0" cy="330.3" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>static, 16 niti, 2 blokova po niti (32 upita u bloku): 122 ms</title></circle>
+<circle cx="244.0" cy="311.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>static, 16 niti, 4 blokova po niti (16 upita u bloku): 149 ms</title></circle>
+<circle cx="334.0" cy="280.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>static, 16 niti, 8 blokova po niti (8 upita u bloku): 194 ms</title></circle>
+<circle cx="424.0" cy="246.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>static, 16 niti, 16 blokova po niti (4 upita u bloku): 242 ms</title></circle>
+<circle cx="514.0" cy="221.9" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>static, 16 niti, 32 blokova po niti (2 upita u bloku): 277 ms</title></circle>
+<circle cx="604.0" cy="208.6" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>static, 16 niti, 64 blokova po niti (1 upita u bloku): 296 ms</title></circle>
+<polyline points="64.0,332.9 154.0,329.9 244.0,308.6 334.0,288.8 424.0,259.0 514.0,235.3 604.0,215.2" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="64.0" cy="332.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>dynamic, 16 niti, 1 blokova po niti (63 upita u bloku): 119 ms</title></circle>
+<circle cx="154.0" cy="329.9" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>dynamic, 16 niti, 2 blokova po niti (32 upita u bloku): 123 ms</title></circle>
+<circle cx="244.0" cy="308.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>dynamic, 16 niti, 4 blokova po niti (16 upita u bloku): 153 ms</title></circle>
+<circle cx="334.0" cy="288.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>dynamic, 16 niti, 8 blokova po niti (8 upita u bloku): 182 ms</title></circle>
+<circle cx="424.0" cy="259.0" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>dynamic, 16 niti, 16 blokova po niti (4 upita u bloku): 224 ms</title></circle>
+<circle cx="514.0" cy="235.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>dynamic, 16 niti, 32 blokova po niti (2 upita u bloku): 258 ms</title></circle>
+<circle cx="604.0" cy="215.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>dynamic, 16 niti, 64 blokova po niti (1 upita u bloku): 287 ms</title></circle>
+<polyline points="64.0,323.3 154.0,328.3 244.0,314.5 334.0,286.3 424.0,250.4 514.0,227.2 604.0,204.8" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="64.0" cy="323.3" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>guided, 16 niti, 1 blokova po niti (63 upita u bloku): 132 ms</title></circle>
+<circle cx="154.0" cy="328.3" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>guided, 16 niti, 2 blokova po niti (32 upita u bloku): 125 ms</title></circle>
+<circle cx="244.0" cy="314.5" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>guided, 16 niti, 4 blokova po niti (16 upita u bloku): 145 ms</title></circle>
+<circle cx="334.0" cy="286.3" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>guided, 16 niti, 8 blokova po niti (8 upita u bloku): 185 ms</title></circle>
+<circle cx="424.0" cy="250.4" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>guided, 16 niti, 16 blokova po niti (4 upita u bloku): 237 ms</title></circle>
+<circle cx="514.0" cy="227.2" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>guided, 16 niti, 32 blokova po niti (2 upita u bloku): 270 ms</title></circle>
+<circle cx="604.0" cy="204.8" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"><title>guided, 16 niti, 64 blokova po niti (1 upita u bloku): 302 ms</title></circle>
+<polyline points="64.0,309.6 154.0,308.0 244.0,294.9 334.0,255.5 424.0,247.2 514.0,215.6 604.0,186.7" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="64.0,308.5 154.0,308.7 244.0,296.6 334.0,284.4 424.0,254.1 514.0,223.9 604.0,195.7" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="64.0,266.3 154.0,304.6 244.0,297.9 334.0,283.4 424.0,252.5 514.0,214.9 604.0,188.3" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="618.0" cy="204.8" r="4" fill="#1baf7a"/>
+<text x="627.0" y="208.8" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">guided, 16 niti</text>
+<circle cx="618.0" cy="219.8" r="4" fill="#2a78d6"/>
+<text x="627.0" y="223.8" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">static, 16 niti</text>
+<circle cx="618.0" cy="234.8" r="4" fill="#eb6834"/>
+<text x="627.0" y="238.8" font-size="12" fill="#0b0b0b" text-anchor="start" font-weight="normal">dynamic, 16 niti</text>
 </svg>

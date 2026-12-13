@@ -151,9 +151,10 @@ def linijski(naslov_t, podnaslov, serije, x_oznake, y_max, y_naslov, x_naslov, p
         t.append(tekst(sx(x), dno + 18, oz, 12, TEKST2, "middle"))
     t.append(f'<text transform="translate(18,{vrh + vis / 2:.1f}) rotate(-90)" font-size="12" fill="{TEKST2}" '
              f'text-anchor="middle">{y_naslov}</text>')
-    if dva_reda:
-        dno += 15
-    t.append(tekst((lijevo + S - desno) / 2, dno + 38, x_naslov, 12, TEKST2, "middle"))
+    # Drugi red oznaka pomjera samo natpis ose i visinu slike; dno ostaje dno mreže,
+    # jer ga sy koristi i za tačke ispod.
+    dodatak = 15 if dva_reda else 0
+    t.append(tekst((lijevo + S - desno) / 2, dno + dodatak + 38, x_naslov, 12, TEKST2, "middle"))
     natpisi = []
     for ime, boja, tacke, crtkano in serije:
         tacke = [p for p in tacke if p[1] is not None and (not log_y or p[1] > 0)]
@@ -175,7 +176,7 @@ def linijski(naslov_t, podnaslov, serije, x_oznake, y_max, y_naslov, x_naslov, p
     for y, boja, s in razmakni(natpisi, vrh + 8, vrh + vis + 4):
         t.append(f'<circle cx="{xk:.1f}" cy="{y - 4:.1f}" r="4" fill="{boja}"/>')
         t.append(tekst(xk + 9, y, s, 12, TEKST))
-    return svg(S, dno + 52, t)
+    return svg(S, dno + dodatak + 52, t)
 
 
 def trake(naslov_t, podnaslov, redovi, serije, paneli, opis_reda=lambda r: r):
