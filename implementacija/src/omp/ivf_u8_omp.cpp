@@ -9,6 +9,7 @@
 #include "distance.hpp"
 
 #include <algorithm>
+#include <chrono>
 #include <limits>
 #include <omp.h>
 #include <stdexcept>
@@ -32,10 +33,37 @@ namespace ann
                 }
             }
         }
+
+        // Praćenje jedne niti u glavnoj petlji: unit() poslije svake iteracije,
+        // save() poslije petlje. Bez praćenja (out == nullptr) ne radi ništa.
+        class Tracer
+        {
+        public:
+            Tracer(std::vector<ThreadWork>* out, std::chrono::steady_clock::time_point t0) : _out(out), _t0(t0) {}
+            void unit()
+            {
+                if (_out == nullptr)
+                    return;
+                ++_w.units;
+                _w.units_e += on_efficiency_core() ? 1 : 0;
+                _w.end_s = std::chrono::duration<double>(std::chrono::steady_clock::now() - _t0).count();
+            }
+            void save() const
+            {
+                if (_out != nullptr)
+                    (*_out)[static_cast<std::size_t>(omp_get_thread_num())] = _w;
+            }
+
+        private:
+            std::vector<ThreadWork>* _out;
+            std::chrono::steady_clock::time_point _t0;
+            ThreadWork _w;
+        };
     }
 
     SearchResult IvfFlatU8::search_omp(const FloatMatrix& queries, std::size_t k, std::size_t nprobe,
-                                       const OmpConfig& omp, U8GroupStrategy strategy, std::size_t* scanned) const
+                                       const OmpConfig& omp, U8GroupStrategy strategy, std::size_t* scanned,
+                                       std::vector<ThreadWork>* trace) const
     {
         if (_offset.empty())
             throw std::logic_error("IvfFlatU8::search_omp: indeks je prazan");
@@ -84,12 +112,19 @@ namespace ann
             throw std::invalid_argument("IvfFlatU8::search_omp: upit nije cijeli broj 0..255");
 
         auto list_size = [&](std::size_t c) { return _offset[c + 1] - _offset[c]; };
+        if (trace != nullptr)
+        {
+            trace->assign(static_cast<std::size_t>(omp_get_max_threads()), ThreadWork{});
+            on_efficiency_core(); // tabela procesora se napravi prije petlje
+        }
 
         if (!_group)
         {
             // 2a. Bez grupisanja (u8, u8avx2, u8avx2b): paralelno po upitima.
+            const auto t0 = std::chrono::steady_clock::now();
 #pragma omp parallel reduction(+ : total_scanned)
             {
+                Tracer tracer(trace, t0);
                 TopK heap(k);
                 std::vector<std::uint32_t> dist(_batch != nullptr ? _max_list : 0);
 #pragma omp for schedule(runtime)
@@ -115,7 +150,9 @@ namespace ann
                         total_scanned += size;
                     }
                     heap.write_sorted(result.ids.data() + q * k, result.distances.data() + q * k);
+                    tracer.unit();
                 }
+                tracer.save();
             }
         }
         else if (strategy == U8GroupStrategy::QueryBlocks)
@@ -123,11 +160,16 @@ namespace ann
             // 2b. Grupisano, po blokovima upita: svaka nit dobija blok upita i u
             //     njemu radi isto što i sekvencijalno grupisanje: lista po lista,
             //     za sve upite bloka koji je traže.
+            //     Blokova ima omp.blocks_per_thread x niti (podrazumijevano 4): više
+            //     blokova bolje dijeli posao, ali svaki blok ima manje upita po listi.
             const auto threads = static_cast<std::size_t>(std::max(1, omp_get_max_threads()));
-            const std::size_t block = std::max<std::size_t>(1, (nq + 4 * threads - 1) / (4 * threads));
+            const std::size_t parts = static_cast<std::size_t>(std::max(1, omp.blocks_per_thread)) * threads;
+            const std::size_t block = std::max<std::size_t>(1, (nq + parts - 1) / parts);
             const std::size_t blocks = (nq + block - 1) / block;
+            const auto t0 = std::chrono::steady_clock::now();
 #pragma omp parallel reduction(+ : total_scanned)
             {
+                Tracer tracer(trace, t0);
                 std::vector<std::size_t> start(nlist + 1);
                 std::vector<std::uint32_t> queries_of;
                 std::vector<std::size_t> fill;
@@ -165,7 +207,9 @@ namespace ann
                     }
                     for (std::size_t q = q0; q < q1; ++q)
                         heaps[q - q0].write_sorted(result.ids.data() + q * k, result.distances.data() + q * k);
+                    tracer.unit();
                 }
+                tracer.save();
             }
         }
         else
@@ -185,8 +229,10 @@ namespace ann
                     queries_of[fill[probe_list[q * np + p]]++] = static_cast<std::uint32_t>(q);
 
             std::vector<std::vector<TopK>*> thread_heaps;
+            const auto t0 = std::chrono::steady_clock::now();
 #pragma omp parallel reduction(+ : total_scanned)
             {
+                Tracer tracer(trace, t0);
 #pragma omp single
                 thread_heaps.assign(static_cast<std::size_t>(omp_get_num_threads()), nullptr);
                 std::vector<TopK> heaps(nq, TopK(k));
@@ -205,7 +251,9 @@ namespace ann
                         scan_into(heaps[q], dist.data(), ids, size);
                         total_scanned += size;
                     }
+                    tracer.unit();
                 }
+                tracer.save();
                 // Implicitna barijera iza omp for: svi heapovi su popunjeni.
                 std::vector<std::int32_t> ids(k);
                 std::vector<float> dists(k);

@@ -1,4 +1,4 @@
-<#
+﻿<#
 Serija mjerenja OpenMP faze (docs/openmp/dizajn.md, poređenja a-m).
 
 Upotreba (iz bilo kog foldera; ne treba administrator):
@@ -59,13 +59,15 @@ function Pokreni([string]$izlaz, [string]$maska, [string]$opis, [string[]]$argum
     $komanda = "start `"`" /b /wait /affinity $maska $Exe " + ($argumenti -join " ")
     if ($DryRun) { "  [maska $maska, $opis] $Exe $($argumenti -join ' ')"; return }
     $o = & cmd /c $komanda 2>&1
-    $redovi = $o | Where-Object { "$_" -match "^CSV-(OMP|BUILD|MEM): " } | ForEach-Object {
-        $tip = ("$_" -replace "^CSV-(\w+): .*", '$1')
-        "$tip|$maska|$opis|" + ("$_" -replace "^CSV-\w+: ", "")
+    # CSV-OMP/BUILD/MEM: rezultat mjerenja; NIT: praćenje niti (posao i kraj svake niti, 1 pokretanje)
+    $redovi = $o | Where-Object { "$_" -match "^(CSV-(OMP|BUILD|MEM)|NIT): " } | ForEach-Object {
+        $tip = ("$_" -replace "^(CSV-)?(\w+): .*", '$2')
+        "$tip|$maska|$opis|" + ("$_" -replace "^(CSV-)?\w+: ", "")
     }
     if (-not $redovi) { "  GRESKA: nema rezultata za: $($argumenti -join ' ')"; ($o | Select-Object -Last 3) | ForEach-Object { "    $_" }; return }
     $redovi | Out-File -Append -Encoding utf8 $izlaz
     foreach ($r in $redovi) {
+        if ($r.StartsWith("NIT|")) { continue }
         $f = $r.Split("|")[3].Split(",")
         if ($r.StartsWith("OMP|")) {
             $ok = if ($f[15] -eq $f[4]) { "identicno" } else { "IDENTICNO $($f[15])/$($f[4])" }
@@ -102,6 +104,23 @@ foreach ($s in $serije) {
         }
         "raspored" {        # (c) static / dynamic / guided
             foreach ($v in $glavne) { foreach ($r in @("static", "dynamic", "guided")) { Omp $izlaz 0 $sve "OS" $v "8,$($maske.Count)" $r } }
+        }
+        "komad" {           # (c2) velicina komada: static, static:1, dynamic i guided sa komadom 1/4/16/64
+            foreach ($v in @("u8avx2b", "u8avx2bq", "u8avx2bq-liste")) {
+                foreach ($r in @("static", "static:1", "dynamic", "dynamic:4", "dynamic:16", "dynamic:64", "guided", "guided:4", "guided:16")) {
+                    $provjera = if ($r.Contains(":")) { 1 } else { 0 }
+                    Omp $izlaz 0 $sve "OS" $v "8,$($maske.Count)" $r -provjera $provjera } }
+        }
+        "blokovi" {         # (c3) u8avx2bq: broj blokova upita po niti (podrazumijevano 4) za static/dynamic/guided
+            foreach ($b in @(1, 2, 4, 8, 16, 32, 64)) { foreach ($r in @("static", "dynamic", "guided")) {
+                $provjera = if ($b -ne 4) { 1 } else { 0 }
+                Omp $izlaz 0 $sve "OS" "u8avx2bq" "8,$($maske.Count)" "$r/$b" -provjera $provjera } }
+        }
+        "ponovljeno" {      # (c4) kljucne kombinacije 3 puta, naizmjenicno (razlike izmedju pokretanja procesa)
+            $kombinacije = @()
+            foreach ($v in @("u8avx2b", "u8avx2bq-liste")) { foreach ($r in @("static", "static:1", "dynamic", "dynamic:4", "dynamic:16", "guided", "guided:4")) { $kombinacije += ,@($v, $r) } }
+            foreach ($r in @("static/1", "dynamic/1", "guided/1", "static", "dynamic", "guided")) { $kombinacije += ,@("u8avx2bq", $r) }
+            for ($i = 1; $i -le 3; $i++) { foreach ($k in $kombinacije) { Omp $izlaz 0 $sve "OS-$i" $k[0] "8,$($maske.Count)" $k[1] -provjera 0 } }
         }
         "afinitet" {        # (d) samo P (8 logickih), P po jedno (4), samo E (8), sva jezgra
             $varijanteMaski = @(@("FF", "P (8 logickih)", 8), @("55", "P po jedno (4)", 4), @("FF00", "samo E (8)", 8), @($sve, "sva ($($maske.Count))", $maske.Count))

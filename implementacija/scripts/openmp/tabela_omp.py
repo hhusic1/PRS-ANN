@@ -31,6 +31,8 @@ POLJA = {
     "BUILD": "skup,nlist,niti,raspored,raspored_suma,udaljenost,kmeans_s,add_s,imbalance,identicno_sacuvanom,"
              "max_razlika,procesora,recall".split(","),  # recall: novi redovi (stari ga nemaju, "–")
     "MEM": "mb,niti,medijan_s,gbps,procesora".split(","),
+    # praćenje niti (jedno pokretanje): jedinice posla (upit, blok ili lista), od toga na E-jezgru, kraj zadnje
+    "NIT": "varijanta,raspored,niti,nit,jedinica,jedinica_e,kraj_ms".split(","),
 }
 RASPOREDI_SUMA = ["padded", "unpadded", "shared", "shared-padded"]
 

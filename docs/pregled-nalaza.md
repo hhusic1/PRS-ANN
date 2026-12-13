@@ -238,14 +238,15 @@ Ovo je važan nalaz za prezentaciju: **manje instrukcija ne pomaže ako se ne sm
 | Sve varijante | 15 varijanti × 1, 4, 8, 16 niti | 04 | float sve ~720 QPS | ovdje |
 | Propusnost | logički GB/s naspram `mem-bench` | 03 | float staje na ~48 GB/s | 10 |
 | Hibridni procesor | 4 P; 4 P sa HT; 8 E; svih 16; Windows bez maske | 06 | E ≈ 0,5 P skalarno, ≈ 0,3 P za AVX2 | 11 |
-| Raspoređivanje | `static`, `dynamic`, `guided` | 05 | po listama `static` 41 % sporiji | 12 |
+| Raspoređivanje | `static`, `dynamic`, `guided`, komad 1–64, 3 pokretanja | 05, 14, 16 | `dynamic` (komad 1) najbrži svuda; `guided` 1–6 %, `static` do 14 % sporiji | 12 |
+| Broj blokova (`u8avx2bq`) | 1–64 bloka upita po niti | 15 | 1 blok po niti 18 % brži od 4 | 12 |
 | Slabo skaliranje | 500 upita po niti | 07 | efikasnost 0,36 ≈ jako 0,40 | 13 |
 | `nprobe` | 1, 8, 32, 128 | 08 | recall 0,47 / 0,93 / 0,998 / 0,999; 9 792 QPS pri 32 | 14 |
 | `nlist` | 256, 1024, 4096 | 09 | `avx2x4` ubrzava tačno koliko manje čita | 10 |
 | k-means i punjenje listi | 1–16 niti; k-means i sa `avx2x4` | 10 | 6,55× i 6,43×; peta nit (E) usporava uz `static` | 15 |
 | Lažno dijeljenje | 4 rasporeda suma × `static`/`dynamic` × 8/16 niti | 11 | nema efekta | 15 |
 | VTune | 4 varijante × 8/16 niti × 4 analize | 12 | `avx2x4` čeka RAM, `liste` računa | 17 |
-| Ispravnost | svako mjerenje naspram sekvencijalnog | – | 270/270 identično | 8 |
+| Ispravnost | svako mjerenje naspram sekvencijalnog | – | 342/342 identično | 8 |
 
 ## 8. Šta je paralelizovano i kako znamo da je tačno
 
@@ -258,7 +259,7 @@ Ovo je važan nalaz za prezentaciju: **manje instrukcija ne pomaže ako se ne sm
 | Punjenje listi (`add`) | paralelno brojanje, sekvencijalan prefix sum, paralelno punjenje na ista mjesta | isti raspored kao sekvencijalno |
 
 **Ispravnost:**
-- **270 od 270** provjerenih mjerenja na SIFT1M je identično sekvencijalnom: svih 1000 upita, svih 10 ID-eva i udaljenosti. **Razlog:** top-k ima strogi poredak, pa ni redoslijed obilaska ni spajanje heapova ne mijenjaju rezultat.
+- **342 od 342** provjerena mjerenja na SIFT1M je identično sekvencijalnom: svih 1000 upita, svih 10 ID-eva i udaljenosti. **Razlog:** top-k ima strogi poredak, pa ni redoslijed obilaska ni spajanje heapova ne mijenjaju rezultat.
 - **k-means je bit-identičan** sekvencijalnom za sva 32 mjerenja. **Razlog:** SIFT vrijednosti su cijeli brojevi 0–255, pa su sume u `double` tačne bez obzira na redoslijed sabiranja.
 - 37 OpenMP testova + 86 sekvencijalnih, svi prolaze.
 
@@ -340,6 +341,23 @@ i5-12500H: **4 P-jezgra** sa hyper-threadingom (logička 0–7) + **8 E-jezgara*
 - **Po listama** jedinica posla je *veličina liste × broj upita koji je traže*. Popularne liste su i veće i češće tražene, pa je posao vrlo nejednak. `static` svakoj niti da isti broj listi, a nit sa popularnim listama kasni: **37–41 % sporije**.
 - **`avx2x4`** ne zavisi od raspoređivanja (1 %): sve niti čekaju istu memoriju.
 - Nejednakost listi raste sa brojem listi (imbalance 1,095 → 1,161 → 1,397 za 256 → 1024 → 4096 listi), pa je `dynamic` još važniji.
+
+### Koji raspored i zašto (ponovljeno 3 puta, izvještaj sekcija 8.1–8.5)
+
+![Šta radi svaka nit](openmp/slike/16-niti.svg)
+
+- **`dynamic` sa komadom 1 je najbrži u svih 6 slučajeva** (3 varijante × 8/16 niti). Tabela gore je jedno pokretanje; između pokretanja `static` i `guided` variraju do 11 %, jer Windows svaki put drugačije rasporedi niti.
+- **Dva izvora neravnoteže**, oba izmjerena:
+  - **iteracije nisu jednake:** najteža lista ima 2,5× posla prosječne, a najteži upit samo 1,17× (upit zbraja 32 liste);
+  - **niti nisu jednako brze:** sa 16 niti, kod `-liste` (računa) nit na P-jezgru je ~1,7× brža od niti na E-jezgru; kod `u8avx2b` (čeka memoriju) su iste.
+- **`static`** svakoj niti da isti broj iteracija unaprijed: kod `-liste` sa 16 niti P-niti završe za 81–98 ms, a E-niti za 102–125 ms, pa niti u prosjeku čekaju 16–21 %.
+- **`dynamic`**: nit uzme sljedeću iteraciju kad završi, pa brže niti same uzmu više (P-niti 19–23 liste, E-niti 8–16), a niti čekaju 3–4 %. Uzimanje komada košta ~0,1 µs, a iteracija traje ~5–7 ms.
+- **Zašto je `guided` sporiji od `dynamic`:** `guided` u prvom krugu podijeli 65–67 % iteracija u velikim komadima (16, 15, 15 … listi). Kad takav komad uzme nit na E-jezgru, ona završi zadnja: u sva 3 pokretanja zadnja je E-nit sa 13–15 listi, a niti čekaju 9–10 %. Rezultat: 5,6 % sporije kod listi.
+- **Prevelik komad:** komada mora biti nekoliko puta više nego niti. `dynamic:16` kod listi daje 1 komad po niti, pa je kao `static`; `dynamic:64` kod `u8avx2bq` sav posao da jednoj niti (0,73 s umjesto 0,15 s).
+
+![Broj blokova upita po niti](openmp/slike/15-blokovi.svg)
+
+- **`u8avx2bq` i broj blokova:** sa 1 blokom po niti jednu učitanu listu dijeli 8 upita (sa podrazumijevana 4 bloka 2,5), pa blokovi pročitaju 2,0 GB umjesto 6,5 GB. Rezultat: **18 % brže** (0,120 s naspram 0,147 s sa 16 niti), skoro koliko strategija po listama (0,118 s). Niti duže čekaju na kraju (16–19 %), ali ušteda na čitanju je veća.
 
 ## 13. Slabo skaliranje: granica je hardver, ne serijski kod
 

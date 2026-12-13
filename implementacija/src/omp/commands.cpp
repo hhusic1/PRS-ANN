@@ -123,7 +123,9 @@ namespace ann::cli
         if (repeats < 1)
             throw std::invalid_argument("ponavljanja mora biti >= 1");
         const std::vector<int> thread_list = parse_thread_list(threads);
-        const Schedule sched = parse_schedule(schedule);
+        // Raspoređivanje, opciono sa veličinom komada i brojem blokova po niti:
+        // "dynamic", "dynamic:64", "guided:4/8" (parse_omp_spec).
+        const OmpConfig spec = parse_omp_spec(schedule);
         const U8GroupStrategy strategy = lists_strategy ? U8GroupStrategy::Lists : U8GroupStrategy::QueryBlocks;
 
         const std::string name = set_name(dir);
@@ -156,7 +158,8 @@ namespace ann::cli
 
         for (const int t : thread_list)
         {
-            const OmpConfig cfg{ t, sched, 0 };
+            OmpConfig cfg = spec;
+            cfg.threads = t;
             if (index_f)
                 index_f->set_omp(cfg);
             SearchResult result;
@@ -183,14 +186,37 @@ namespace ann::cli
             const double recall = recall_at_k(result, gt, k);
             std::printf("\nniti = %d (%s): medijan %.4f s, minimum %.4f s, QPS %.1f, %.2f GB/s, Recall@10 %.4f, "
                         "identicno %zu / %zu\n",
-                        t, schedule_name(sched), sample.median_s, sample.min_s, nq / sample.median_s, gbps, recall,
+                        t, schedule.c_str(), sample.median_s, sample.min_s, nq / sample.median_s, gbps, recall,
                         identical, queries.n);
             std::printf("CSV-OMP: %s,%s,%zu,%zu,%zu,%d,%d,%s,%.6f,%.6f,%.1f,%.0f,%.3f,%.3f,%.4f,%zu,%d\n",
-                        variant.c_str(), name.c_str(), nlist, nprobe, queries.n, repeats, t, schedule_name(sched),
+                        variant.c_str(), name.c_str(), nlist, nprobe, queries.n, repeats, t, schedule.c_str(),
                         sample.median_s, sample.min_s, nq / sample.median_s, per_query, ns_per_dist, gbps, recall,
                         identical, omp_get_num_procs());
             if (identical != queries.n)
                 return 1;
+
+            // Još jedno pokretanje (izvan mjerenja) sa praćenjem niti: koliko je
+            // jedinica posla svaka nit uzela, koliko na E-jezgru i kad je završila.
+            if (index_u)
+            {
+                std::vector<ThreadWork> work;
+                index_u->search_omp(queries, k, nprobe, cfg, strategy, nullptr, &work);
+                double last = 0.0, sum = 0.0;
+                int idle = 0;
+                for (std::size_t i = 0; i < work.size(); ++i)
+                {
+                    const ThreadWork& w = work[i];
+                    last = std::max(last, w.end_s);
+                    sum += w.end_s;
+                    idle += w.units == 0 ? 1 : 0;
+                    std::printf("NIT: %s,%s,%d,%zu,%zu,%zu,%.3f\n", variant.c_str(), schedule.c_str(), t, i, w.units,
+                                w.units_e, w.end_s * 1e3);
+                }
+                const double mean = work.empty() ? 0.0 : sum / static_cast<double>(work.size());
+                std::printf("pracenje niti (1 pokretanje): najkasnija nit %.1f ms, prosjek %.1f ms, "
+                            "niti cekaju %.0f %% vremena, bez posla %d od %zu\n",
+                            last * 1e3, mean * 1e3, last > 0.0 ? 100.0 * (1.0 - mean / last) : 0.0, idle, work.size());
+            }
         }
         return 0;
     }
