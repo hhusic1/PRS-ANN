@@ -62,11 +62,3 @@ PRS-ANN/
   lab1/                Lab 1 (referenca: mjerni okvir, poravnata memorija, obrazac SIMD varijanti)
 ```
 
-## Ko je šta radio
-
-| dio | autor |
-|---|---|
-| sekvencijalna implementacija (čitanje podataka, brute-force, k-means, IVF indeks, pretraga, provjere i testovi) | hhusic |
-| SIMD faza, VTune analiza, `uint8` indeks, blok-jezgro, grupisanje upita | khajdar1 |
-| OpenMP faza, raspoređivanje, poređenje sa FAISS-om | khajdar1 |
-| plan projekta i literatura (`docs/`), plan pretrage po fotografiji | hhusic |
