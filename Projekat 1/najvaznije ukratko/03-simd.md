@@ -7,7 +7,7 @@ Detaljni radni izvještaj: [`docs/vtune/izvjestaj.md`](../docs/vtune/izvjestaj.m
 ## 3.1 Postavka
 
 - **Računar B** (Intel i5-12500H). Proces je vezan za jedno **P-jezgro**, jer ista pretraga na E-jezgru traje 2,3× duže.
-- **SIFT1M, `nlist` 256, `nprobe` 32, 1000 upita, k = 10.** Po upitu se pregleda 130.769 vektora, tj. ~64 MB, više nego što staje u L3 keš (18 MB). Analiza tako vidi stvarno ponašanje memorije.
+- **SIFT1M, `nlist` 256, `nprobe` 32, 1000 upita, k = 10.** Po upitu se pregleda 130.769 vektora, tj. ~67 MB, više nego što staje u L3 keš (18 MB). Analiza tako vidi stvarno ponašanje memorije.
 - **Isti sačuvani indeks** za sve verzije (komanda `ivf-bench`, čuvanje u `src/common/ivf_io.cpp`).
 - **Mjerenje:** zagrijavanje, 5 ponavljanja, medijan. Uz svako mjerenje rezultat se poredi sa skalarnom referencom (ID-evi i udaljenosti).
 - **Alat:** Intel VTune Profiler, tri analize po verziji:

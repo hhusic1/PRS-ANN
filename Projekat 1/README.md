@@ -11,6 +11,8 @@ Projekat iz predmeta **Paralelni računarski sistemi**: ANN indeks zasnovan na i
 | 3. OpenMP | gotova (mjerenja i VTune pri 8 i 16 niti): paralelni k-means, punjenje listi i pretraga za sve varijante, rezultati identični sekvencijalnim; mjerenja na SIFT1M | [`docs/openmp/izvjestaj.md`](docs/openmp/izvjestaj.md), raspoređivanje [`docs/openmp/raspored.md`](docs/openmp/raspored.md) |
 | 4. Poređenje sa FAISS-om | gotova: FAISS `IndexIVFFlat` (CPU, `faiss-cpu` 1.16.1) sa našim listama daje isti recall; u istim uslovima naš float je 1,17× brži sa 1 niti i jednak sa 16 (oba na zidu memorije), `u8avx2bq-liste` 7,8× i 11,8× brži; FAISS k-means brži na 1 niti (BLAS), naš na 16 | [`docs/faiss/izvjestaj.md`](docs/faiss/izvjestaj.md) |
 
+**Finalni, sređeni opis projekta** (postavka, sekvencijalna implementacija, SIMD, OpenMP, FAISS, odluke, pokretanje i vodič kroz kod): [`projekat-1/README.md`](projekat-1/README.md).
+
 **Pregled nalaza** od označenih VTune vrijednosti do OpenMP-a (faze 2b i 3, sa grafikonima, razlozima i redoslijedom prezentacije): [`docs/pregled-nalaza.md`](docs/pregled-nalaza.md).
 
 ## Dokumentacija

@@ -44,7 +44,7 @@ Kod nije kopiran u ovaj folder, nego je na jednom mjestu, u [`implementacija/`](
 ## Gdje je šta u repozitoriju
 
 ```
-PRS-ANN/
+Projekat 1/
   projekat-1/          ovaj opis (finalna predaja)
   implementacija/      sav kod (CMake projekat)
     include/           zaglavlja

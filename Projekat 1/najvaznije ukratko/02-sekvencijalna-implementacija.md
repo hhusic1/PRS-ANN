@@ -37,7 +37,7 @@ list_ids  : N             originalni ID vektora na svakoj poziciji
 ```
 
 Punjenje je **counting sort u tri prolaza**:
-1. **dodjela:** za svaki vektor baze najbliži centroid. Ovo je skoro svo vrijeme `add`-a;
+1. **dodjela:** za svaki vektor baze najbliži centroid. Ovo je skoro sve vrijeme `add`-a;
 2. **brojanje i prefix suma:** koliko vektora ide u koju listu, pa iz toga `offset`;
 3. **kopiranje:** svaki vektor i njegov ID na svoje mjesto.
 

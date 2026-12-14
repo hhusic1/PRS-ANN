@@ -20,7 +20,7 @@ cmake --build build/Release
 
 Oba programa moraju završiti sa „SVI TESTOVI PROSLI”.
 
-Alternativa bez CMake-a, koju je koristio drugi računar za mjerenja (iz korijena repoa):
+Alternativa bez CMake-a, koju je koristio drugi računar za mjerenja (iz foldera `Projekat 1/`):
 ```bash
 bash implementacija/scripts/build-msys2.sh implementacija build/provjera
 ```
@@ -62,7 +62,7 @@ Na hibridnom Intel procesoru mjerenja treba vezati za jezgra (`start /affinity <
 
 ## 8.5 Ponavljanje svih mjerenja iz izvještaja
 
-| faza | komande (iz korijena repoa) | rezultati |
+| faza | komande (iz foldera `Projekat 1/`) | rezultati |
 |---|---|---|
 | SIMD i VTune | `powershell -ExecutionPolicy Bypass -File implementacija\scripts\vtune\collect.ps1 -Distances scalar,avx2x4` (kao administrator), pa `python implementacija/scripts/vtune/tabela.py` i `grafikoni.py` | `docs/vtune/rezultati/`, `docs/vtune/slike/` |
 | OpenMP | `powershell -ExecutionPolicy Bypass -File implementacija\scripts\openmp\mjeri.ps1 -Serija sve`, pa `python implementacija/scripts/openmp/tabela_omp.py` i `grafikoni_omp.py` | `docs/openmp/rezultati/`, `docs/openmp/slike/` |
