@@ -45,9 +45,9 @@ GCC (libgomp), komad *c* zadan kao `dynamic:c`:
 | `dynamic:c` | u toku petlje: nit koja završi uzme sljedećih *c* iz zajedničkog brojača | jedno atomsko sabiranje po komadu | nejednake iteracije ili nejednake niti |
 | `guided:c` | kao `dynamic`, ali komad = max(*c*, ⌈preostalo / niti⌉): prvo veliki, pa sve manji | manje komada nego `dynamic` | iteracija je kratka, pa je uzimanje komada skupo |
 
-Komadi koje `guided` daje u prvom krugu (izračunato u [`posao_po_jedinici.py`](../../implementacija/scripts/openmp/posao_po_jedinici.py)):
+Komadi koje `guided` daje u prvom krugu (izračunato u [`posao_po_jedinici.py`](../../implementacija/scripts/openmp/posao_po_jedinici.py)). Broj u komadu je broj iteracija: kod petlje po upitu to su upiti, kod petlje po listi liste. Na primjer, 125 znači da jedna nit odjednom uzme 125 upita (1000 / 8).
 
-| petlja | niti | prvi komadi | u prvom krugu | ukupno komada (`dynamic`: 1 po iteraciji) |
+| petlja | niti | prvi komadi (broj iteracija u komadu: upita ili listi) | u prvom krugu | ukupno komada (`dynamic`: 1 po iteraciji) |
 |---|---:|---|---:|---:|
 | po upitu | 8 | 125, 110, 96, 84, 74, 64, 56, 49 | 66 % | 41 (1000) |
 | po upitu | 16 | 63, 59, 55, 52, 49, 46, 43, 40, 38, 35, … | 65 % | 74 (1000) |
