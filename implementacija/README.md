@@ -538,7 +538,7 @@ kako ih ponoviti. Programi iz `build/provjera` (sekcija 5, build bez CMake-a) il
 - `omp-bench <skup> <nlist> <nprobe> <upita> <ponavljanja> <varijanta> <niti> <raspored> [provjera]`
   - `varijanta`: sve iz `ivf-bench` (sekcija 12), plus `u8avx2bq-liste`. Za `u8avx2bq`: `u8avx2bq` dijeli posao po blokovima upita, a `u8avx2bq-liste` po listama, uz spajanje heapova po nitima.
   - `niti`: lista, npr. `1-16`, `1,4,8,16`.
-  - `raspored`: `static`, `dynamic` ili `guided`.
+  - `raspored`: `static`, `dynamic` ili `guided`, opciono sa veličinom komada i brojem blokova upita po niti (za `u8avx2bq`): `ime[:komad][/blokova_po_niti]`, npr. `guided:4`, `dynamic/1`. Bez toga komad je podrazumijevani, a blokova po niti 4. Za `uint8` varijante ispisuje i redove `NIT:` i `pracenje niti` (raspored po nitima, čekanje na kraju petlje; [`docs/openmp/raspored.md`](../docs/openmp/raspored.md)).
   - Ispis i red `CSV-OMP:` za svaki broj niti: vrijeme, QPS, GB/s, recall i broj upita identičnih sekvencijalnoj referenci.
 - `build-bench <skup> <nlist> <niti> <raspored> <raspored_suma> [ponavljanja] [udaljenost] [sacuvaj]`
   - `raspored_suma`: `padded` (blokovi suma po niti poravnati na 64 B), `unpadded`, `shared` (namjerno lažno dijeljenje) ili `shared-padded`.

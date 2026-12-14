@@ -441,11 +441,13 @@ Ovo je nađeno u pregledu koda, kao i greška u k-meansu kad OpenMP pokrene manj
 | Druga veličina bloka upita u OpenMP-u (sada nq / (4 · niti)) | veći blok = lista se više puta iskoristi | VTune: sa 16 niti 42 % iz RAM-a umjesto 21 % (sekcija 17); `-liste` to rješava drugačije |
 | Transponovani blokovi od 8 vektora | bez horizontalnog zbira (lanac `vphaddd`, Core Bound 19,4 %) | cilja tačno ono što je ostalo: računanje (sekcija 7) |
 | Snimanje sa 4 niti bez HT (maska 55) | provjera zašto HT daje +17 % za `u8avx2bq` | VTune razlog nije potvrdio (sekcija 17) |
-| Poređenje sa FAISS-om | da li smo blizu biblioteke koja se koristi u praksi | faza 4, nije počela |
+| Poređenje sa FAISS-om | da li smo blizu biblioteke koja se koristi u praksi | urađeno u fazi 4: [`faiss/izvjestaj.md`](faiss/izvjestaj.md) |
 
 ---
 
 # Kako ovo prezentovati (~15 minuta)
+
+Za raspoređivanje i FAISS (PR #9 i #10) postoji poseban vodič: [`prezentacija-raspored-faiss.md`](prezentacija-raspored-faiss.md).
 
 | # | Korak | Šta pokazuješ | Ključna poruka |
 |---|---|---|---|
